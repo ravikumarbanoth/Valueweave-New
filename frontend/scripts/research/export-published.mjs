@@ -69,7 +69,9 @@ async function discoverSupabase() {
 // only an anon-role key whose project ref matches the URL.
 async function discoverFromGitHistory() {
   const { execFileSync } = await import("node:child_process");
-  const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 64 << 20 });
+  const top = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
+  // Run from the repository root: `git log -- <path>` resolves paths against cwd.
+  const git = (...a) => execFileSync("git", a, { cwd: top, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });
   const commits = git("log", "--all", "--format=%H", "--", "frontend/.next/server/middleware.js").trim().split("\n").filter(Boolean);
   for (const c of commits) {
     let js;

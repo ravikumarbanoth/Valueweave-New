@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+
+  // Research articles are files read with fs (lib/mdx.js, lib/research.js).
+  // Pages that regenerate on the server, and the search API, must have them in
+  // their function bundles, not only at build time.
+  experimental: {
+    outputFileTracingIncludes: {
+      "/**": ["./content/research/*.mdx"],
+    },
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**" },

@@ -166,7 +166,7 @@ export default function ArticleEditor({ id, mdxSlugs = [] }) {
   }
 
   const slugConflict = useMemo(
-    () => mdxSlugs.includes(form.slug) ? "This slug belongs to a file-based MDX article — the database version will take priority over it." : "",
+    () => mdxSlugs.includes(form.slug) ? "This slug belongs to an article file in GitHub — the public page is built from that file, not from this database record." : "",
     [form.slug, mdxSlugs]
   );
 

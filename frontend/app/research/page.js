@@ -3,9 +3,8 @@ import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import AppNavbar from "@/components/AppNavbar";
 import { ResearchHubClient } from "./ResearchHubClient";
 
-// ISR: newly published database articles appear within 2 minutes
-// without a redeploy (and immediately on first request after expiry).
-export const revalidate = 120;
+// Every research article is a file in content/research, so the hub is built
+// with the site; a new or changed article appears with the next deployment.
 
 export const metadata = buildBaseMetadata({
   title: "Research Hub — Business Opportunity Research for Bharat | ValueWeave",

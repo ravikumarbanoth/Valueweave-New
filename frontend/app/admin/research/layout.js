@@ -41,6 +41,15 @@ export default async function AdminResearchLayout({ children }) {
   return (
     <div className="min-h-screen bg-cream font-body">
       <AppNavbar />
+      <div className="max-w-6xl mx-auto px-4 pt-6">
+        <p
+          role="status"
+          data-testid="research-publishing-moved"
+          className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+        >
+          Research publishing has moved to GitHub MDX. New and updated public research articles are now managed through the repository.
+        </p>
+      </div>
       {children}
     </div>
   );

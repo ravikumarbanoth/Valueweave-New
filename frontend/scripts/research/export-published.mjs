@@ -1,0 +1,103 @@
+#!/usr/bin/env node
+// One-time, READ-ONLY export of the published research articles.
+//
+// Reads exactly what any visitor's browser can read: the public Supabase URL and
+// the public ANON key are taken from valueweave.in's own JavaScript bundle, and
+// Row Level Security on research_articles returns published rows only. Nothing
+// is written to Supabase. The key is never printed or saved; a key whose role is
+// not "anon" is refused.
+//
+//   node scripts/research/export-published.mjs [--site https://valueweave.in] [--out FILE]
+//
+// Output: every column of every published row, unmodified (JSON strings keep the
+// exact Unicode text), plus a small report with per-row character counts and
+// SHA-256 of each body for the converter's byte-exact checks.
+
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+
+const arg = (name, fallback) => {
+  const i = process.argv.indexOf(name);
+  return i > -1 ? process.argv[i + 1] : fallback;
+};
+const SITE = arg("--site", "https://valueweave.in").replace(/\/$/, "");
+const OUT = path.resolve(arg("--out", "content/research/_import/supabase-published.json"));
+
+async function text(url) {
+  const res = await fetch(url, { headers: { "user-agent": "valueweave-research-export" } });
+  if (!res.ok) throw new Error(`${res.status} fetching ${url}`);
+  return res.text();
+}
+
+function decodeJwtPayload(jwt) {
+  try {
+    return JSON.parse(Buffer.from(jwt.split(".")[1], "base64url").toString("utf8"));
+  } catch {
+    return null;
+  }
+}
+
+async function discoverSupabase() {
+  const pages = ["/", "/research", "/signin"];
+  const scripts = new Set();
+  for (const p of pages) {
+    const html = await text(SITE + p);
+    for (const m of html.matchAll(/src="(\/_next\/static\/[^"]+\.js)"/g)) scripts.add(m[1]);
+  }
+  let url = null;
+  let key = null;
+  for (const s of scripts) {
+    const js = await text(SITE + s);
+    url ||= (js.match(/https:\/\/[a-z0-9]{20}\.supabase\.co/) || [])[0] || null;
+    for (const m of js.matchAll(/eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)) {
+      const payload = decodeJwtPayload(m[0]);
+      if (payload?.role === "anon") { key = m[0]; break; }
+      if (payload?.role && payload.role !== "anon") {
+        throw new Error(`refusing: found a key with role "${payload.role}" in public JavaScript`);
+      }
+    }
+    if (url && key) break;
+  }
+  if (!url || !key) throw new Error(`could not find the public Supabase URL/anon key in ${scripts.size} scripts`);
+  return { url, key };
+}
+
+async function main() {
+  const { url, key } = await discoverSupabase();
+  console.log(`supabase project: ${new URL(url).hostname.split(".")[0].slice(0, 4)}… (anon role confirmed)`);
+
+  const endpoint = `${url}/rest/v1/research_articles?select=*&status=eq.published&order=published_at.desc`;
+  const res = await fetch(endpoint, {
+    headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json", Prefer: "count=exact" },
+  });
+  if (!res.ok) throw new Error(`${res.status} reading research_articles`);
+  const raw = await res.text();
+  const rows = JSON.parse(raw);
+  if (!Array.isArray(rows)) throw new Error("unexpected response shape");
+
+  const columns = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+  const report = rows.map((r) => ({
+    slug: r.slug,
+    status: r.status,
+    content_codepoints: [...String(r.content ?? "")].length,
+    content_utf16_length: String(r.content ?? "").length,
+    content_sha256: crypto.createHash("sha256").update(String(r.content ?? ""), "utf8").digest("hex"),
+  }));
+
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, JSON.stringify({
+    exported_at: new Date().toISOString(),
+    source: "public anon read of research_articles where status = 'published' (RLS)",
+    content_range: res.headers.get("content-range"),
+    columns,
+    rows,
+  }, null, 2) + "\n");
+  fs.writeFileSync(OUT.replace(/\.json$/, ".report.json"), JSON.stringify(report, null, 2) + "\n");
+  console.log(`exported ${rows.length} published rows, ${columns.length} columns: ${columns.join(", ")}`);
+}
+
+main().catch((e) => {
+  console.error(`export failed: ${e.message}`);
+  process.exit(1);
+});

@@ -1,0 +1,43 @@
+# One-time, read-only export of published research articles for the
+# research-static-migration branch. Runs only on that branch, only when the
+# export script or this workflow changes, and commits the export back to it.
+name: research-export
+
+on:
+  push:
+    branches: [research-static-migration]
+    paths:
+      - frontend/scripts/research/export-published.mjs
+      - .github/workflows/research-export.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research-static-migration
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Export published articles (read-only)
+        run: node scripts/research/export-published.mjs
+      - name: Commit export to the migration branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/research/_import
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data(research): read-only export of published Supabase articles"
+          git push origin HEAD:research-static-migration

@@ -21,6 +21,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..",
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : d; };
 const OLD = arg("--old"), NEW = arg("--new");
 const OUT = arg("--out"), SUMMARY = arg("--summary");
+const URLS_FILE = arg("--urls"); // optional: one path per line, compared as plain pages
 if (!OLD || !NEW) { console.error("usage: --old URL --new URL"); process.exit(2); }
 
 const slugs = JSON.parse(fs.readFileSync(path.join(ROOT, "content/research/_manifest.json"), "utf8")).articles.map((a) => a.slug);
@@ -74,6 +75,7 @@ function extract(html) {
     article_images: article === null ? null : imgs(article),
     page_links: pageLinks,
     page_text_sha256: sha(text(body)),
+    _page_text: text(body),
     research_links_in_order: [...new Set(pageLinks.filter((h) => /^\/research\/[^/?#]+$/.test(h)))],
   };
 }
@@ -82,6 +84,22 @@ function firstDiff(a, b) {
   const x = typeof a === "string" ? a : JSON.stringify(a), y = typeof b === "string" ? b : JSON.stringify(b);
   let i = 0; while (i < x.length && x[i] === y[i]) i++;
   return { at: i, old: x.slice(Math.max(0, i - 60), i + 120), new: (y ?? "").slice(Math.max(0, i - 60), i + 120) };
+}
+
+// Classify a difference: only dates (the knowledge build-date stamps), only
+// order (ties without a defined order), or real content.
+const DATE_RX = /\b\d{4}-\d{2}-\d{2}(?:T[\d:.]+Z?)?\b|\b\d{1,2}\s(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,?\s\d{4}\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s\d{1,2},?\s\d{4}\b|\b\d{1,2}\/\d{1,2}\/\d{4}\b/g;
+const undated = (v) => JSON.parse(JSON.stringify(v).replace(DATE_RX, "<DATE>"));
+const sortedDeep = (v) => Array.isArray(v) ? v.map(sortedDeep).map((x) => JSON.stringify(x)).sort() : (v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sortedDeep(x)])) : v);
+const tokens = (t) => String(t || "").split(" ").sort();
+function classify(a, b) {
+  const keys = Object.keys(a).filter((k) => k !== "_page_text" && !k.endsWith("_sha256"));
+  const pick = (x, f) => Object.fromEntries(keys.map((k) => [k, f(x[k])]));
+  const ua = pick(a, undated), ub = pick(b, undated);
+  const ta = undated(a._page_text), tb = undated(b._page_text);
+  if (isDeepStrictEqual(ua, ub) && ta === tb) return "dates-only";
+  if (isDeepStrictEqual(sortedDeep(ua), sortedDeep(ub)) && isDeepStrictEqual(tokens(ta), tokens(tb))) return "order-only";
+  return "content";
 }
 
 const results = [];
@@ -96,29 +114,36 @@ async function compare(p, kind) {
     if (isDeepStrictEqual(a, b)) r.same.push(`research_urls(${a.length})`); else r.differs.research_urls = { old: a, new: b };
   } else if (o.status === 200 && n.status === 200) {
     const a = extract(o.body), b = extract(n.body);
-    for (const k of Object.keys(a)) {
+    for (const k of Object.keys(a).filter((k) => k !== "_page_text")) {
       if (isDeepStrictEqual(a[k], b[k])) r.same.push(k);
       else r.differs[k] = firstDiff(a[k], b[k]);
     }
+    if (Object.keys(r.differs).length) r.category = classify(a, b);
     r.facts = { title: a.head.title, h1: a.h1, article_text_chars: a.article_text?.length ?? null, jsonld_types: b.jsonld.flatMap((j) => (Array.isArray(j) ? j : [j]).map((x) => x["@type"])) };
   }
   r.ok = Object.keys(r.differs).length === 0;
+  r.category ||= r.ok ? "identical" : "content";
   results.push(r);
-  process.stdout.write(`${r.ok ? "same   " : "DIFFERS"} ${o.status}/${n.status} ${p}${r.ok ? "" : "  → " + Object.keys(r.differs).join(", ")}\n`);
+  process.stdout.write(`${r.ok ? "same   " : r.category.padEnd(7)} ${o.status}/${n.status} ${p}${r.ok ? "" : "  → " + Object.keys(r.differs).join(", ")}\n`);
 }
 
-await compare("/research", "hub");
-for (const s of slugs) await compare(`/research/${s}`, "article");
-await compare("/research/this-article-does-not-exist-404-check", "unknown");
-await compare("/sitemap.xml", "sitemap");
+if (URLS_FILE) {
+  for (const p of fs.readFileSync(URLS_FILE, "utf8").split("\n").map((l) => l.trim()).filter(Boolean)) await compare(p, "page");
+} else {
+  await compare("/research", "hub");
+  for (const s of slugs) await compare(`/research/${s}`, "article");
+  await compare("/research/this-article-does-not-exist-404-check", "unknown");
+  await compare("/sitemap.xml", "sitemap");
+}
 
 const failed = results.filter((r) => !r.ok);
-const report = { compared_at: new Date().toISOString(), old: OLD, new: NEW, urls: results.length, identical: results.length - failed.length, different: failed.length, results };
+const byCategory = results.reduce((acc, r) => ((acc[r.category] = (acc[r.category] || 0) + 1), acc), {});
+const report = { by_category: byCategory, compared_at: new Date().toISOString(), old: OLD, new: NEW, urls: results.length, identical: results.length - failed.length, different: failed.length, results };
 if (OUT) fs.writeFileSync(OUT, JSON.stringify(report, null, 2) + "\n");
 if (SUMMARY) {
-  const lines = [`## Research URL comparison`, ``, `${report.identical} of ${report.urls} URLs identical; ${report.different} differ.`, ``,
+  const lines = [`## Research URL comparison`, ``, `${report.identical} of ${report.urls} URLs identical; ${report.different} differ.`, ``, `By category: ${Object.entries(byCategory).map(([k, v]) => `${k} ${v}`).join(", ")}`, ``,
     `| URL | status old/new | result |`, `|---|---|---|`,
-    ...results.map((r) => `| \`${r.path}\` | ${r.status.old}/${r.status.new} | ${r.ok ? "identical" : "**differs:** " + Object.keys(r.differs).join(", ")} |`)];
+    ...results.map((r) => `| \`${r.path}\` | ${r.status.old}/${r.status.new} | ${r.ok ? "identical" : `**${r.category}:** ` + Object.keys(r.differs).join(", ")} |`)];
   fs.writeFileSync(SUMMARY, lines.join("\n") + "\n");
 }
 console.log(`\n${report.identical}/${report.urls} identical`);

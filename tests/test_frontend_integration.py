@@ -123,9 +123,17 @@ class ContractTest(unittest.TestCase):
                 self.assertIn(f"{spec.key}:", self.intel_js)
 
     def test_soft_delete_filter_is_applied_to_knowledge_reads(self):
-        """The projection soft-deletes. Reads that ignore it show removed rows."""
-        self.assertIn('const LIVE = "sync_deleted_at"', self.knowledge_js)
-        self.assertGreaterEqual(self.knowledge_js.count(".is(LIVE, null)"), 4)
+        """The projection soft-deletes; the static export must hold live rows only.
+
+        Static site (Phase 2): lib/knowledge.js reads frontend/content/knowledge/,
+        which scripts/static/export_knowledge.py writes from the Git sources the
+        sync reads, so no row there can be soft-deleted. Checked on the files."""
+        export = read(ROOT / "scripts" / "static" / "export_knowledge.py")
+        self.assertIn('"sync_deleted_at"', export.split("DROP = ")[1].split("\n")[0])
+        for path in sorted((FE / "content" / "knowledge").glob("kg_*.json")):
+            rows = json.loads(read(path))
+            with self.subTest(file=path.name):
+                self.assertFalse(any(r.get("sync_deleted_at") for r in rows))
 
     def test_javascript_normalisation_matches_python(self):
         """
@@ -239,9 +247,12 @@ class WiringTest(unittest.TestCase):
 
     def test_business_detail_spans_the_four_packages(self):
         """Phase 6."""
-        page = read(FE / "app" / "ideas" / "[slug]" / "page.js")
-        section = read(FE / "components" / "knowledge" / "BusinessKnowledgeSection.jsx")
+        # Static site (Phase 2): the page computes the section's data at build
+        # time (lib/business-knowledge.js) and the client UI renders it.
+        page = read(FE / "app" / "ideas" / "[slug]" / "IdeaDetailClient.jsx")
+        section = read(FE / "lib" / "business-knowledge.js")
         self.assertIn("BusinessKnowledgeSection", page)
+        self.assertIn("computeBusinessKnowledge", read(FE / "app" / "ideas" / "[slug]" / "page.js"))
         for relationship in ("PART_OF", "SUPPORTED_BY_SCHEME"):
             with self.subTest(relationship=relationship):
                 self.assertIn(relationship, section)
@@ -499,10 +510,16 @@ class AdditiveTest(unittest.TestCase):
         reason — the search index has to stay in server memory, see the file.
         `/auth/callback` is Supabase's OAuth return and predates all of this.
         A third appearing without a conversation is the drift this guards.
+
+        Static site (Phase 2) adds `/search-index.json`, which is not an API: it
+        is written once at build (`force-static`) and served as a file.
         """
         routes = sorted(str(p.relative_to(FE)) for p in (FE / "app").rglob("route.js"))
         self.assertEqual(routes, ["app/api/search/suggest/route.js",
-                                  "app/auth/callback/route.js"])
+                                  "app/auth/callback/route.js",
+                                  "app/search-index.json/route.js"])
+        self.assertIn('export const dynamic = "force-static"',
+                      read(FE / "app" / "search-index.json" / "route.js"))
 
 
 # ═══════════════════════════════════════════════════ 4. Phase 8 migration
@@ -599,7 +616,9 @@ class KnowledgeUiTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.klib = read(FE / "lib" / "knowledge.js")
+        # The pure helpers moved to lib/knowledge-shared.js (safe in the browser);
+        # lib/knowledge.js re-exports them. Both are the knowledge library.
+        cls.klib = read(FE / "lib" / "knowledge.js") + read(FE / "lib" / "knowledge-shared.js")
         cls.detail = read(FE / "app" / "knowledge" / "[type]" / "[slug]" / "page.js")
         cls.explorer = read(FE / "app" / "knowledge" / "page.js")
         cls.dashboard = read(FE / "app" / "dashboard" / "page.js")

@@ -156,7 +156,7 @@ class DeveloperLanguageTest(unittest.TestCase):
 
     def test_source_labels_name_a_subject_not_a_directory(self):
         """"Package006 · Skills & Training" told a student nothing."""
-        src = read(FE / "lib" / "knowledge.js")
+        src = read(FE / "lib" / "knowledge-shared.js")
         block = src[src.index("export const PACKAGE_LABELS"):]
         block = block[:block.index("};")]
         # The KEYS are the identifiers and have to stay — they are what the

@@ -1,29 +1,16 @@
+// Supabase-backed CMS access for the admin environment. Public pages use
+// lib/cms-static.js and never query these tables.
 import { createClient } from "@supabase/supabase-js";
 
-export const KG_ENTITY_CONFIG = {
-  districts: { table: "kg_district_profiles", label: "District", plural: "Districts", titleField: "name", publicPath: "/districts-cms" },
-  skills: { table: "kg_skills", label: "Skill", plural: "Skills", titleField: "name", publicPath: "/skills" },
-  resources: { table: "kg_resources", label: "Resource", plural: "Resources", titleField: "name", publicPath: "/resources" },
-  schemes: { table: "kg_schemes", label: "Scheme", plural: "Schemes", titleField: "name", publicPath: "/schemes" },
-  roadmaps: { table: "kg_roadmaps", label: "Roadmap", plural: "Roadmaps", titleField: "title", publicPath: "/roadmaps" },
-};
+import { KG_ENTITY_CONFIG, KG_ENTITY_TYPES, slugify, kgStructuredData } from "@/lib/kg-config";
 
-export const KG_ENTITY_TYPES = Object.keys(KG_ENTITY_CONFIG);
+export { KG_ENTITY_CONFIG, KG_ENTITY_TYPES, slugify, kgStructuredData };
 
 function anonClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return null;
   return createClient(url, key, { auth: { persistSession: false } });
-}
-
-export function slugify(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 90);
 }
 
 export async function getKgEntities(type, { publishedOnly = true, limit = 100 } = {}) {
@@ -96,17 +83,3 @@ function emptyStats() {
   return { districts: 0, skills: 0, resources: 0, schemes: 0, roadmaps: 0, relationships: 0, relationshipTypes: {} };
 }
 
-export function kgStructuredData(type, entity) {
-  const config = KG_ENTITY_CONFIG[type];
-  // The last fallback used to be "ValueWeave Knowledge Graph Entity", which is
-  // the `name` in the JSON-LD an answer engine may quote back to a user.
-  const title = entity?.[config?.titleField] || entity?.name || entity?.title || "ValueWeave";
-  return {
-    "@context": "https://schema.org",
-    "@type": type === "schemes" ? "GovernmentService" : type === "resources" ? "ItemList" : "CreativeWork",
-    name: title,
-    description: entity?.meta_description || entity?.summary || entity?.description || "",
-    url: `${process.env.NEXT_PUBLIC_BASE_URL || "https://valueweave.in"}${config?.publicPath || ""}/${entity?.slug || ""}`,
-    keywords: [type, entity?.category, entity?.state, entity?.type].filter(Boolean).join(", "),
-  };
-}

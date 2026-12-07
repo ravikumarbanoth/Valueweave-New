@@ -2,12 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
 
-  // Research articles are files read with fs (lib/mdx.js, lib/research.js).
-  // Pages that regenerate on the server, and the search API, must have them in
-  // their function bundles, not only at build time.
+  // Research articles, knowledge data and CMS records are files read with fs
+  // (lib/research.js, lib/knowledge.js, lib/cms-static.js). Anything rendered on
+  // the server after the build must have them in its function bundle.
   experimental: {
     outputFileTracingIncludes: {
-      "/**": ["./content/research/*.mdx"],
+      "/**": ["./content/research/*.mdx", "./content/knowledge/*.json", "./content/cms/*.json"],
     },
   },
   images: {

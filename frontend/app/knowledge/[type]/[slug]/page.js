@@ -24,6 +24,9 @@ import {
   getConnectedKnowledge,
   knowledgeAvailable,
   hrefFor,
+  knowledgeIndex,
+  URL_BY_TYPE,
+  slugOf,
 } from "@/lib/knowledge";
 import EntityHeader from "@/components/knowledge/EntityHeader";
 import AttributeGrid, { isPresent } from "@/components/knowledge/AttributeGrid";
@@ -37,13 +40,20 @@ import KnowledgeEmptyState from "@/components/knowledge/KnowledgeEmptyState";
 import KnowledgeCardGrid from "@/components/knowledge/KnowledgeCardGrid";
 import TrustPanel from "@/components/knowledge/TrustPanel";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 
-// Only the static pages are pre-rendered. Graph entities are served on demand:
-// pre-building 647 of them at deploy time would tie the build to a database that
-// is not yet deployed.
-export function generateStaticParams() {
-  return getAllKnowledgeItems().map((item) => ({ type: item.type, slug: item.slug }));
+// Every page is prerendered: the 647 researched entities from the static
+// knowledge files, and the 56 legacy editorial pages (which a later phase
+// redirects to their successors). Any other URL is a 404.
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const graph = (await knowledgeIndex()).map((e) => ({ type: URL_BY_TYPE[e.entity_type], slug: slugOf(e) }))
+    .filter((p) => p.type && p.slug);
+  const legacy = getAllKnowledgeItems().map((item) => ({ type: item.type, slug: item.slug }));
+  return [...graph, ...legacy];
 }
 
 export async function generateMetadata({ params }) {

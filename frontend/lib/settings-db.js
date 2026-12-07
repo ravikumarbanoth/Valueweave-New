@@ -1,3 +1,7 @@
+// Supabase-backed settings, for the separate admin environment only (the
+// devops editor reads and writes platform_settings). The public site reads
+// content/site/settings.json through lib/settings.js and never queries this.
+
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { DEFAULT_PLATFORM_SETTINGS } from "@/lib/settings-schema";

@@ -3,7 +3,9 @@ import { getEntitiesByType, slugOf } from "@/lib/knowledge";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import DistrictsPageClient from "@/components/DistrictsPageClient";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 
 export const metadata = buildBaseMetadata({
   title: "Districts | ValueWeave",

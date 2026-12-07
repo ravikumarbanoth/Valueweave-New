@@ -1,11 +1,13 @@
 import { redirect, notFound } from "next/navigation";
-import { getKgEntityBySlug } from "@/lib/knowledge-graph";
+import { getKgEntityBySlug } from "@/lib/cms-static";
 import { detailWithGraphFallback } from "@/lib/kg-fallback";
 import AppNavbar from "@/components/AppNavbar";
 import PublicEntityDetail from "@/components/kg/PublicEntityDetail";
-import { kgStructuredData } from "@/lib/knowledge-graph";
+import { kgStructuredData } from "@/lib/cms-static";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 
 const FIELDS = [
   { key: "category", label: "Category" },

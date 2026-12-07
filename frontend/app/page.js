@@ -35,9 +35,9 @@ export default async function LandingPage() {
   const navLinks = NAV_LINKS.filter((link) => !link.settingKey || enabled(settings, link.settingKey));
   const heroHeading = setting(settings, "homepage.hero.heading");
   const heroSubheading = setting(settings, "homepage.hero.subheading");
-  const primaryCta = setting(settings, "homepage.cta.primary.label");
-  const secondaryCta = setting(settings, "homepage.cta.secondary.label");
-  const tertiaryCta = setting(settings, "homepage.cta.tertiary.label");
+  const primaryCta = { label: setting(settings, "homepage.cta.primary.label"), href: setting(settings, "homepage.cta.primary.href") };
+  const secondaryCta = { label: setting(settings, "homepage.cta.secondary.label"), href: setting(settings, "homepage.cta.secondary.href") };
+  const tertiaryCta = { label: setting(settings, "homepage.cta.tertiary.label"), href: setting(settings, "homepage.cta.tertiary.href") };
   const homepageVideoUrl = setting(settings, "homepage.video.url");
   const jsonLd = [websiteJsonLd(), webApplicationJsonLd(), speakableJsonLd({ url: BASE_URL })];
 

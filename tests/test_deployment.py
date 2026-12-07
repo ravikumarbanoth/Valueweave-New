@@ -570,11 +570,12 @@ class MigrationRepairTest(unittest.TestCase):
                       "009 was modified — the sprint required a forward migration")
 
     def test_011_creates_the_table_in_the_knowledge_schema(self):
-        """`lib/knowledge.js` queries it through a knowledge-scoped client."""
+        """The public site reads the same table from its static export
+        (frontend/content/knowledge/kg_vocabulary_map.json via lib/knowledge.js)."""
         self.assertIn("create table if not exists knowledge.kg_vocabulary_map", self.sql)
         js = read(ROOT / "frontend" / "lib" / "knowledge.js")
         self.assertIn('KNOWLEDGE_SCHEMA = "knowledge"', js)
-        self.assertIn('.from("kg_vocabulary_map")', js)
+        self.assertIn('table("kg_vocabulary_map")', js)
 
     def test_011_does_not_recreate_the_unbuildable_foreign_key(self):
         self.assertNotIn("kg_entity_registry", self.stmts,

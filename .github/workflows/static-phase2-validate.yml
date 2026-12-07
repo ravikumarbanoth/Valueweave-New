@@ -1,0 +1,125 @@
+# Phase 2 validation for the static site. READ-ONLY against Supabase.
+#
+# Runs only on the static-phase2-content branch:
+#   1. the committed knowledge files equal a fresh export of the committed Git
+#      sources (no graph rebuild);
+#   2. published CMS records (the Mudra page) are exported read-only to
+#      frontend/content/cms/, personal columns removed;
+#   3. strict parity: every static knowledge row vs the Supabase projection,
+#      ignoring only the graph's build-date stamps; the vocabulary crosswalk too;
+#   4. ordering parity: the static sort order vs Postgres collation;
+#   5. main and this branch are built and served side by side, and every page
+#      the static layer feeds is compared (differences are classified as
+#      dates-only, order-only or content, and reported, not hidden).
+# Reports and the CMS export are committed back to this branch. Nothing is
+# written to Supabase, Vercel or DNS; nothing is deployed.
+name: static-phase2-validate
+
+on:
+  push:
+    branches: [static-phase2-content]
+    paths:
+      - frontend/**
+      - scripts/static/**
+      - .github/workflows/static-phase2-validate.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: static-phase2-validate
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: static-phase2-content
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Public Supabase config (anon, read-only)
+        working-directory: frontend
+        run: node scripts/research/supabase-public.mjs
+
+      - name: Knowledge files equal a fresh export of the Git sources
+        run: python3 scripts/static/export_knowledge.py --check
+
+      - name: Export published CMS records (read-only)
+        run: python3 scripts/static/export_cms.py
+
+      - name: Strict parity with the Supabase projection
+        id: parity
+        continue-on-error: true
+        run: python3 scripts/static/parity.py --out audit/static_phase2/reports
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Ordering parity with Postgres
+        id: order
+        continue-on-error: true
+        working-directory: frontend
+        run: node scripts/static/check-order.mjs --out ../audit/static_phase2/reports/order.json
+
+      - name: Build old (main)
+        run: |
+          git worktree add ../old origin/main
+          cd ../old/frontend
+          npm ci --no-audit --no-fund
+          for i in 1 2 3; do npx next build && break; echo "retry $i"; sleep 10; done
+          test -f .next/BUILD_ID
+
+      - name: Build new (this branch, with all validations and build checks)
+        working-directory: frontend
+        run: |
+          for i in 1 2 3; do npm run build && break; echo "retry $i"; sleep 10; done
+          test -f .next/BUILD_ID
+
+      - name: Serve both and compare every page the static layer feeds
+        id: compare
+        continue-on-error: true
+        working-directory: frontend
+        run: |
+          (cd ../../old/frontend 2>/dev/null || cd ../old/frontend; nohup npx next start -p 3001 > /tmp/old.log 2>&1 &)
+          (nohup npx next start -p 3002 > /tmp/new.log 2>&1 &)
+          for p in 3001 3002; do
+            for i in $(seq 1 60); do curl -s -o /dev/null "http://localhost:$p/" && break; sleep 1; done
+          done
+          node scripts/static/url-list.mjs > /tmp/urls.txt
+          mkdir -p ../audit/static_phase2/reports
+          node scripts/research/compare-urls.mjs --old http://localhost:3001 --new http://localhost:3002 \
+            --urls /tmp/urls.txt \
+            --out ../audit/static_phase2/reports/url-comparison.json \
+            --summary ../audit/static_phase2/reports/url-comparison.md
+          cat ../audit/static_phase2/reports/url-comparison.md | head -40 >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Server logs
+        if: always()
+        run: |
+          echo "--- old"; tail -n 30 /tmp/old.log || true
+          echo "--- new"; tail -n 30 /tmp/new.log || true
+
+      - name: Commit reports and the CMS export to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit/static_phase2/reports frontend/content/cms 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data(phase2): CMS export and validation reports"
+          git pull --rebase origin static-phase2-content
+          git push origin HEAD:static-phase2-content
+
+      - name: Fail on parity or ordering differences
+        if: steps.parity.outcome != 'success' || steps.order.outcome != 'success'
+        run: exit 1

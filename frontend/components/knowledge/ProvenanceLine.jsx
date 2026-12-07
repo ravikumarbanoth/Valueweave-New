@@ -20,7 +20,7 @@
 //
 // The claim that matters — "this is researched, not invented" — is made by
 // SourceBadge and ConfidenceBadge, which say it in words a reader can use.
-import { PACKAGE_LABELS } from "@/lib/knowledge";
+import { PACKAGE_LABELS } from "@/lib/knowledge-shared";
 
 //: `srOnly` keeps the element and its data attributes and drops the visible
 //: text — for the one caller that already shows the same fact as a chip.

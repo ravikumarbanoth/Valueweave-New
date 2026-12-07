@@ -1,7 +1,7 @@
 import AppNavbar from "@/components/AppNavbar";
 import GraphSourceNote from "@/components/knowledge/GraphSourceNote";
 import SchemeSupportDirectory from "@/components/schemes/SchemeSupportDirectory";
-import { getKgEntities } from "@/lib/knowledge-graph";
+import { getKgEntities } from "@/lib/cms-static";
 import { withGraphFallback } from "@/lib/kg-fallback";
 import {
   getSchemeSupportCategories,
@@ -9,7 +9,9 @@ import {
   schemeSupportResources,
 } from "@/lib/scheme-support-resources";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 export const metadata = {
   title: "Schemes and Support Resources | ValueWeave",
   description: "Explore government schemes, training centres, entrepreneurship support, awareness portals, and grievance resources.",

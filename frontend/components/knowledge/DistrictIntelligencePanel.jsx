@@ -13,7 +13,7 @@ import KnowledgeCard from "./KnowledgeCard";
 import KnowledgeCardGrid from "./KnowledgeCardGrid";
 import TrustPanel from "./TrustPanel";
 import Link from "next/link";
-import { hrefFor } from "@/lib/knowledge";
+import { hrefFor } from "@/lib/knowledge-shared";
 
 const SECTIONS = [
   { type: "Industry", label: "Industries" },

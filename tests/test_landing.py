@@ -57,8 +57,8 @@ def entity_counts():
 
 
 def url_to_type():
-    """`TYPE_BY_URL` from lib/knowledge.js — the app's own routing table."""
-    src = read(FE / "lib" / "knowledge.js")
+    """`TYPE_BY_URL` from lib/knowledge-shared.js — the app's own routing table."""
+    src = read(FE / "lib" / "knowledge-shared.js")
     block = src[src.index("export const TYPE_BY_URL = {"):]
     block = block[:block.index("\n};")]
     return dict(re.findall(r"(\w+):\s*\"(\w+)\"", block))

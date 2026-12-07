@@ -2,7 +2,7 @@
 import Link from "next/link";
 import ModuleShell from "@/components/platform/ModuleShell";
 import { DISTRICTS } from "@/lib/districts-data";
-import { hrefFor } from "@/lib/knowledge";
+import { hrefFor } from "@/lib/knowledge-shared";
 import ConfidenceBadge from "@/components/knowledge/ConfidenceBadge";
 import SourceBadge from "@/components/knowledge/SourceBadge";
 import KnowledgeEmptyState from "@/components/knowledge/KnowledgeEmptyState";

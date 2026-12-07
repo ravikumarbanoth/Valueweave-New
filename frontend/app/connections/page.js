@@ -6,7 +6,7 @@ import AppNavbar from "@/components/AppNavbar";
 import { CheckCircle2 } from "lucide-react";
 import RecommendationRail from "@/components/knowledge/RecommendationRail";
 import { getRecommendations, intelligenceState } from "@/lib/intelligence";
-import { normaliseTerm } from "@/lib/knowledge";
+import { normaliseTerm } from "@/lib/knowledge-shared";
 
 // Phase 7 — skill complementarity on an accepted connection.
 //

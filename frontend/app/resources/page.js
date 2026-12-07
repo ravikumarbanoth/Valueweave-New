@@ -1,10 +1,12 @@
 import AppNavbar from "@/components/AppNavbar";
 import PublicEntityList from "@/components/kg/PublicEntityList";
-import { getKgEntities } from "@/lib/knowledge-graph";
+import { getKgEntities } from "@/lib/cms-static";
 import { withGraphFallback, rowHref } from "@/lib/kg-fallback";
 import GraphSourceNote from "@/components/knowledge/GraphSourceNote";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 export const metadata = { title: "Resources | ValueWeave", description: "Find entrepreneurship resources including land, machinery, mentors, suppliers, investors, and training centers." };
 
 // Backed by the researched graph, which holds 112 training providers, banks and

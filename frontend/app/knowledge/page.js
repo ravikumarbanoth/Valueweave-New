@@ -31,7 +31,9 @@ import GroupedResults from "@/components/search/GroupedResults";
 import NoResultsGuide from "@/components/search/NoResultsGuide";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 
 export const metadata = buildBaseMetadata({
   title: "Knowledge Explorer | ValueWeave",

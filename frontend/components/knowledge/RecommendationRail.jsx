@@ -5,7 +5,7 @@
 // disagree with it, and a support engineer can trace it to a CSV row.
 import KnowledgeCard from "./KnowledgeCard";
 import KnowledgeCardGrid from "./KnowledgeCardGrid";
-import { hrefFor } from "@/lib/knowledge";
+import { hrefFor } from "@/lib/knowledge-shared";
 
 // Every recommendation must reach a detail page (Step 3, Priority 1).
 //

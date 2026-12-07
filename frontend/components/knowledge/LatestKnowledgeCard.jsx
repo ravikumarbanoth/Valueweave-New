@@ -4,7 +4,7 @@
 // database rather than when a researcher wrote it. Every item links to its detail
 // page and names its source package.
 import Link from "next/link";
-import { hrefFor } from "@/lib/knowledge";
+import { hrefFor } from "@/lib/knowledge-shared";
 import SourceBadge from "./SourceBadge";
 import ConfidenceBadge from "./ConfidenceBadge";
 

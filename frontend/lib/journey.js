@@ -35,7 +35,7 @@
 // turmeric. See `boostFor` for why that is arithmetic and not a promise.
 
 import { AUDIENCES, AUDIENCE_BY_SLUG } from "@/lib/audiences";
-import { TYPE_BY_URL } from "@/lib/knowledge";
+import { TYPE_BY_URL } from "@/lib/knowledge-shared";
 
 //: Namespaced like the existing `vw_intent` that `/get-started` writes, so
 //: everything this origin stores is greppable by one prefix.

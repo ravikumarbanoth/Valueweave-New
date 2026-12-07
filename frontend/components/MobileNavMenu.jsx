@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { createClient } from "@/lib/supabase-browser";
+import { getStaticSettings } from "@/lib/settings";
 import { NAVIGATION_SETTING_KEYS } from "@/lib/settings-schema";
 import { useLanguage } from "@/lib/language";
 
@@ -18,17 +18,10 @@ const LINKS = [
 
 export default function MobileNavMenu() {
   const [open, setOpen] = useState(false);
-  const [navSettings, setNavSettings] = useState({});
+  // Static site settings (content/site/settings.json); a link is hidden only when
+  // its setting is explicitly false, as before.
+  const navSettings = getStaticSettings();
   const { t } = useLanguage();
-
-  useEffect(() => {
-    createClient()
-      .from("platform_settings")
-      .select("key,value")
-      .in("key", Object.values(NAVIGATION_SETTING_KEYS))
-      .then(({ data }) => setNavSettings(Object.fromEntries((data || []).map((row) => [row.key, row.value]))));
-  }, []);
-
   const links = LINKS.filter((link) => !link.key || navSettings[link.key] !== false);
 
   return (

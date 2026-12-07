@@ -47,7 +47,7 @@ const SECTOR_TO_OPP_CATEGORY = {
 // Always render arrays safely — a single malformed record must never crash the page.
 const arr = (v) => (Array.isArray(v) ? v : []);
 
-export default function IdeaDetailPage() {
+export default function IdeaDetailClient({ knowledge = null }) {
   const { slug } = useParams();
   const idea = getIdea(slug);
 
@@ -239,11 +239,7 @@ export default function IdeaDetailPage() {
         <p className="text-[13px] text-stone-400">Want a detailed business guide for this idea?</p>
         {/* ── Phase 6: researched counterparts from Packages 004/006/007/008 ──
           Additive, below the editorial detail. Links; never merges. */}
-      <BusinessKnowledgeSection
-        sectorLabel={sector.label}
-        skills={skills}
-        districts={arr(idea.district_fit)}
-      />
+      <BusinessKnowledgeSection data={knowledge} sectorLabel={sector.label} />
 
       <RequestContentWidget
           defaultType="idea"

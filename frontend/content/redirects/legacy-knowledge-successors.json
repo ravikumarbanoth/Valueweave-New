@@ -1,0 +1,341 @@
+{
+  "note": "Hand-curated successors for the 56 superseded legacy knowledge pages (Phase 2, decision 5). 'successor' = a researched page covering the same thing; 'category-fallback' = no researched counterpart exists, so the reader lands on the researched category the old page already linked to. Review the fallbacks.",
+  "entries": [
+    {
+      "from": "/knowledge/districts/medak",
+      "to": "/knowledge/district/medak",
+      "basis": "same district",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/industries/food-processing",
+      "to": "/knowledge/industry/food-processing",
+      "basis": "same industry",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/industries/electronics",
+      "to": "/knowledge/industry/electronics",
+      "basis": "same industry",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/industries/ev",
+      "to": "/knowledge/industry/electric-vehicles",
+      "basis": "same industry (EV)",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/industries/renewable-energy",
+      "to": "/knowledge/industry/renewable-energy",
+      "basis": "same industry",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/industries/packaging",
+      "to": "/knowledge/msme/packaging-materials-unit",
+      "basis": "researched packaging business",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/industries/pharma",
+      "to": "/knowledge?type=industry",
+      "basis": "no researched pharma industry",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/industries/agriculture-equipment",
+      "to": "/knowledge?type=industry",
+      "basis": "no researched agricultural-equipment industry",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/industries/textiles",
+      "to": "/knowledge/industry/textiles-and-apparel",
+      "basis": "same industry",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/manufacturing/millet-processing-unit",
+      "to": "/knowledge/msme/millet-processing-unit",
+      "basis": "same business",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/manufacturing/spice-grinding-packing",
+      "to": "/knowledge/msme/spice-grinding-and-packing-unit",
+      "basis": "same business",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/manufacturing/dairy-value-added-products",
+      "to": "/knowledge?type=business",
+      "basis": "no researched dairy business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/manufacturing/corrugated-packaging-unit",
+      "to": "/knowledge/msme/packaging-materials-unit",
+      "basis": "researched packaging-materials business",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/manufacturing/label-printing-unit",
+      "to": "/knowledge?type=business",
+      "basis": "no researched label-printing business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/manufacturing/solar-mount-fabrication",
+      "to": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "basis": "researched rooftop solar business (mounting is part of it)",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/manufacturing/solar-installation-service",
+      "to": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "basis": "same business",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/manufacturing/led-light-assembly",
+      "to": "/knowledge?type=business",
+      "basis": "no researched LED assembly business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/manufacturing/wire-harness-assembly",
+      "to": "/knowledge?type=business",
+      "basis": "no researched wire-harness business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/manufacturing/agri-tools-fabrication",
+      "to": "/knowledge?type=business",
+      "basis": "no researched agri-tools business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/manufacturing/sprayer-assembly-service",
+      "to": "/knowledge?type=business",
+      "basis": "no researched sprayer business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/manufacturing/workwear-uniform-unit",
+      "to": "/knowledge/msme/garment-manufacturing-unit",
+      "basis": "researched garment business",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/manufacturing/cleanroom-consumables-supply",
+      "to": "/knowledge?type=business",
+      "basis": "no researched cleanroom-supply business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/manufacturing/msme-machine-maintenance",
+      "to": "/knowledge?type=business",
+      "basis": "no researched machine-maintenance business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/manufacturing/local-cold-storage-service",
+      "to": "/knowledge/msme/cold-storage-facility",
+      "basis": "same business",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/products/millet-snacks",
+      "to": "/knowledge/msme/millet-processing-unit",
+      "basis": "researched business making the product",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/products/spice-powders",
+      "to": "/knowledge/msme/spice-grinding-and-packing-unit",
+      "basis": "researched business making the product",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/products/corrugated-boxes",
+      "to": "/knowledge/msme/packaging-materials-unit",
+      "basis": "researched business making the product",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/products/solar-mounting-structures",
+      "to": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "basis": "researched business using the product",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/products/led-light-assembly",
+      "to": "/knowledge?type=msme",
+      "basis": "no researched LED business",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/products/workwear-uniforms",
+      "to": "/knowledge/msme/garment-manufacturing-unit",
+      "basis": "researched business making the product",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/training/food-processing-entrepreneur",
+      "to": "/knowledge/skill/food-processing-and-preservation",
+      "basis": "researched skill for this path",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/training/solar-installation-technician",
+      "to": "/knowledge/skill/solar-panel-installation-and-maintenance",
+      "basis": "same skill",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/training/packaging-unit-operator",
+      "to": "/schemes/iip-indian-institute-of-package",
+      "basis": "researched packaging training institute (Indian Institute of Packaging)",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/training/electronics-assembly-operator",
+      "to": "/knowledge/skill/pcb-assembly-and-soldering",
+      "basis": "researched skill for this path",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/training/agri-equipment-fabricator",
+      "to": "/knowledge/skill/welding-mig-tig-arc",
+      "basis": "researched core skill (fabrication welding)",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/training/msme-accounting-basics",
+      "to": "/knowledge?type=provider",
+      "basis": "no researched accounting skill",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/training/b2b-sales-for-manufacturers",
+      "to": "/knowledge?type=provider",
+      "basis": "no researched sales skill",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/training/quality-control-assistant",
+      "to": "/knowledge?type=provider",
+      "basis": "no researched quality-control skill",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/training/textile-micro-unit-owner",
+      "to": "/knowledge/skill/garment-manufacturing-stitching",
+      "basis": "researched skill for this path",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/training/local-logistics-coordinator",
+      "to": "/knowledge/skill/supply-chain-logistics",
+      "basis": "same skill",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/skills/food-safety",
+      "to": "/knowledge/skill/food-processing-and-preservation",
+      "basis": "researched skill covering food safety",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/skills/packaging",
+      "to": "/schemes/iip-indian-institute-of-package",
+      "basis": "researched packaging training institute",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/skills/quality-control",
+      "to": "/knowledge?type=skill",
+      "basis": "no researched quality-control skill",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/skills/solar-installation",
+      "to": "/knowledge/skill/solar-panel-installation-and-maintenance",
+      "basis": "same skill",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/skills/electronics-assembly",
+      "to": "/knowledge/skill/pcb-assembly-and-soldering",
+      "basis": "same skill",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/skills/fabrication",
+      "to": "/knowledge/skill/welding-mig-tig-arc",
+      "basis": "researched fabrication skill",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/skills/retail-operations",
+      "to": "/knowledge?type=skill",
+      "basis": "no researched retail skill",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/skills/b2b-sales",
+      "to": "/knowledge?type=skill",
+      "basis": "no researched sales skill",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/skills/accounting",
+      "to": "/knowledge?type=skill",
+      "basis": "no researched accounting skill",
+      "kind": "category-fallback"
+    },
+    {
+      "from": "/knowledge/skills/logistics",
+      "to": "/knowledge/skill/supply-chain-logistics",
+      "basis": "same skill",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/schemes/pmegp",
+      "to": "/knowledge/scheme/prime-minister-s-employment-generation-programme",
+      "basis": "same scheme",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/schemes/mudra",
+      "to": "/knowledge/scheme/pradhan-mantri-mudra-yojana",
+      "basis": "same scheme",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/schemes/startup-india",
+      "to": "/knowledge/scheme/startup-india-seed-fund-scheme",
+      "basis": "researched Startup India scheme",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/schemes/stand-up-india",
+      "to": "/knowledge/scheme/stand-up-india-scheme",
+      "basis": "same scheme",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/schemes/cgtmse",
+      "to": "/knowledge/scheme/credit-guarantee-fund-trust-for-micro-and-small-enterprises",
+      "basis": "same scheme",
+      "kind": "successor"
+    },
+    {
+      "from": "/knowledge/schemes/msme-registration",
+      "to": "/knowledge?type=scheme",
+      "basis": "no researched Udyam registration page",
+      "kind": "category-fallback"
+    }
+  ]
+}

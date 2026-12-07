@@ -5,7 +5,7 @@
 // relationship type is shown on each chip because "why is this here?" is the
 // first question a connected view raises.
 import Link from "next/link";
-import { hrefFor } from "@/lib/knowledge";
+import { hrefFor } from "@/lib/knowledge-shared";
 import SourceBadge from "./SourceBadge";
 
 //: Exported so the detail page can name the category in its empty state

@@ -1,13 +1,15 @@
 import { redirect, notFound } from "next/navigation";
-import { getKgEntityBySlug } from "@/lib/knowledge-graph";
+import { getKgEntityBySlug, getKgEntities } from "@/lib/cms-static";
 import { detailWithGraphFallback } from "@/lib/kg-fallback";
 import AppNavbar from "@/components/AppNavbar";
 import PublicEntityDetail from "@/components/kg/PublicEntityDetail";
-import { kgStructuredData } from "@/lib/knowledge-graph";
+import { kgStructuredData } from "@/lib/cms-static";
 import SchemeSupportDetail from "@/components/schemes/SchemeSupportDetail";
 import { getSchemeSupportResource, schemeSupportResources } from "@/lib/scheme-support-resources";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 
 const FIELDS = [
   { key: "department", label: "Department" },
@@ -31,8 +33,12 @@ export async function generateMetadata({ params }) {
   return { title: row.meta_title || `${row.name} | ValueWeave`, description: row.meta_description || row.summary || "" };
 }
 
-export function generateStaticParams() {
-  return schemeSupportResources.map((record) => ({ slug: record.slug }));
+// Prerendered: the support resources and the published hand-written CMS pages
+// (content/cms). Other slugs still resolve on request to the researched scheme
+// (a redirect, which a later phase moves into static redirect rules).
+export async function generateStaticParams() {
+  const cms = (await getKgEntities("schemes")).map((row) => ({ slug: row.slug }));
+  return [...schemeSupportResources.map((record) => ({ slug: record.slug })), ...cms];
 }
 
 // CMS first. When the CMS has no such record — which is the case until an admin

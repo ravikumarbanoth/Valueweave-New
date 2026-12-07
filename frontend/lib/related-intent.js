@@ -37,7 +37,7 @@
 // relationships of any kind — so each was a heading that could never render.
 // That is the same class of lie as a search expansion matching nothing, and it
 // is caught the same way.
-import { URL_BY_TYPE } from "./knowledge.js";
+import { URL_BY_TYPE } from "./knowledge-shared.js";
 
 //: How much a relationship means, when the question is "what should I look at
 //: next". These fifteen are the complete set in the graph — there is no

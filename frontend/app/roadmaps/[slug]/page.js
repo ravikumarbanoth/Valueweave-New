@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import AppNavbar from "@/components/AppNavbar";
 import PublicEntityDetail from "@/components/kg/PublicEntityDetail";
-import { getKgEntityBySlug, kgStructuredData } from "@/lib/knowledge-graph";
+import { getKgEntityBySlug, kgStructuredData } from "@/lib/cms-static";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 
 export async function generateMetadata({ params }) {
   const roadmap = await getKgEntityBySlug("roadmaps", params.slug);

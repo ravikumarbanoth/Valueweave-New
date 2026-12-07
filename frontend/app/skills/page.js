@@ -1,10 +1,12 @@
 import AppNavbar from "@/components/AppNavbar";
 import PublicEntityList from "@/components/kg/PublicEntityList";
-import { getKgEntities } from "@/lib/knowledge-graph";
+import { getKgEntities } from "@/lib/cms-static";
 import { withGraphFallback } from "@/lib/kg-fallback";
 import GraphSourceNote from "@/components/knowledge/GraphSourceNote";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 export const metadata = { title: "Skills | ValueWeave", description: "Explore Bharat-first skills connected to opportunities, districts, schemes, resources, and roadmaps." };
 
 export default async function SkillsPage() {

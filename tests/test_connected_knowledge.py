@@ -231,13 +231,11 @@ class RankingTest(unittest.TestCase):
         cls._tmp = tempfile.TemporaryDirectory()
         cls.dir = Path(cls._tmp.name)
         src = INTENT_JS.read_text(encoding="utf-8")
-        # The module imports URL_BY_TYPE from lib/knowledge.js, which pulls in
-        # @supabase/supabase-js. Stub it: the ranking does not touch the network
-        # and the map is only used to build an overflow href.
-        src = src.replace('import { URL_BY_TYPE } from "./knowledge.js";',
-                          "const URL_BY_TYPE = { Skill: 'skill', MSME: 'msme', "
-                          "GovernmentScheme: 'scheme', Industry: 'industry' };")
+        # The module imports URL_BY_TYPE from lib/knowledge-shared.js, a pure
+        # module with no imports of its own, so it is staged next to it as-is.
         (cls.dir / "related-intent.js").write_text(src, encoding="utf-8")
+        shared = INTENT_JS.parent / "knowledge-shared.js"
+        (cls.dir / "knowledge-shared.js").write_text(shared.read_text(encoding="utf-8"), encoding="utf-8")
 
     @classmethod
     def tearDownClass(cls):

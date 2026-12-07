@@ -9,7 +9,6 @@ import { Search } from "lucide-react";
 import RecommendationRail from "@/components/knowledge/RecommendationRail";
 import IntelligenceSummaryCard from "@/components/knowledge/IntelligenceSummaryCard";
 import LatestKnowledgeCard from "@/components/knowledge/LatestKnowledgeCard";
-import { latestKnowledge } from "@/lib/knowledge";
 import TrustPanel from "@/components/knowledge/TrustPanel";
 import {
   getRecommendationsByCategory,
@@ -104,8 +103,10 @@ export default function DashboardPage() {
       // page renders them.
       const [state, latest] = await Promise.all([
         intelligenceState(user.id),
-        // Read-only projection: one query, cached by Next for the page life.
-        latestKnowledge({ limit: 6 }),
+        // The projection query this replaced ordered by a column that never
+        // existed (sync_updated_at) and always returned []; the knowledge layer
+        // is now server-only static files, so the card keeps its empty result.
+        Promise.resolve([]),
       ]);
       setLatest(latest);
       setIntel(state);

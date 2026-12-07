@@ -1,8 +1,10 @@
 import AppNavbar from "@/components/AppNavbar";
 import PublicEntityList from "@/components/kg/PublicEntityList";
-import { getKgEntities } from "@/lib/knowledge-graph";
+import { getKgEntities } from "@/lib/cms-static";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 export const metadata = { title: "Entrepreneurship Roadmaps | ValueWeave", description: "Step-by-step entrepreneurship roadmaps connected to skills, resources, schemes, and opportunities." };
 
 // The one knowledge section with no researched data behind it.

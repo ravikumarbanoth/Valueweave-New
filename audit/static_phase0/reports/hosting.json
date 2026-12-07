@@ -1,0 +1,135 @@
+[
+  {
+    "url": "https://valueweave.in/",
+    "status": 402,
+    "headers": {
+      "server": "Vercel",
+      "x-vercel-error": "DEPLOYMENT_DISABLED",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::tn22w-1796643284592-7079bc5f564e "
+  },
+  {
+    "url": "https://valueweave.in/research",
+    "status": 402,
+    "headers": {
+      "server": "Vercel",
+      "x-vercel-error": "DEPLOYMENT_DISABLED",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::z7sv8-1796643284876-6992e9c8f6da "
+  },
+  {
+    "url": "https://www.valueweave.in/",
+    "status": 402,
+    "headers": {
+      "server": "Vercel",
+      "x-vercel-error": "DEPLOYMENT_DISABLED",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::klf8j-1796643285248-4ca44a1bc4f8 "
+  },
+  {
+    "url": "https://valueweave-new-ravi-kumar-banoth-s-projects.vercel.app/",
+    "status": 402,
+    "headers": {
+      "server": "Vercel",
+      "x-vercel-error": "DEPLOYMENT_DISABLED",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::fslc4-1796643285435-3578dfa85c35 "
+  },
+  {
+    "url": "https://valueweave-new-7f1t.vercel.app/",
+    "status": 200,
+    "headers": {
+      "server": "Vercel",
+      "content-type": "text/html; charset=utf-8",
+      "x-matched-path": "/",
+      "x-vercel-cache": "STALE"
+    }
+  },
+  {
+    "url": "https://valueweave-new-7f1t.vercel.app/research",
+    "status": 200,
+    "headers": {
+      "server": "Vercel",
+      "content-type": "text/html; charset=utf-8",
+      "x-matched-path": "/research",
+      "x-vercel-cache": "STALE"
+    },
+    "research_article_links": 3,
+    "research_slugs_sample": [
+      "battery-recycling-business-india",
+      "ev-charging-business-telangana",
+      "rural-diagnostic-centers-india"
+    ]
+  },
+  {
+    "url": "https://valueweave-new-7f1t-git-research-static-migration-vw-93d7.vercel.app/research",
+    "status": 302,
+    "headers": {
+      "server": "Vercel",
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-7f1t-git-research-static-migration-vw-93d7.vercel.app%2Fresearch&nonce=a13581537c52217e27fec5b0fc84ab2cc36dc357c2c2e8a9081934be2b5fbd6d",
+      "content-type": "text/plain"
+    }
+  },
+  {
+    "url": "https://valueweave-new-7f1t-git-main-vw-93d7.vercel.app/research",
+    "status": 302,
+    "headers": {
+      "server": "Vercel",
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-7f1t-git-main-vw-93d7.vercel.app%2Fresearch&nonce=9ec068aad4eb907dc661b9bd0771fd83da77ee1d84abb7c9b9c4d97b59183c5f",
+      "content-type": "text/plain"
+    }
+  },
+  {
+    "url": "https://valueweave-new.vercel.app/",
+    "status": 402,
+    "headers": {
+      "server": "Vercel",
+      "x-vercel-error": "DEPLOYMENT_DISABLED",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::mfdt2-1796643287074-4687930711fc "
+  },
+  {
+    "url": "https://valueweave-new.vercel.app/research",
+    "status": 402,
+    "headers": {
+      "server": "Vercel",
+      "x-vercel-error": "DEPLOYMENT_DISABLED",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::c5qm5-1796643287237-e5e0e2302ebe "
+  },
+  {
+    "url": "https://valueweave-new-vw-93d7.vercel.app/research",
+    "status": 302,
+    "headers": {
+      "server": "Vercel",
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-vw-93d7.vercel.app%2Fresearch&nonce=6525e40cc635454c384fb9d1234ed16a3e628976e527fd0981ee84a59b6d0260",
+      "content-type": "text/plain"
+    }
+  },
+  {
+    "url": "https://valueweave-static.vercel.app/",
+    "status": 404,
+    "headers": {
+      "server": "Vercel",
+      "x-vercel-error": "DEPLOYMENT_NOT_FOUND",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_excerpt": "The deployment could not be found on Vercel. DEPLOYMENT_NOT_FOUND cle1::ssq7w-1796643287621-910efedc6e4a "
+  },
+  {
+    "url": "https://valueweave.vercel.app/",
+    "status": 402,
+    "headers": {
+      "server": "Vercel",
+      "x-vercel-error": "DEPLOYMENT_DISABLED",
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::z7sv8-1796643287767-0da76efe815d "
+  }
+]

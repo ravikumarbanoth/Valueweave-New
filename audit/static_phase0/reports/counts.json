@@ -1,0 +1,58 @@
+{
+  "note": "Rows an anonymous visitor can see (row-level security applies). Counts only; no rows read.",
+  "counts": {
+    "opportunities": 507,
+    "opportunities (status=open)": 507,
+    "collaborator_profiles": 0,
+    "profiles": 22,
+    "questions": 0,
+    "answers": 0,
+    "connections": 0,
+    "founder_matches": 0,
+    "notifications": 0,
+    "subscriptions": 0,
+    "user_feedback": 0,
+    "user_requests": 0,
+    "page_views": 0,
+    "visitor_sessions": 0,
+    "search_events": 0,
+    "research_articles": 42,
+    "kg_roadmaps": 0,
+    "kg_resources": 0,
+    "kg_skills": 0,
+    "kg_schemes": 1,
+    "kg_district_profiles": 0,
+    "announcements": 0,
+    "platform_settings": 40
+  },
+  "cms_tables": {
+    "kg_roadmaps": {
+      "visible_rows": 0,
+      "rows": []
+    },
+    "kg_resources": {
+      "visible_rows": 0,
+      "rows": []
+    },
+    "kg_skills": {
+      "visible_rows": 0,
+      "rows": []
+    },
+    "kg_schemes": {
+      "visible_rows": 1,
+      "rows": [
+        {
+          "slug": "pradhan-mantri-mudra-yojana",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "status": "published",
+          "content_chars": 1597,
+          "updated_at": "2026-06-20"
+        }
+      ]
+    },
+    "kg_district_profiles": {
+      "visible_rows": 0,
+      "rows": []
+    }
+  }
+}

@@ -147,6 +147,10 @@ def norm(v):
     return json.dumps(v, sort_keys=True, ensure_ascii=False)
 
 
+#: Columns the graph build stamps with the build date, not knowledge content.
+DATE_STAMPS = {"created_at", "updated_at", "derived_at"}
+
+
 def knowledge():
     out = {"tables": {}, "git_transform_errors": 0}
     git_tables, sb_tables = {}, {}
@@ -166,10 +170,20 @@ def knowledge():
         g = git_tables[spec.name]
         only_git = sorted(set(g) - set(active))
         only_sb = sorted(set(active) - set(g))
-        mismatch = []
+        mismatch, column_sets, date_only = [], Counter(), 0
         for k in sorted(set(g) & set(active)):
             if g[k]["sync_content_hash"] != active[k].get("sync_content_hash"):
                 diffs = [c for c in spec.columns if norm(g[k].get(c)) != norm(active[k].get(c))]
+                column_sets[",".join(diffs) or "(no column differs after normalisation)"] += 1
+                # Proof, per row: with Supabase's build-date stamps substituted, does the
+                # Git row hash to exactly the hash Supabase stored? Then the only
+                # difference in that row is the date stamps.
+                if diffs and set(diffs) <= DATE_STAMPS:
+                    probe = dict(g[k])
+                    for c in diffs:
+                        probe[c] = active[k].get(c)
+                    if content_hash(probe) == active[k].get("sync_content_hash"):
+                        date_only += 1
                 mismatch.append({"key": k, "columns": diffs,
                                  "examples": {c: {"git": str(g[k].get(c))[:160], "supabase": str(active[k].get(c))[:160]} for c in diffs[:3]}})
         versions = Counter(r.get("sync_version") for r in active.values())
@@ -179,7 +193,10 @@ def knowledge():
             "supabase_rows_soft_deleted": len(sb) - len(active),
             "only_in_git": len(only_git), "only_in_git_keys": only_git[:50],
             "only_in_supabase": len(only_sb), "only_in_supabase_keys": only_sb[:50],
-            "hash_mismatches": len(mismatch), "hash_mismatch_detail": mismatch[:40],
+            "hash_mismatches": len(mismatch),
+            "hash_mismatch_column_sets": dict(column_sets),
+            "hash_mismatches_explained_by_date_stamps_only": date_only,
+            "hash_mismatch_detail": mismatch[:40],
             "supabase_extra_columns": sorted({c for r in sb_rows for c in r} - set(spec.columns) - set(SYNC_COLUMNS) - {"sync_pending_fields"}),
             "supabase_sync_versions": dict(versions.most_common(5)),
             "supabase_synced_at_range": [synced[0], synced[-1]] if synced else None,
@@ -255,7 +272,33 @@ def counts():
             "content_chars": sum(len(str(r.get(c) or "")) for c in ("description", "summary", "rich_text", "ai_summary", "content", "body")),
             "updated_at": str(r.get("updated_at"))[:10] if r.get("updated_at") else None} for r in rows]}
     out["cms_tables"] = cms
+    out["opportunities_profile"] = opportunities_profile()
     return out
+
+
+def opportunities_profile():
+    """Aggregates only. No row, owner id or free text leaves this function."""
+    rows, err = fetch_all("opportunities", select="*")
+    if err:
+        return {"error": err}
+    owners = Counter(r.get("owner_id") for r in rows)
+    month = Counter(str(r.get("created_at"))[:7] for r in rows)
+    day = Counter(str(r.get("created_at"))[:10] for r in rows)
+    def top(col, n=25):
+        return dict(Counter(str(r.get(col)) for r in rows).most_common(n)) if rows and col in rows[0] else None
+    desc = [len(str(r.get("description") or "")) for r in rows]
+    return {
+        "rows": len(rows),
+        "columns": sorted({c for r in rows for c in r}),
+        "distinct_owners": len(owners),
+        "rows_per_owner_top": sorted(owners.values(), reverse=True)[:10],
+        "created_by_month": dict(sorted(month.items())),
+        "busiest_days": dict(day.most_common(8)),
+        "by_state": top("state"), "by_district": top("district", 40), "by_category": top("category"),
+        "by_status": top("status"), "by_collaboration_type": top("collaboration_type"),
+        "description_chars": {"min": min(desc), "median": sorted(desc)[len(desc) // 2], "max": max(desc)} if desc else None,
+        "distinct_titles": len({str(r.get("title")).strip().lower() for r in rows}),
+    }
 
 
 # ---------------------------------------------------------------------- hosting

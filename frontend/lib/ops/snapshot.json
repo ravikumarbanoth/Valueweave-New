@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-31T11:25:18+00:00",
+  "generated_at": "2026-12-07T16:42:48+00:00",
   "overview": {
     "entities": 647,
     "relationships": 865,
@@ -196,12 +196,12 @@
     }
   },
   "freshness": {
-    "fresh": 647,
-    "ageing": 0,
+    "fresh": 0,
+    "ageing": 647,
     "stale": 0,
     "unknown": 0,
-    "median_age_days": 3,
-    "oldest_days": 3,
+    "median_age_days": 101,
+    "oldest_days": 101,
     "stale_by_package": {}
   },
   "collection": {
@@ -213,7 +213,7 @@
       "retired": 0,
       "dead": 0,
       "failing": 0,
-      "stale": 3,
+      "stale": 4,
       "never_fetched": 6,
       "errors_last_run": 0,
       "queued_last_run": 0
@@ -224,19 +224,25 @@
         "check": "stale",
         "severity": "WARN",
         "source_id": "fix-rss-001",
-        "detail": "nothing new for 674h against a daily cadence (24h) — publishing may have stopped"
+        "detail": "nothing new for 3032h against a daily cadence (24h) — publishing may have stopped"
       },
       {
         "check": "stale",
         "severity": "WARN",
         "source_id": "fix-atom-001",
-        "detail": "nothing new for 674h against a daily cadence (24h) — publishing may have stopped"
+        "detail": "nothing new for 3032h against a daily cadence (24h) — publishing may have stopped"
       },
       {
         "check": "stale",
         "severity": "WARN",
         "source_id": "fix-json-001",
-        "detail": "nothing new for 674h against a weekly cadence (168h) — publishing may have stopped"
+        "detail": "nothing new for 3032h against a weekly cadence (168h) — publishing may have stopped"
+      },
+      {
+        "check": "stale",
+        "severity": "WARN",
+        "source_id": "fix-csv-001",
+        "detail": "nothing new for 3032h against a monthly cadence (720h) — publishing may have stopped"
       },
       {
         "check": "never_verified",
@@ -276,16 +282,17 @@
       }
     ],
     "queue": {
-      "total": 76,
+      "total": 80,
       "by_state": {
         "DUPLICATE": 1,
-        "NEEDS_REVIEW": 75
+        "NEEDS_REVIEW": 79
       },
       "awaiting_review_by_type": {
         "Skill": 53,
         "BusinessOpportunity": 10,
         "GovernmentScheme": 4,
         "TrainingProvider": 4,
+        "KnowledgeGap": 4,
         "MSME": 2,
         "Certification": 1,
         "Machinery": 1
@@ -293,7 +300,7 @@
       "awaiting_review_by_stars": {
         "3": 6,
         "2": 68,
-        "1": 1
+        "1": 5
       }
     },
     "top_of_queue": [
@@ -416,8 +423,8 @@
     ]
   },
   "quality": {
-    "overall": 73.0,
-    "grade": "B",
+    "overall": 65.8,
+    "grade": "C",
     "dimensions_scored": 7,
     "dimensions_unknown": 1,
     "dimensions": [
@@ -435,8 +442,8 @@
       },
       {
         "name": "freshness",
-        "value": 100.0,
-        "detail": "647 fresh, 0 ageing, 0 stale",
+        "value": 50.0,
+        "detail": "0 fresh, 647 ageing, 0 stale",
         "formula": "(fresh + ageing÷2) ÷ entities with a known date"
       },
       {
@@ -447,8 +454,8 @@
       },
       {
         "name": "research_completeness",
-        "value": 94.0,
-        "detail": "2460 of 40799 dataset cells hold PENDING_VERIFICATION",
+        "value": 93.9,
+        "detail": "2551 of 42087 dataset cells hold PENDING_VERIFICATION",
         "formula": "1 − (PENDING cells ÷ all cells)"
       },
       {
@@ -471,6 +478,7 @@
       }
     ],
     "concerns": [
+      "freshness",
       "verification",
       "vocabulary_join"
     ]

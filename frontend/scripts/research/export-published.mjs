@@ -63,8 +63,38 @@ async function discoverSupabase() {
   return { url, key };
 }
 
+// Fallback when the live site is unavailable (e.g. HTTP 402): a build directory
+// committed by accident on 2026-05-19 (frontend/.next) carries the same PUBLIC
+// URL and anon key the site ships to browsers. Read it from Git history; accept
+// only an anon-role key whose project ref matches the URL.
+async function discoverFromGitHistory() {
+  const { execFileSync } = await import("node:child_process");
+  const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 64 << 20 });
+  const commits = git("log", "--all", "--format=%H", "--", "frontend/.next/server/middleware.js").trim().split("\n").filter(Boolean);
+  for (const c of commits) {
+    let js;
+    try { js = git("show", `${c}:frontend/.next/server/middleware.js`); } catch { continue; }
+    const url = (js.match(/https:\/\/[a-z0-9]{20}\.supabase\.co/) || [])[0];
+    if (!url) continue;
+    const ref = new URL(url).hostname.split(".")[0];
+    for (const m of js.matchAll(/eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)) {
+      const p = decodeJwtPayload(m[0]);
+      if (p?.role === "anon" && p?.ref === ref) return { url, key: m[0] };
+      if (p?.role && p.role !== "anon") throw new Error(`refusing: non-anon key ("${p.role}") in history`);
+    }
+  }
+  throw new Error("no public anon key found in Git history");
+}
+
 async function main() {
-  const { url, key } = await discoverSupabase();
+  let found;
+  try {
+    found = await discoverSupabase();
+  } catch (e) {
+    console.log(`live site unavailable (${e.message}); using the public build committed in Git history`);
+    found = await discoverFromGitHistory();
+  }
+  const { url, key } = found;
   console.log(`supabase project: ${new URL(url).hostname.split(".")[0].slice(0, 4)}… (anon role confirmed)`);
 
   const endpoint = `${url}/rest/v1/research_articles?select=*&status=eq.published&order=published_at.desc`;

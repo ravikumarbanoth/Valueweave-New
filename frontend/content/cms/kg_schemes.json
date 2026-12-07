@@ -1,0 +1,66 @@
+{
+  "note": "Published rows of public.kg_schemes, exported read-only from Supabase for the static site. Personal columns removed. Edit by pull request; the admin editor no longer changes the public site.",
+  "dropped_columns": [],
+  "rows": [
+    {
+      "ai_summary": "PMMY is one of India's most important entrepreneurship financing schemes. It enables small business owners, self-employed professionals, and first-time entrepreneurs to access collateral-free loans up to ₹20 lakh through banks and financial institutions. The scheme is particularly useful for district-level businesses such as repair centers, diagnostic collection centers, tailoring units, food processing units, EV service centers, dairy businesses, rural logistics services, and micro-manufacturing enterprises.",
+      "application_link": "https://www.mudra.org.in",
+      "created_at": "2026-06-20T09:47:12.857257+00:00",
+      "department": "Department of Financial Services, Ministry of Finance, Government of India",
+      "eligibility": "Indian citizen\n\nNon-corporate, non-farm small/micro enterprises\n\nNew or existing business owners\n\nSmall manufacturers, traders, artisans, service providers, repair shops, food processing units, transport operators, professionals, and other micro-enterprises\n\nApplicants must have a viable business plan\n\nMust not be a defaulter with any bank or financial institution",
+      "faq_json": [
+        {
+          "answer": "Pradhan Mantri Mudra Yojana is a Government of India scheme providing collateral-free loans to micro and small businesses.",
+          "question": "What is PMMY?"
+        },
+        {
+          "answer": "No, eligible PMMY loans are generally collateral-free.",
+          "question": "Is collateral required under PMMY?"
+        },
+        {
+          "answer": "Eligible businesses can access loans up to ₹20 lakh under applicable PMMY categories and lender guidelines.",
+          "question": "What is the maximum loan amount available?"
+        },
+        {
+          "answer": "Yes, first-time entrepreneurs with a viable business plan can apply.",
+          "question": "Can a new entrepreneur apply?"
+        },
+        {
+          "answer": "Manufacturing, trading, service, repair, transport, food processing, agriculture-allied and other micro-enterprises are eligible.",
+          "question": "Which businesses are eligible?"
+        }
+      ],
+      "id": "0db20dbd-87d9-4514-bcbb-d7e16fd6b4bf",
+      "loan_amount": "Shishu: Up to ₹50,000  Kishor: ₹50,001 to ₹5,00,000  Tarun: ₹5,00,001 to ₹10,00,000  Tarun Plus: ₹10,00,001 to ₹20,00,000 (subject to current PMMY guidelines and lender eligibility)",
+      "meta_description": "Apply for Pradhan Mantri Mudra Yojana (PMMY) and access collateral-free business loans up to ₹20 lakh. Learn eligibility, loan categories, benefits, and application process for entrepreneurs and small businesses.",
+      "meta_title": "Pradhan Mantri Mudra Yojana (PMMY) 2026 | Collateral-Free Business Loans up to ₹20 Lakh",
+      "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+      "published_at": "2026-06-20T09:47:22.274+00:00",
+      "rich_text": "Key Benefits\n\nNo collateral required for eligible loans\n\nSupports both new and existing businesses\n\nAvailable through most public and private banks\n\nEncourages entrepreneurship in rural and urban areas\n\nSupports women and socially disadvantaged entrepreneurs\n\nSuitable Businesses\n\nEV Repair Centers\n\nDiagnostic Collection Centers\n\nMobile Repair Shops\n\nTailoring Units\n\nDairy Businesses\n\nFood Processing Units\n\nDigital Service Centers\n\nAgri Support Services\n\nLocal Manufacturing Units\n\nSkill-Based Service Enterprises\n\nDocuments Typically Required\n\nAadhaar Card\n\nPAN Card\n\nAddress Proof\n\nBusiness Plan\n\nBank Account Details\n\nBusiness Registration (if applicable)\n\nQuotations for equipment (if required)",
+      "slug": "pradhan-mantri-mudra-yojana",
+      "status": "published",
+      "structured_data": {
+        "url": "https://www.mudra.org.in",
+        "name": "Pradhan Mantri Mudra Yojana",
+        "@type": "GovernmentService",
+        "@context": "https://schema.org",
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Entrepreneurs and Micro Enterprises"
+        },
+        "provider": {
+          "name": "Ministry of Finance, Government of India",
+          "@type": "GovernmentOrganization"
+        },
+        "areaServed": "India",
+        "description": "Collateral-free business loans for micro and small enterprises under the Pradhan Mantri Mudra Yojana.",
+        "serviceType": "Business Loan Assistance",
+        "alternateName": "PMMY"
+      },
+      "subsidy": "No direct subsidy under PMMY. The scheme provides collateral-free loans through banks, NBFCs, Small Finance Banks, Regional Rural Banks, and Micro Finance Institutions.",
+      "summary": "Pradhan Mantri Mudra Yojana (PMMY) is a flagship Government of India scheme that provides collateral-free loans to micro and small enterprises. The scheme supports entrepreneurs in manufacturing, trading, services, agriculture-allied activities, and local businesses. Loans are categorized into Shishu, Kishor, Tarun, and Tarun Plus based on business stage and funding requirements.",
+      "target_group": "Aspiring entrepreneurs  Youth  Women entrepreneurs  SC/ST entrepreneurs  OBC entrepreneurs  Rural entrepreneurs  Micro and small business owners  Self-employed professionals  Service sector enterprises  Manufacturing units  Repair and maintenance businesses  Food processing businesses",
+      "updated_at": "2026-06-20T09:47:22.475171+00:00"
+    }
+  ]
+}

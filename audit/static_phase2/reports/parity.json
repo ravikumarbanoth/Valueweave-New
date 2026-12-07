@@ -1,0 +1,74 @@
+{
+  "kg_agriculture": {
+    "static_rows": 45,
+    "supabase_rows": 45,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 0
+  },
+  "kg_businesses": {
+    "static_rows": 85,
+    "supabase_rows": 85,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 0
+  },
+  "kg_districts": {
+    "static_rows": 61,
+    "supabase_rows": 61,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 0
+  },
+  "kg_entities": {
+    "static_rows": 647,
+    "supabase_rows": 647,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 1294
+  },
+  "kg_industries": {
+    "static_rows": 24,
+    "supabase_rows": 24,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 0
+  },
+  "kg_relationships": {
+    "static_rows": 865,
+    "supabase_rows": 865,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 865
+  },
+  "kg_schemes": {
+    "static_rows": 40,
+    "supabase_rows": 40,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 0
+  },
+  "kg_skills": {
+    "static_rows": 45,
+    "supabase_rows": 45,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 0
+  },
+  "kg_vocabulary_map": {
+    "static_rows": 202,
+    "supabase_rows": 202,
+    "differences": 0,
+    "difference_examples": [],
+    "column_notes": [],
+    "date_stamp_differences_ignored": 0
+  }
+}

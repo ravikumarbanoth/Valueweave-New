@@ -1,0 +1,120 @@
+{
+  "types": {
+    "District": {
+      "rows": 61,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 2
+    },
+    "Industry": {
+      "rows": 78,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 14
+    },
+    "BusinessOpportunity": {
+      "rows": 45,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 12
+    },
+    "MSME": {
+      "rows": 40,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 10
+    },
+    "Skill": {
+      "rows": 45,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 8
+    },
+    "GovernmentScheme": {
+      "rows": 40,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 7
+    },
+    "Crop": {
+      "rows": 45,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 8
+    },
+    "Certification": {
+      "rows": 30,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 6
+    },
+    "Institution": {
+      "rows": 66,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 10
+    },
+    "TrainingProvider": {
+      "rows": 25,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 8
+    },
+    "Machinery": {
+      "rows": 69,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 10
+    },
+    "Market": {
+      "rows": 11,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 2
+    },
+    "FinancialInstitution": {
+      "rows": 21,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 5
+    },
+    "RawMaterial": {
+      "rows": 21,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 7
+    },
+    "ExportCountry": {
+      "rows": 29,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 1
+    },
+    "Soil": {
+      "rows": 10,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 3
+    },
+    "ClimateZone": {
+      "rows": 8,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 3
+    },
+    "State": {
+      "rows": 2,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 0
+    },
+    "Country": {
+      "rows": 1,
+      "list_order_identical": true,
+      "top50_same_set": true,
+      "confidence_tie_groups": 0
+    }
+  },
+  "list_order_mismatches": 0,
+  "top50_set_mismatches": 0
+}

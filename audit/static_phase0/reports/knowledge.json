@@ -23,6 +23,10 @@
       "only_in_supabase": 0,
       "only_in_supabase_keys": [],
       "hash_mismatches": 647,
+      "hash_mismatch_column_sets": {
+        "created_at,updated_at": 647
+      },
+      "hash_mismatches_explained_by_date_stamps_only": 647,
       "hash_mismatch_detail": [
         {
           "key": "vw:businessopportunity:agricultural-seed-cleaning-grading-and-processing-unit",
@@ -736,6 +740,10 @@
       "only_in_supabase": 0,
       "only_in_supabase_keys": [],
       "hash_mismatches": 865,
+      "hash_mismatch_column_sets": {
+        "derived_at": 865
+      },
+      "hash_mismatches_explained_by_date_stamps_only": 865,
       "hash_mismatch_detail": [
         {
           "key": "vwr:000001",
@@ -1260,6 +1268,8 @@
       "only_in_supabase": 0,
       "only_in_supabase_keys": [],
       "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
       "hash_mismatch_detail": [],
       "supabase_extra_columns": [],
       "supabase_sync_versions": {
@@ -1302,6 +1312,8 @@
       "only_in_supabase": 0,
       "only_in_supabase_keys": [],
       "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
       "hash_mismatch_detail": [],
       "supabase_extra_columns": [],
       "supabase_sync_versions": {
@@ -1349,6 +1361,8 @@
       "only_in_supabase": 0,
       "only_in_supabase_keys": [],
       "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
       "hash_mismatch_detail": [],
       "supabase_extra_columns": [],
       "supabase_sync_versions": {
@@ -1397,6 +1411,8 @@
       "only_in_supabase": 0,
       "only_in_supabase_keys": [],
       "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
       "hash_mismatch_detail": [],
       "supabase_extra_columns": [],
       "supabase_sync_versions": {
@@ -1433,6 +1449,8 @@
       "only_in_supabase": 0,
       "only_in_supabase_keys": [],
       "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
       "hash_mismatch_detail": [],
       "supabase_extra_columns": [],
       "supabase_sync_versions": {
@@ -1476,6 +1494,8 @@
       "only_in_supabase": 0,
       "only_in_supabase_keys": [],
       "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
       "hash_mismatch_detail": [],
       "supabase_extra_columns": [],
       "supabase_sync_versions": {

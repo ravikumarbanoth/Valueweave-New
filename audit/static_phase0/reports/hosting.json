@@ -7,7 +7,7 @@
       "x-vercel-error": "DEPLOYMENT_DISABLED",
       "content-type": "text/plain; charset=utf-8"
     },
-    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::tn22w-1796643284592-7079bc5f564e "
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED sfo1::gpwxb-1796643426589-beb9cf4fd077 "
   },
   {
     "url": "https://valueweave.in/research",
@@ -17,7 +17,7 @@
       "x-vercel-error": "DEPLOYMENT_DISABLED",
       "content-type": "text/plain; charset=utf-8"
     },
-    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::z7sv8-1796643284876-6992e9c8f6da "
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED sfo1::fgf8g-1796643426680-3a3fac61fdf8 "
   },
   {
     "url": "https://www.valueweave.in/",
@@ -27,7 +27,7 @@
       "x-vercel-error": "DEPLOYMENT_DISABLED",
       "content-type": "text/plain; charset=utf-8"
     },
-    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::klf8j-1796643285248-4ca44a1bc4f8 "
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED sfo1::5gl4t-1796643426868-3bab7121b19d "
   },
   {
     "url": "https://valueweave-new-ravi-kumar-banoth-s-projects.vercel.app/",
@@ -37,7 +37,7 @@
       "x-vercel-error": "DEPLOYMENT_DISABLED",
       "content-type": "text/plain; charset=utf-8"
     },
-    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::fslc4-1796643285435-3578dfa85c35 "
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED sfo1::7q6kb-1796643426968-2126d6d0293f "
   },
   {
     "url": "https://valueweave-new-7f1t.vercel.app/",
@@ -70,7 +70,7 @@
     "status": 302,
     "headers": {
       "server": "Vercel",
-      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-7f1t-git-research-static-migration-vw-93d7.vercel.app%2Fresearch&nonce=a13581537c52217e27fec5b0fc84ab2cc36dc357c2c2e8a9081934be2b5fbd6d",
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-7f1t-git-research-static-migration-vw-93d7.vercel.app%2Fresearch&nonce=9671e0aaba210c03fc4b297ace4486621b447b056ce8b154933f35a4d805eb29",
       "content-type": "text/plain"
     }
   },
@@ -79,7 +79,7 @@
     "status": 302,
     "headers": {
       "server": "Vercel",
-      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-7f1t-git-main-vw-93d7.vercel.app%2Fresearch&nonce=9ec068aad4eb907dc661b9bd0771fd83da77ee1d84abb7c9b9c4d97b59183c5f",
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-7f1t-git-main-vw-93d7.vercel.app%2Fresearch&nonce=88e8effa7624fbf2437fe1da5b89b04ac167e4ff81ee6619a7af7cbf9b1a9de9",
       "content-type": "text/plain"
     }
   },
@@ -91,7 +91,7 @@
       "x-vercel-error": "DEPLOYMENT_DISABLED",
       "content-type": "text/plain; charset=utf-8"
     },
-    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::mfdt2-1796643287074-4687930711fc "
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED sfo1::7z996-1796643427978-0d0c39e09f79 "
   },
   {
     "url": "https://valueweave-new.vercel.app/research",
@@ -101,14 +101,14 @@
       "x-vercel-error": "DEPLOYMENT_DISABLED",
       "content-type": "text/plain; charset=utf-8"
     },
-    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::c5qm5-1796643287237-e5e0e2302ebe "
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED sfo1::q8r9m-1796643428075-41b07212b80b "
   },
   {
     "url": "https://valueweave-new-vw-93d7.vercel.app/research",
     "status": 302,
     "headers": {
       "server": "Vercel",
-      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-vw-93d7.vercel.app%2Fresearch&nonce=6525e40cc635454c384fb9d1234ed16a3e628976e527fd0981ee84a59b6d0260",
+      "location": "https://vercel.com/sso-api?url=https%3A%2F%2Fvalueweave-new-vw-93d7.vercel.app%2Fresearch&nonce=64619cf2fad28b2760ab446aefbef9263e1f79bbe9786470aaaee95b3d0c834a",
       "content-type": "text/plain"
     }
   },
@@ -120,7 +120,7 @@
       "x-vercel-error": "DEPLOYMENT_NOT_FOUND",
       "content-type": "text/plain; charset=utf-8"
     },
-    "body_excerpt": "The deployment could not be found on Vercel. DEPLOYMENT_NOT_FOUND cle1::ssq7w-1796643287621-910efedc6e4a "
+    "body_excerpt": "The deployment could not be found on Vercel. DEPLOYMENT_NOT_FOUND sfo1::64rpf-1796643428378-e018e9ccc07b "
   },
   {
     "url": "https://valueweave.vercel.app/",
@@ -130,6 +130,6 @@
       "x-vercel-error": "DEPLOYMENT_DISABLED",
       "content-type": "text/plain; charset=utf-8"
     },
-    "body_excerpt": "Payment required DEPLOYMENT_DISABLED cle1::z7sv8-1796643287767-0da76efe815d "
+    "body_excerpt": "Payment required DEPLOYMENT_DISABLED sfo1::gcbsk-1796643428462-616772d4ec4d "
   }
 ]

@@ -79,7 +79,9 @@ class ContinuityTest(unittest.TestCase):
         self.assertLess(fork, 64)  # py-16, the smallest padding on the homepage
 
     def test_sections_no_longer_paint_over_the_network(self):
-        for f in ("HomeVideoEmbed.jsx", "HomeFeatureGrid.jsx", "HomeLiveActivityClient.jsx",
+        # HomeLiveActivityClient was replaced by HomeResearchCoverage in static
+        # Phase 3 and removed in Phase 4.
+        for f in ("HomeVideoEmbed.jsx", "HomeFeatureGrid.jsx", "HomeResearchCoverage.jsx",
                   "HomeWhySection.jsx", "HomeSectorsSection.jsx"):
             first = re.search(r"<section[^>]*className=\"([^\"]*)\"", read(COMP / f)).group(1)
             self.assertNotIn("bg-warm", first, f)

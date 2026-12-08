@@ -391,47 +391,38 @@ class HighlightTest(UniversalBase):
 
 # ═══════════════════════════ 6. the route
 class SuggestRouteTest(unittest.TestCase):
+    """The suggest route earned its place while the index lived in server
+    memory. Static Phase 3 moved ranking into the browser over
+    /search-index.json, and Phase 4 retired the route (a retired pattern
+    served by the static not-found page). What the route guaranteed now has
+    to hold in the box itself."""
 
     def setUp(self):
-        self.src = code(ROUTE)
+        self.box = code(FE / "components" / "search" / "LiveSearch.jsx")
+        self.core = code(FE / "lib" / "search" / "core.js")
+
+    def test_the_route_is_retired(self):
+        from tests.static_site import assert_retired
+        assert_retired(self, "api", "/api/search/suggest")
 
     def test_a_short_query_is_not_an_error(self):
         """Someone typed one letter. They are still going."""
-        self.assertIn("q.length < MIN_QUERY", self.src)
-        self.assertIn("items: []", self.src)
+        self.assertIn("const MIN_CHARS = 2", self.box)
+        self.assertIn("if (q.length < MIN_QUERY) return [];", self.core)
 
     def test_a_failure_is_an_empty_list_and_not_a_500(self):
-        """A search box that errors while you type is worse than one that
-        finds nothing: it is the only signal the reader gets and it says the
-        site is broken."""
-        block = self.src[self.src.index("} catch {"):]
-        self.assertIn("items: []", block)
-        self.assertIn("status: 200", block)
-
-    def test_the_query_is_bounded(self):
-        self.assertIn("MAX_QUERY", self.src)
-        self.assertIn("slice(0, MAX_QUERY)", self.src)
-
-    def test_it_is_cacheable(self):
-        """Nothing in the answer depends on the visitor."""
-        self.assertIn("s-maxage", self.src)
-
-    def test_it_is_rate_limited(self):
-        """The only public API surface, and every request scans ~660 documents.
-        Cheap once, not cheap ten thousand times a second from one address."""
-        self.assertIn("MAX_PER_WINDOW", self.src)
-        self.assertIn("429", self.src)
-        self.assertIn("Retry-After", self.src)
+        """If the index cannot load, the box empties and the form still submits."""
+        self.assertIn("catch {", self.box)
+        self.assertIn("setItems([])", self.box)
+        # The index fetch is retried on the next keystroke, never cached as failed.
+        self.assertIn("rawPromise = null", read(FE / "lib" / "search" / "browser.js"))
 
     def test_being_limited_leaves_the_box_usable(self):
-        """The client treats a failed request as "leave what is on screen", so
-        a limited visitor keeps their last suggestions and a working Search
-        button rather than getting an error."""
-        block = self.src[self.src.index("if (!allowed("):]
-        self.assertIn("items: []", block[:block.index("}\n")])
+        """There is no server to rate-limit: one static file, fetched once."""
+        self.assertIn("loadSearchIndex", self.box)
+        self.assertNotIn("/api/", self.box)
 
 
-# ═══════════════════════════ 7. the generated aliases
 class EntityAliasTest(unittest.TestCase):
 
     def test_the_file_is_generated_and_says_so(self):

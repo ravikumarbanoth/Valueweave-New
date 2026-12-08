@@ -21,7 +21,7 @@ const SITE = arg("--site"), OLD = arg("--old"), OUT = arg("--out");
 const json = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 
 const PAGES = ["/", "/research", "/research/battery-recycling-business-india", "/research/aif-agriculture-infrastructure-fund-telugu",
-  "/ideas", "/ideas/soil-testing-micro-lab", "/districts", "/districts/warangal", "/district/medak", "/business-ideas/guntur",
+  "/ideas", "/ideas/soil-testing-micro-lab", "/districts", "/districts/warangal", "/districts/medak", "/districts/hyderabad", "/business-ideas/guntur",
   "/schemes", "/schemes/pradhan-mantri-mudra-yojana", "/skills", "/resources", "/readiness", "/manufacturing", "/ai",
   "/knowledge", "/knowledge?type=skill", "/knowledge?type=msme&page=2", "/knowledge?q=electrician", "/knowledge?q=zzzzqq",
   "/knowledge/district/warangal", "/knowledge/business/aluminium-fabrication", "/opportunity-radar", "/opportunity-radar/students",
@@ -49,6 +49,24 @@ for (const path of PAGES) {
   report.pages.push({ path, status: res?.status(), requests: requests.length, supabase_or_api: bad, page_errors: errors });
   if (bad.length || errors.length || (res && res.status() >= 400)) report.violations.push({ path, status: res?.status(), bad, errors });
   console.log(`${bad.length || errors.length ? "FAIL" : "ok  "} ${res?.status()} ${path}  (${requests.length} requests${bad.length ? `, ${bad.length} to Supabase/API` : ""}${errors.length ? `, ${errors.length} errors` : ""})`);
+  await page.close();
+}
+
+// Retired features and unknown URLs: HTTP 404 and the static not-found page,
+// whose heading says which (the retired check runs in the browser).
+for (const [path, heading] of [["/dashboard", "This feature has been retired"], ["/profile/someone", "This feature has been retired"],
+  ["/questions", "This feature has been retired"], ["/no-such-page", "find that page"]]) {
+  const page = await browser.newPage();
+  const errors = [], requests = [];
+  page.on("pageerror", (e) => errors.push(String(e.message).slice(0, 200)));
+  page.on("request", (r) => requests.push(r.url()));
+  const res = await page.goto(SITE + path, { waitUntil: "networkidle" });
+  const text = (await page.locator('[data-testid="not-found-heading"]').textContent().catch(() => "")) || "";
+  const bad = requests.filter((u) => isSupabase(u) || isApi(u));
+  const ok = res?.status() === 404 && text.includes(heading) && !errors.length && !bad.length;
+  (report.not_found ??= []).push({ path, status: res?.status(), heading: text.trim(), ok });
+  if (!ok) report.violations.push({ path, status: res?.status(), heading: text.trim(), errors, bad });
+  console.log(`${ok ? "ok  " : "FAIL"} ${res?.status()} ${path}  "${text.trim()}"`);
   await page.close();
 }
 

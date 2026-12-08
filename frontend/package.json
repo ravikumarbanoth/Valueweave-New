@@ -9,7 +9,8 @@
     "serve": "next start -p 3000 -H 0.0.0.0",
     "lint": "next lint",
     "research:validate": "node scripts/research/validate.mjs",
-    "static:validate": "node scripts/static/validate-static.mjs && node scripts/static/build-redirects.mjs --check"
+    "static:validate": "node scripts/static/validate-static.mjs && node scripts/static/build-redirects.mjs --check",
+    "static:export": "node scripts/static/export-build.mjs --out out && node scripts/static/check-export.mjs --out out"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.1",

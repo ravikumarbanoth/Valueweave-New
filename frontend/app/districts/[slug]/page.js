@@ -24,11 +24,19 @@ import { DISTRICTS } from "@/lib/districts-data";
 import staticDistricts from "@/data/districts.json";
 import DistrictIntelligencePanel from "@/components/knowledge/DistrictIntelligencePanel";
 import { getDistrictKnowledge, resolveTerms } from "@/lib/knowledge";
-import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
+import { buildBaseMetadata, buildDistrictMetadata, localBusinessJsonLd, breadcrumbJsonLd, pageSummaryJsonLd, BASE_URL } from "@/lib/seo";
+import SiteNavbar from "@/components/SiteNavbar";
+import SnapshotPanel from "@/components/geo/SnapshotPanel";
+import { DistrictProfile } from "@/components/district/DistrictProfile";
+import { getAllArticles } from "@/lib/mdx";
+import { getDistrictRelatedLinks } from "@/lib/internal-links";
 
 // Static: this page reads only the static content files (content/knowledge,
 // content/cms, content/site), which change by commit and redeploy, so it is
 // built once and not regenerated on request.
+
+// Every page is prerendered; any other slug is a 404 (static export ready).
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   const slugs = new Set([...DISTRICTS.map((district) => district.slug), ...staticDistricts.map((district) => district.slug)]);
@@ -39,7 +47,10 @@ export function generateMetadata({ params }) {
   const district = DISTRICTS.find((item) => item.slug === params.slug);
   const districtKnowledge = staticDistricts.find((item) => item.slug === params.slug);
   if (!district && !districtKnowledge) return {};
-  const name = districtKnowledge?.name || district.name;
+  // The 14 editorial districts keep the title and description their profile had
+  // at /district/<slug>, which now redirects here.
+  if (district) return buildDistrictMetadata(district);
+  const name = districtKnowledge.name;
   return buildBaseMetadata({
     title: `${name} District Intelligence | ValueWeave`,
     description:
@@ -80,6 +91,7 @@ export default async function DistrictDetailPage({ params }) {
 
   const name = districtKnowledge?.name || district.name;
   const knowledge = await loadDistrictKnowledge(name);
+  if (district) return <EditorialDistrict district={district} districtKnowledge={districtKnowledge} knowledge={knowledge} />;
 
   return (
     <ModuleShell
@@ -117,11 +129,6 @@ export default async function DistrictDetailPage({ params }) {
         />
 
         <div className="flex flex-wrap gap-2" data-testid="district-next-steps">
-          {district && (
-            <Link href={`/district/${district.slug}`} className="btn-secondary text-sm">
-              Full {name} profile and articles →
-            </Link>
-          )}
           <Link href="/knowledge?type=district" className="btn-secondary text-sm">
             Compare all districts →
           </Link>
@@ -131,5 +138,76 @@ export default async function DistrictDetailPage({ params }) {
         </div>
       </div>
     </ModuleShell>
+  );
+}
+
+// ─── Editorial districts ────────────────────────────────────────────────────
+// The 14 districts with a written profile (lib/districts-data.js). This is the
+// page that lived at /district/<slug> until Phase 4 consolidated the two
+// district routes: /district/<slug> is now a permanent redirect here, so the
+// profile, snapshot, related research and structured data moved with it. The
+// researched knowledge sits below the editorial profile, labelled as such.
+function EditorialDistrict({ district, districtKnowledge, knowledge }) {
+  const url = `${BASE_URL}/districts/${district.slug}`;
+  const allArticles = getAllArticles();
+  const relatedLinks = getDistrictRelatedLinks(district, allArticles);
+  const relatedArticles = allArticles.filter((a) => district.relatedArticleSlugs.includes(a.slug));
+  const breadcrumbs = [
+    { name: "Home", url: BASE_URL },
+    { name: "Districts", url: `${BASE_URL}/districts` },
+    { name: district.name, url },
+  ];
+  const summary = {
+    "Key Takeaways": district.profileSummary,
+    "Who should read this": `Entrepreneurs, students, skilled workers and MSMEs exploring business potential in ${district.name}.`,
+    "Investment Range": "Varies by sector and business model",
+    "District Relevance": `${district.name}, ${district.state}`,
+    "Business Potential": `Use this page to evaluate priority sectors, schemes, skills and demand signals in ${district.name}.`,
+  };
+
+  return (
+    <div className="min-h-screen bg-cream font-body">
+      <SiteNavbar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            localBusinessJsonLd(district),
+            breadcrumbJsonLd(breadcrumbs),
+            pageSummaryJsonLd({
+              url,
+              title: `Business Opportunities in ${district.name}`,
+              summary: district.profileSummary,
+              about: district.name,
+              keywords: [district.name, district.state, "district intelligence", "business opportunities"],
+            }),
+          ]),
+        }}
+      />
+      <div className="max-w-5xl mx-auto px-4 pt-6">
+        <SnapshotPanel title="District Snapshot" items={summary} />
+      </div>
+      <DistrictProfile district={district} relatedLinks={relatedLinks} relatedArticles={relatedArticles} />
+      <div className="max-w-5xl mx-auto px-4 pb-10 space-y-8">
+        {districtKnowledge?.overview && (
+          <section className="card-base p-6" data-testid="district-editorial-overview">
+            <span className="chip bg-emerald-50 text-emerald-700 border border-emerald-100 mb-3">EDITORIAL PROFILE</span>
+            <h2 className="font-display font-extrabold text-2xl text-ink mb-3">{districtKnowledge.name} Economic Profile</h2>
+            <p className="text-muted leading-relaxed">{districtKnowledge.overview}</p>
+          </section>
+        )}
+        <DistrictIntelligencePanel
+          testId="district-intelligence"
+          districtName={district.name}
+          grouped={knowledge.grouped}
+          status={knowledge.status}
+          note={knowledge.note}
+        />
+        <div className="flex flex-wrap gap-2" data-testid="district-next-steps">
+          <Link href="/knowledge?type=district" className="btn-secondary text-sm">Compare all districts →</Link>
+          <Link href="/districts" className="btn-secondary text-sm">All districts →</Link>
+        </div>
+      </div>
+    </div>
   );
 }

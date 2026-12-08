@@ -1,3 +1,4 @@
+import { districtHref } from "@/lib/districts-data";
 // District business-idea SEO pages: /business-ideas/medak, /business-ideas/warangal…
 // Pure SSG from the existing Idea Library (122 ideas) — ideas whose
 // district_fit names this district, topped up with beginner-friendly picks.
@@ -6,11 +7,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MARKETPLACE_DISTRICTS, getMarketplaceDistrict } from "@/lib/collab";
 import { IDEAS, getSector, formatINR } from "@/lib/idea-library";
-import { getDistrictBySlug } from "@/lib/districts-data";
 import { buildBaseMetadata, breadcrumbJsonLd, BASE_URL } from "@/lib/seo";
 import SiteNavbar from "@/components/SiteNavbar";
 
-const stateToSlug = (stateName) => (stateName === "Telangana" ? "telangana" : "andhra-pradesh");
+
+// Every page is prerendered; any other slug is a 404 (static export ready).
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return MARKETPLACE_DISTRICTS.map((d) => ({ district: d.slug }));
@@ -35,7 +37,6 @@ export default function DistrictBusinessIdeasPage({ params }) {
     ? IDEAS.filter((i) => i.beginner_friendly && !matched.includes(i)).slice(0, 6 - matched.length)
     : [];
   const ideas = [...matched, ...fillers].slice(0, 18);
-  const intel = getDistrictBySlug(district.slug);
 
   const breadcrumbs = [
     { name: "Home", url: BASE_URL },
@@ -90,12 +91,12 @@ export default function DistrictBusinessIdeasPage({ params }) {
           </div>
 
           <div className="mt-12 grid sm:grid-cols-3 gap-4">
-            <Link href={`/opportunities/${stateToSlug(district.state)}/${district.slug}`} className="card-base p-5 hover:border-teal-300 hover:-translate-y-1 transition-all">
-              <div className="text-2xl mb-2">🚀</div>
-              <h3 className="font-display font-bold text-sm mb-1">Open Opportunities in {district.name}</h3>
-              <p className="text-xs text-muted">Live opportunities looking for collaborators right now.</p>
+            <Link href="/schemes" className="card-base p-5 hover:border-teal-300 hover:-translate-y-1 transition-all">
+              <div className="text-2xl mb-2">🏛️</div>
+              <h3 className="font-display font-bold text-sm mb-1">Schemes &amp; Support</h3>
+              <p className="text-xs text-muted">Government schemes, loans and training that can fund and support a business in {district.name}.</p>
             </Link>
-            <Link href={intel ? `/district/${district.slug}` : "/district"} className="card-base p-5 hover:border-amber-300 hover:-translate-y-1 transition-all">
+            <Link href={districtHref(district.slug) || "/districts"} className="card-base p-5 hover:border-amber-300 hover:-translate-y-1 transition-all">
               <div className="text-2xl mb-2">📊</div>
               <h3 className="font-display font-bold text-sm mb-1">{district.name} District Intelligence</h3>
               <p className="text-xs text-muted">Industries, government schemes, and growth signals.</p>

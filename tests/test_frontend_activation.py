@@ -26,6 +26,8 @@ import re
 import unittest
 from pathlib import Path
 
+from tests.static_site import REDIRECTS, assert_removed, assert_retired
+
 ROOT = Path(__file__).resolve().parent.parent
 FE = ROOT / "frontend"
 APP = FE / "app"
@@ -183,10 +185,16 @@ class PlaceholderRemovalTest(unittest.TestCase):
             with self.subTest(symbol=symbol):
                 self.assertNotIn(f"export const {symbol}", src)
 
-    def test_the_legacy_detail_route_says_it_is_superseded(self):
-        """A page nothing links to is still reachable from a search engine."""
+    def test_the_legacy_detail_urls_are_redirects_to_their_successors(self):
+        """A page nothing links to is still reachable from a search engine.
+
+        Phase 4: reachable as a permanent redirect to the researched successor
+        or category (approved), not as a superseded copy of 2023 JSON.
+        """
         src = read(APP / "knowledge" / "[type]" / "[slug]" / "page.js")
-        self.assertIn("static-superseded-notice", src)
+        self.assertNotIn("getKnowledgeItem", src)
+        legacy = [u for u in REDIRECTS if u.startswith("/knowledge/")]
+        self.assertEqual(len(legacy), 56)
 
     def test_the_placeholder_district_dashboard_was_removed(self):
         self.assertFalse(
@@ -295,13 +303,10 @@ class NavigationTest(unittest.TestCase):
         missing = sorted(self.entity_types - labelled)
         self.assertEqual(missing, [], f"unlabelled in related lists: {missing}")
 
-    def test_recommendation_supporting_links_cover_every_type(self):
-        """The rail derives entity type from the id prefix; it must know them all."""
-        src = read(COMPONENTS / "knowledge" / "RecommendationRail.jsx")
-        block = src[src.index("const TYPE_FROM_ID"):src.index("function supportingLinks")]
-        known = set(re.findall(r':\s*"([A-Za-z]+)"', block))
-        missing = sorted(self.entity_types - known)
-        self.assertEqual(missing, [], f"supporting entities would not link: {missing}")
+    def test_the_recommendation_rail_left_with_the_dashboard(self):
+        """The rail lived on the signed-in dashboard, retired in Phase 4."""
+        assert_retired(self, "dashboard", "/dashboard")
+        assert_removed(self, "components/knowledge/RecommendationRail.jsx")
 
 
 # ═══════════════════════════════════════════════ 4. pages read live knowledge
@@ -322,14 +327,11 @@ class KnowledgeBindingTest(unittest.TestCase):
         "app/knowledge/[type]/[slug]/page.js": ["getEntityBySlug", "getConnectedKnowledge"],
         "app/districts/page.js": ["getEntitiesByType"],
         "app/districts/[slug]/page.js": ["getDistrictKnowledge", "resolveTerms"],
-        "app/district/[slug]/page.js": ["getDistrictKnowledge", "resolveTerms"],
-        # latestKnowledge always returned [] (it ordered by a column the
-        # projection never had); the dashboard keeps that empty result.
-        "app/dashboard/page.js": ["getRecommendationsByCategory"],
+        # Phase 4: /district/<slug> redirects to /districts/<slug>, which now
+        # carries the editorial profile too; /dashboard, /scale and /network
+        # are retired or redirected.
         "app/readiness/components/ReadinessSections.jsx": ["typeCounts"],
         "app/manufacturing/components/ManufacturingSections.jsx": ["typeCounts"],
-        "app/scale/components/ScaleSections.jsx": ["typeCounts"],
-        "app/network/components/NetworkSections.jsx": ["typeCounts"],
         "app/ai/components/AiSections.jsx": ["typeCounts"],
         # Phase 2 (static site): computed at build time and passed to the
         # section, instead of fetched in the browser.
@@ -348,8 +350,6 @@ class KnowledgeBindingTest(unittest.TestCase):
         """They query the projection, so they must not be client components."""
         for page in ("app/readiness/components/ReadinessSections.jsx",
                      "app/manufacturing/components/ManufacturingSections.jsx",
-                     "app/scale/components/ScaleSections.jsx",
-                     "app/network/components/NetworkSections.jsx",
                      "app/ai/components/AiSections.jsx"):
             with self.subTest(page=page):
                 src = read(FE / page)
@@ -414,10 +414,9 @@ class CapabilityStatusTest(unittest.TestCase):
     def test_the_brief_protected_capabilities_survive(self):
         """"DO NOT REMOVE: Mentors, Events, Startup Workspace, Team Workspace"."""
         readiness = read(APP / "readiness" / "components" / "ReadinessSections.jsx")
-        network = read(APP / "network" / "components" / "NetworkSections.jsx")
         self.assertIn("Mentors", readiness)
-        self.assertIn("Mentors", network)
-        self.assertIn("Events", network)
+        # Phase 4: /network (where Events lived) redirects to /resources.
+        self.assertEqual(REDIRECTS["/network"], "/resources")
 
     def test_the_homepage_no_longer_shows_a_roadmap(self):
         """"What we are building next" was removed from the homepage.
@@ -442,8 +441,10 @@ class RecommendationCardTest(unittest.TestCase):
     """Phase 11 — five required elements on every recommendation."""
 
     def setUp(self):
+        # The card serves the district and business panels. The recommendation
+        # rail that fed it supporting entities lived on the dashboard, retired
+        # in Phase 4 (see NavigationTest).
         self.card = read(COMPONENTS / "knowledge" / "KnowledgeCard.jsx")
-        self.rail = read(COMPONENTS / "knowledge" / "RecommendationRail.jsx")
 
     def test_reason_confidence_and_score_are_rendered(self):
         for prop in ("reason", "confidence", "matchScore"):
@@ -458,13 +459,6 @@ class RecommendationCardTest(unittest.TestCase):
         """The element that was computed and then dropped."""
         self.assertIn("related", self.card)
         self.assertIn("knowledge-card-related-link", self.card)
-        self.assertIn("supportingLinks", self.rail)
-        self.assertIn("supporting_entities", self.rail)
-
-    def test_only_entity_evidence_is_linked(self):
-        """profile_field and crosswalk evidence are real but not navigable."""
-        self.assertIn('e?.kind === "entity"', self.rail)
-        self.assertIn('startsWith("vw:")', self.rail)
 
     def test_related_links_are_not_nested_inside_the_card_link(self):
         """<a> inside <a> is invalid HTML and React warns at runtime."""
@@ -515,8 +509,18 @@ class NoDuplicationTest(unittest.TestCase):
         # It is an ADMIN route, behind the existing admin guard, adding no table
         # and one query. It reads a committed artifact, so every number on it is
         # reproducible with `python3 -m ops.cli status`.
+        #
+        # 82 -> 56 IN STATIC PHASE 4, DELIBERATELY.
+        # ---------------------------------------------------------------
+        # The account and community routes were retired (sign-in, dashboard,
+        # onboarding, profile, connections, notifications, opportunities,
+        # questions, roadmaps, collaborators, network, explore, get-started) and
+        # duplicates consolidated (/district -> /districts, /scale ->
+        # /manufacturing, /skills/<slug> and /resources/<slug> -> knowledge
+        # pages). Each old URL is a 301 in content/redirects/redirects.json or a
+        # retired pattern served by the static not-found page.
         self.assertEqual(
-            len(pages), 82,
+            len(pages), 56,
             "a new route needs a reason; see the note above")
 
     def test_the_only_route_this_phase_added_is_the_audience_start_page(self):
@@ -526,7 +530,7 @@ class NoDuplicationTest(unittest.TestCase):
     def test_one_district_intelligence_component_serves_both_routes(self):
         panel = COMPONENTS / "knowledge" / "DistrictIntelligencePanel.jsx"
         self.assertTrue(panel.exists())
-        for route in ("app/district/[slug]/page.js", "app/districts/[slug]/page.js"):
+        for route in ("app/districts/[slug]/page.js",):
             with self.subTest(route=route):
                 self.assertIn("DistrictIntelligencePanel", read(FE / route))
 
@@ -650,28 +654,21 @@ class OneKnowledgeSourceTest(unittest.TestCase):
             r"\bknowledge graph\b|\bmigration\b|\bsupabase\b|\bsync(ed)?\b",
             re.IGNORECASE)
         for page in ("app/skills/page.js", "app/schemes/page.js",
-                     "app/resources/page.js", "app/roadmaps/page.js"):
+                     "app/resources/page.js"):
             visible = " ".join(re.findall(r'(?:emptyText|emptyTitle|description|title)='
                                           r'"([^"]*)"', code(FE / page)))
             with self.subTest(page=page):
                 self.assertNotRegex(visible, banned,
                                     f"{page} shows internal vocabulary to a reader")
 
-    def test_roadmaps_names_what_is_coming_and_where_to_go_meanwhile(self):
-        """This pinned `emptyTitle="Not available yet"`.
+    def test_roadmaps_is_retired_to_the_idea_library(self):
+        """The roadmaps page promised content that never shipped.
 
-        That title was chosen when the alternative on the table was an undated
-        "Coming Soon" chip, and it was the right call then. PX Phase 4 asks the
-        page to do more than be accurate about itself: name the thing that is
-        coming, and hand the reader something to read today. Pinning the old
-        four words would forbid the improvement without protecting anything —
-        the property worth keeping is that the page does not oversell, and an
-        `emptyHref` cannot oversell.
+        Phase 4 retired it: /roadmaps redirects to the idea library and
+        /roadmaps/<slug> is a retired pattern.
         """
-        src = code(FE / "app/roadmaps/page.js")
-        self.assertIn("roadmaps are coming", src)
-        self.assertIn("emptyHref=", src)
-
+        assert_retired(self, "roadmaps", "/roadmaps/:slug")
+        self.assertEqual(REDIRECTS["/roadmaps"], "/ideas")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

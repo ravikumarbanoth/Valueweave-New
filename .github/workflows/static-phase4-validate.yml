@@ -1,0 +1,120 @@
+# Phase 4 validation for the static site. Nothing is deployed; Supabase,
+# Vercel and DNS are not touched.
+#
+# Runs only on the static-phase4-routes branch:
+#   1. `npm run build` with NO Supabase configuration. Its post-build checks
+#      fail the build unless: every public route is prerendered (only /admin is
+#      dynamic; middleware matches /admin only), the 315 approved redirects are
+#      served as one-hop 301s to prerendered pages, no redirect source or retired
+#      pattern is a page, the sitemap equals the prerendered public pages with a
+#      self-canonical and Open Graph on each, every internal link reaches a page,
+#      and the public output holds no secret or unreviewed personal data;
+#   2. the static export (`output: "export"`, public site without /admin) is
+#      built and verified as a standalone directory with out/_redirects;
+#   3. both are served — `next start` (as Vercel serves it) and a static host
+#      with Cloudflare Pages semantics for the export — and each is checked over
+#      HTTP (315 redirects, 15 retired patterns, every sitemap URL) and in
+#      Chromium (zero Supabase/API requests, retired pages, header search).
+# Reports are committed back to this branch.
+name: static-phase4-validate
+
+on:
+  push:
+    branches: [static-phase4-routes]
+    paths:
+      - frontend/**
+      - .github/workflows/static-phase4-validate.yml
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash  # -eo pipefail: a failing check is never hidden by a pipe
+
+concurrency:
+  group: static-phase4-validate
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: static-phase4-routes
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Build (no Supabase configuration; all validations and build checks)
+        working-directory: frontend
+        run: |
+          if env | grep -q SUPABASE; then echo "Supabase variables are set; refusing"; exit 1; fi
+          for i in 1 2 3; do npm run build && break; echo "retry $i"; sleep 10; done
+          test -f .next/BUILD_ID
+
+      - name: Static export (output export, public site) and its verification
+        working-directory: frontend
+        run: |
+          mkdir -p ../audit/static_phase4/reports
+          node scripts/static/export-build.mjs --out /tmp/export
+          node scripts/static/check-export.mjs --out /tmp/export --report ../audit/static_phase4/reports/export-check.json
+
+      - name: Serve both
+        working-directory: frontend
+        run: |
+          (nohup npx next start -p 3002 > /tmp/next.log 2>&1 &)
+          (nohup node scripts/static/serve-static.mjs --dir /tmp/export --port 3003 > /tmp/static.log 2>&1 &)
+          for p in 3002 3003; do
+            for i in $(seq 1 60); do curl -s -o /dev/null "http://localhost:$p/" && break; sleep 1; done
+          done
+
+      - name: Redirects, retired URLs and sitemap over HTTP (both hosts)
+        id: redirects
+        continue-on-error: true
+        working-directory: frontend
+        run: |
+          node scripts/static/check-redirects.mjs --site http://localhost:3002 --out ../audit/static_phase4/reports/redirects-next.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/static/check-redirects.mjs --site http://localhost:3003 --out ../audit/static_phase4/reports/redirects-export.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Install Playwright (CI only, not a site dependency)
+        working-directory: frontend
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+
+      - name: Chromium checks (both hosts)
+        id: browser
+        continue-on-error: true
+        working-directory: frontend
+        run: |
+          node scripts/static/browser-checks.mjs --site http://localhost:3002 --out ../audit/static_phase4/reports/browser-next.json | tail -n 50 | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/static/browser-checks.mjs --site http://localhost:3003 --out ../audit/static_phase4/reports/browser-export.json | tail -n 50 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Server logs
+        if: always()
+        run: |
+          echo "--- next"; tail -n 30 /tmp/next.log || true
+          echo "--- static"; tail -n 30 /tmp/static.log || true
+
+      - name: Commit reports to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit/static_phase4/reports 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data(phase4): validation reports"
+          git pull --rebase origin static-phase4-routes
+          git push origin HEAD:static-phase4-routes
+
+      - name: Fail on any redirect, retired-URL, sitemap or browser violation
+        if: steps.redirects.outcome != 'success' || steps.browser.outcome != 'success'
+        run: exit 1

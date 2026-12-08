@@ -16,31 +16,6 @@ const BUCKET_COLOR = {
   "future":         "bg-violet-100 text-violet-800",
 };
 
-// Map an idea's sector to an opportunity category (for prefill).
-const SECTOR_TO_OPP_CATEGORY = {
-  "agriculture": "agri",
-  "agritech": "agri",
-  "local-services": "local-business",
-  "repair-economy": "trades",
-  "women-led": "local-business",
-  "food-business": "local-business",
-  "manufacturing": "local-business",
-  "education": "student",
-  "logistics": "local-business",
-  "digital-services": "digital",
-  "creator-economy": "digital",
-  "ev-energy": "ev-electronics",
-  "drone-tech": "drone",
-  "climate-tech": "agri",
-  "healthcare": "local-business",
-  "textile-handloom": "local-business",
-  "tourism": "local-business",
-  "construction": "trades",
-  "finance": "local-business",
-  "beauty-wellness": "local-business",
-  "events": "local-business",
-  "sports-fitness": "local-business",
-};
 
 // Always render arrays safely — a single malformed record must never crash the page.
 const arr = (v) => (Array.isArray(v) ? v : []);
@@ -69,16 +44,6 @@ export default function IdeaDetailClient({ knowledge = null }) {
   const tags = arr(idea.tags);
   const isAiProof = tags.includes("AI-Proof");
 
-  // Build the prefill, including DISTRICT CONTEXT. /opportunities/new reads the
-  // `location` param (not `district`), so the first suggested district seeds it.
-  const seedDistrict = arr(idea.district_fit)[0] || "";
-  const params = new URLSearchParams({
-    title: `Looking for collaborators — ${idea.title}`,
-    category: SECTOR_TO_OPP_CATEGORY[idea.sector] || "local-business",
-    skills: skills.join(", "),
-  });
-  if (seedDistrict) params.set("location", seedDistrict);
-  const postHref = `/opportunities/new?${params.toString()}`;
   const jsonLd = [
     businessIdeaJsonLd(idea, sector),
     pageSummaryJsonLd({
@@ -220,7 +185,7 @@ export default function IdeaDetailClient({ knowledge = null }) {
           <Sparkles className="inline-block text-amber-600 mb-2" size={22} />
           <h3 className="font-display font-bold text-lg mb-1">Ready to start this in your district?</h3>
           <p className="text-sm text-muted mb-4 max-w-md mx-auto">
-            Post it as an opportunity. We&apos;ll prefill the title, category, skills{seedDistrict ? `, and seed ${seedDistrict}` : ""} so you can publish in 30 seconds.
+            See the government schemes, loans and training that can fund and support it — then check how ready you are with the free assessment.
           </p>
           <Link href="/schemes" data-testid="idea-start-cta" className="btn-primary">Find schemes that support this →</Link>
         </div>

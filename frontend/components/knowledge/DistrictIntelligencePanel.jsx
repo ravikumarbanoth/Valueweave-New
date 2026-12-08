@@ -64,7 +64,7 @@ export default function DistrictIntelligencePanel({ districtName, grouped = {}, 
               {total === 1 ? "thing" : "things"} to explore in {districtName}, across{" "}
               {populated.length} {populated.length === 1 ? "category" : "categories"}
             </span>
-            <Link href="/district-opportunity-index" className="underline hover:text-ink">
+            <Link href="/districts" className="underline hover:text-ink">
               Compare districts →
             </Link>
           </div>

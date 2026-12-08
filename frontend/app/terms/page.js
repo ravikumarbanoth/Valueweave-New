@@ -1,6 +1,11 @@
+import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import LegalShell from "@/components/LegalShell";
 
-export const metadata = { title: "Terms — ValueWeave" };
+export const metadata = buildBaseMetadata({
+  title: "Terms — ValueWeave",
+  description: "Terms of use for ValueWeave.",
+  alternates: { canonical: `${BASE_URL}/terms` },
+});
 
 export default function TermsPage() {
   return (

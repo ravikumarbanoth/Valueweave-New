@@ -75,11 +75,16 @@ class SchemeSupportFrontendTest(unittest.TestCase):
     def test_detail_page_checks_imported_records_before_graph_redirect(self):
         src = DETAIL_PAGE.read_text(encoding="utf-8")
         self.assertIn("getSchemeSupportResource", src)
+        # Static Phase 4: the support resource is checked first, then the
+        # published CMS page; every other researched scheme is a 301 to its
+        # knowledge page in the redirect table, not a redirect at request time.
         self.assertLess(
             src.index("const imported = getSchemeSupportResource"),
-            src.index("const { row, source } = await detailWithGraphFallback"),
+            src.index('const row = await getKgEntityBySlug("schemes", params.slug);\n  if (!row) notFound();'),
         )
+        self.assertNotIn("detailWithGraphFallback", src)
         self.assertIn("generateStaticParams", src)
+        self.assertIn("dynamicParams = false", src)
 
     def test_directory_search_covers_acronyms_tags_and_notes(self):
         src = DIRECTORY.read_text(encoding="utf-8")

@@ -24,7 +24,7 @@ export function DistrictProfile({ district, relatedLinks, relatedArticles }) {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Districts", href: "/district" },
+              { label: "Districts", href: "/districts" },
               { label: district.name },
             ]}
           />

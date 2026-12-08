@@ -1,17 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 
-// Only these exact paths (or paths starting with them when explicitly listed) require auth.
-// Public: /, /get-started, /auth/callback, /opportunities/[id] (shareable), /profile/[userId] (shareable).
+// ADMIN ONLY. This is the Supabase sign-in gate for /admin, kept unchanged
+// until admin is separated from the public site (Phase 5). The public site has
+// no middleware: the retired account pages it used to guard (dashboard,
+// onboarding, profile, connections, posting an opportunity) no longer exist and
+// answer 404 from the static not-found page.
 function requiresAuth(pathname) {
-  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) return true;
-  if (pathname === "/onboarding") return true;
-  if (pathname === "/opportunities/new") return true;
-  if (pathname === "/profile") return true; // /profile/[userId] is public
-  if (pathname === "/connections" || pathname.startsWith("/connections/")) return true;
-  if (pathname === "/admin" || pathname.startsWith("/admin/")) return true;
-  // /ideas and /ideas/[slug] are public
-  return false;
+  return pathname === "/admin" || pathname.startsWith("/admin/");
 }
 
 export async function middleware(request) {
@@ -50,12 +46,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: [
-    "/dashboard/:path*",
-    "/onboarding",
-    "/opportunities/new",
-    "/profile",
-    "/connections/:path*",
-    "/admin/:path*",
-  ],
+  matcher: ["/admin/:path*"],
 };

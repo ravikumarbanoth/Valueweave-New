@@ -1,3 +1,4 @@
+import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import { IDEAS, getIdea, getSector } from "@/lib/idea-library";
 import { computeBusinessKnowledge } from "@/lib/business-knowledge";
 import IdeaDetailClient from "./IdeaDetailClient";
@@ -8,6 +9,16 @@ import IdeaDetailClient from "./IdeaDetailClient";
 // (lib/business-knowledge.js), and passed down. The page UI is unchanged
 // (IdeaDetailClient). A slug that is not an idea is a 404.
 export const dynamicParams = false;
+
+export function generateMetadata({ params }) {
+  const idea = getIdea(params.slug);
+  if (!idea) return {};
+  return buildBaseMetadata({
+    title: `${idea.title} — Business Idea | ValueWeave`,
+    description: idea.short_description,
+    alternates: { canonical: `${BASE_URL}/ideas/${idea.slug}` },
+  });
+}
 
 export function generateStaticParams() {
   return IDEAS.map((idea) => ({ slug: idea.slug }));

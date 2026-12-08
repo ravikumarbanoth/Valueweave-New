@@ -19,19 +19,42 @@ const ORG_JSON_LD = {
 };
 
 // ── Base metadata ──
+// The default share image (public/og-image.png, 1200×630).
+export const OG_IMAGE = { url: `${BASE_URL}/og-image.png`, width: 1200, height: 630, alt: "ValueWeave — Research. Learn. Build. Grow." };
+const DEFAULT_DESCRIPTION =
+  "Research local business ideas, MSMEs, skills and schemes, and explore district-level opportunities across Telangana and Andhra Pradesh.";
+
+// Page metadata with the site defaults. A page's canonical URL is also its
+// og:url, and its title and description are its Open Graph title and
+// description unless the page gives its own (Next replaces, rather than merges,
+// a parent's openGraph, so each page must carry the full set).
 export function buildBaseMetadata(overrides = {}) {
+  const { openGraph = {}, twitter = {}, ...rest } = overrides;
+  const canonical = rest.alternates?.canonical;
+  const title = typeof rest.title === "string" ? rest.title : undefined;
+  const description = rest.description || DEFAULT_DESCRIPTION;
   return {
     metadataBase: new URL(BASE_URL),
-    description:
-      "Research local business ideas, MSMEs, skills and schemes, and explore district-level opportunities across Telangana and Andhra Pradesh.",
+    description,
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+    ...rest,
     openGraph: {
       siteName: "ValueWeave",
       type: "website",
       locale: "en_IN",
+      ...(title ? { title } : {}),
+      description,
+      ...(canonical ? { url: canonical } : {}),
+      images: [OG_IMAGE],
+      ...openGraph,
     },
-    twitter: { card: "summary_large_image" },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-    ...overrides,
+    twitter: {
+      card: "summary_large_image",
+      ...(title ? { title } : {}),
+      description,
+      images: [OG_IMAGE.url],
+      ...twitter,
+    },
   };
 }
 
@@ -64,13 +87,8 @@ export function buildArticleMetadata(article) {
 export function buildDistrictMetadata(district) {
   const title = `Business Opportunities in ${district.name}, ${district.state}`;
   const description = `Explore top business ideas, emerging sectors, government schemes, skills and research for ${district.name} district.`;
-  const url = `${BASE_URL}/district/${district.slug}`;
-  return buildBaseMetadata({
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { siteName: "ValueWeave", title, description, url, type: "website" },
-  });
+  const url = `${BASE_URL}/districts/${district.slug}`;
+  return buildBaseMetadata({ title, description, alternates: { canonical: url } });
 }
 
 // ── JSON-LD generators ──
@@ -164,7 +182,7 @@ export function localBusinessJsonLd(district) {
       addressRegion: district.state,
       addressCountry: "IN",
     },
-    url: `${BASE_URL}/district/${district.slug}`,
+    url: `${BASE_URL}/districts/${district.slug}`,
   };
 }
 

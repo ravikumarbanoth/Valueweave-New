@@ -155,12 +155,10 @@ class HomepageComponentLocalizationTests(unittest.TestCase):
         self.assertEqual(offenders, [])
 
     def test_public_pages_wire_use_language(self):
+        # explore, get-started, signin and onboarding were retired in static
+        # Phase 4 (redirects or the retired not-found page).
         pages = [
-            "explore/page.js",
             "ideas/page.js",
-            "get-started/page.js",
-            "signin/page.js",
-            "onboarding/page.js",
         ]
         for p in pages:
             src = source(FRONTEND / "app" / p)
@@ -208,10 +206,11 @@ class NavigationIntegrationTests(unittest.TestCase):
         self.assertNotIn("<LanguageSelector", menu_src)
 
     def test_floating_switcher_has_toggles_and_testids(self):
-        switcher_src = source(FRONTEND / "components" / "LanguageSelector.jsx")
-        self.assertIn('data-testid="floating-language-switcher"', switcher_src)
-        self.assertIn('data-testid="language-toggle-en"', switcher_src)
-        self.assertIn('data-testid="language-toggle-te"', switcher_src)
+        # Decision 4 (static Phase 3): no runtime language switch. Phase 4
+        # removed the switcher components, which nothing rendered any more.
+        for name in ("LanguageSelector.jsx", "FloatingLanguageSwitcher.jsx", "LanguageInitializer.jsx"):
+            with self.subTest(component=name):
+                self.assertFalse((FRONTEND / "components" / name).exists())
 
     def test_mobile_nav_uses_the_site_navigation(self):
         """Phase 3: one static English navigation list for every header."""

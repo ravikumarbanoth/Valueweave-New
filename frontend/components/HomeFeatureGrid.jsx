@@ -65,7 +65,7 @@ const FEATURES = [
     title: "Growing a business",
     subtitle: "Once it is working.",
     description: "Where to sell, where local businesses export to, and who funds the next step.",
-    href: "/scale",
+    href: "/manufacturing",
     accent: "blue",
     buttonLabel: "Scale Business",
     items: ["Automation", "Robotics", "Export", "Quality", "Logistics"],

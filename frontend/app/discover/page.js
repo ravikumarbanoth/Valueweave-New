@@ -239,18 +239,6 @@ const PROBLEM_SECTOR_BOOST = {
   FinancialAccess: { Finance: 1.3 },
 };
 
-// Maps assessment sectors → platform opportunity categories
-const SECTOR_TO_CATEGORY = {
-  Technology: "ai-tech",
-  Agriculture: "agri",
-  Food: "local-business",
-  Healthcare: "local-business",
-  Education: "student",
-  Finance: "local-business",
-  Government: "local-business",
-  Manufacturing: "trades",
-};
-
 // ─── QUESTION BANK ────────────────────────────────────────────────────────────
 
 const QUESTIONS = [
@@ -533,22 +521,6 @@ function getRecommendations(archetype, secondaryArchetype, sectorScores, epScore
 // it. (This used to prefill an opportunity post; posting is retired.)
 function researchLink(idea) {
   return `/knowledge?q=${encodeURIComponent(idea.name)}`;
-}
-
-// Retired with opportunity posting; kept for reference until Phase 4 removes
-// the posting route.
-// eslint-disable-next-line no-unused-vars
-function buildOpportunityLink(idea, profile) {
-  const arch = ARCHETYPES[profile.archetype];
-  const params = new URLSearchParams({
-    title: `Looking for co-founders: ${idea.name}`,
-    description: `I took the ValueWeave "Discover Yourself" assessment and "${idea.name}" matched my profile at ${idea.matchPct}%.\n\nMy archetype is ${profile.archetype} — I'd take the ${arch.founderRole} role. Planned investment: ${idea.investLabel}.\n\nLooking for collaborators in: ${idea.collab.join(", ")}.`,
-    category: SECTOR_TO_CATEGORY[idea.sectors[0]] || "local-business",
-    location: profile.district && profile.district !== "Unknown" ? `${profile.district}, ${profile.state}` : "",
-    skills: idea.collab.join(", "),
-    collab: "cofounder",
-  });
-  return `/opportunities/new?${params.toString()}`;
 }
 
 // ─── UI COMPONENTS ────────────────────────────────────────────────────────────

@@ -11,6 +11,8 @@
 # production
 /build
 /.next/
+# Static export (npm run static:export)
+/out/
 /.preview-shots/
 
 # misc

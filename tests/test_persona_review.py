@@ -169,11 +169,13 @@ class JourneyReachabilityTest(unittest.TestCase):
     JOURNEYS = {
         "17-year-old student": ["/", "/start/student", "/knowledge"],
         "ITI student": ["/knowledge", "/start/skilled-worker"],
-        "graduate": ["/start/job-seeker", "/explore"],
+        # Static Phase 4: /explore and /collaborators were retired (301 to
+        # /ideas); the journeys end where those redirects land.
+        "graduate": ["/start/job-seeker", "/ideas"],
         "degree student": ["/start/student", "/discover"],
         "woman entrepreneur": ["/start/entrepreneur", "/opportunity-radar", "/ideas"],
         "farmer": ["/start/farmer", "/districts"],
-        "working professional": ["/knowledge", "/collaborators"],
+        "working professional": ["/knowledge", "/resources"],
     }
 
     def route_exists(self, path):

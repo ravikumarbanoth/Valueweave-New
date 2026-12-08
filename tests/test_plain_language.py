@@ -51,20 +51,18 @@ COMPONENTS = FE / "components"
 #: the components it renders, and the two onboarding steps.
 ENTRY_SURFACES = [
     APP / "page.js",
-    APP / "get-started" / "page.js",
-    APP / "onboarding" / "page.js",
     COMPONENTS / "HomeHeroSearch.jsx",
     COMPONENTS / "HomeFeatureGrid.jsx",
     COMPONENTS / "HomeHowItWorks.jsx",
     COMPONENTS / "HomeVideoEmbed.jsx",
     COMPONENTS / "HomeSuccessJourney.jsx",
-    COMPONENTS / "HomeLiveActivity.jsx",
-    COMPONENTS / "HomepageStats.jsx",
-    COMPONENTS / "HomeFeaturedOpportunities.jsx",
-    # The headings the opportunities section actually renders live in the
-    # client half; the server file only fetches. Likewise the research
-    # section, so its heading is held to the same vocabulary rules.
-    COMPONENTS / "HomeFeaturedOpportunitiesClient.jsx",
+    # Static Phase 3 replaced the live feed, the member stats and the
+    # Supabase featured opportunities with these curated static sections;
+    # Phase 4 removed the old files, and /get-started and /onboarding.
+    COMPONENTS / "HomeFeaturedIdeas.jsx",
+    COMPONENTS / "HomeResearchCoverage.jsx",
+    # The research section's headings live in its client half, so they are
+    # held to the same vocabulary rules.
     COMPONENTS / "HomeResearchArticlesClient.jsx",
     COMPONENTS / "HomeHeroHub.jsx",
     COMPONENTS / "HomeConnectionsClient.jsx",
@@ -186,10 +184,10 @@ class RewriteTest(unittest.TestCase):
         self.assertIn('key: "homepage.hero.subheading"', schema)
 
     def test_the_onboarding_says_what_the_profile_is_for(self):
-        src = code(APP / "onboarding" / "page.js")
-        self.assertNotIn("lightweight profile", src)
-        self.assertIn("suggest skills, schemes and businesses that fit you", src)
-
+        """There is no profile any more: static Phase 4 retired /onboarding
+        (a retired pattern served by the static not-found page)."""
+        from tests.static_site import assert_retired
+        assert_retired(self, "onboarding", "/onboarding")
 
 # ═══════════════════════════════════════ 3. one page, one path
 class NoDuplicateJourneyTest(unittest.TestCase):
@@ -247,11 +245,15 @@ class ConsistencyTest(unittest.TestCase):
             + "\n  ".join(offenders))
 
     def test_the_stats_block_still_reports_real_numbers(self):
-        """Removing the fake counts must not remove the real ones."""
-        src = code(COMPONENTS / "HomepageStats.jsx")
-        self.assertIn("count: \"exact\"", src)
-        self.assertIn("emptyLabel", src, "an honest zero still needs a label")
+        """Removing the fake counts must not remove the real ones.
 
+        The live member counts left with the accounts (static Phase 3/4). The
+        homepage's numbers now come from the content itself, computed at build.
+        """
+        self.assertFalse((COMPONENTS / "HomepageStats.jsx").exists())
+        src = code(COMPONENTS / "HomeResearchCoverage.jsx")
+        self.assertIn("typeCounts", src)
+        self.assertIn("IDEAS.length", src)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

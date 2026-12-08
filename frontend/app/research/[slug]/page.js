@@ -1,3 +1,4 @@
+import { districtHref } from "@/lib/districts-data";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -65,7 +66,10 @@ export default async function ResearchArticlePage({ params }) {
   // Telugu-words stays English.
   const telugu = (content.match(/[\u0C00-\u0C7F]/g) || []).length;
   const latin = (content.match(/[A-Za-z]/g) || []).length;
-  const articleMeta = { ...meta, bodyLanguage: telugu > 0.3 * (telugu + latin) ? "te" : "en" };
+  // District chips link only to district pages that exist ("general" or a
+  // state name stays plain text).
+  const districtLinks = (meta.districtTags || []).map((d) => ({ label: d, href: districtHref(d) }));
+  const articleMeta = { ...meta, districtLinks, bodyLanguage: telugu > 0.3 * (telugu + latin) ? "te" : "en" };
 
   const jsonLd = [articleJsonLd(article), breadcrumbJsonLd(breadcrumbs)];
   if (article.faq.length > 0) jsonLd.push(faqJsonLd(article.faq));

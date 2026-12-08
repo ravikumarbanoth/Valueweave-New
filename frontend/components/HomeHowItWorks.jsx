@@ -27,7 +27,7 @@ export default function HomeHowItWorks() {
       emoji: "📍",
       label: t("step.step3_title", "Explore District Opportunities"),
       desc: t("step.step3_desc", "Real opportunities in your own district"),
-      href: "/district",
+      href: "/districts",
       color: "bg-emerald-50 border-emerald-200",
       iconBg: "bg-emerald-100 text-emerald-700",
     },

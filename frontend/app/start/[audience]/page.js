@@ -5,6 +5,9 @@ import AudienceStartClient from "@/components/AudienceStartClient";
 import { AUDIENCES, AUDIENCE_BY_SLUG } from "@/lib/audiences";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 
+// Every page is prerendered; any other slug is a 404 (static export ready).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return AUDIENCES.map((a) => ({ audience: a.slug }));
 }

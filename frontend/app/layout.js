@@ -30,8 +30,9 @@ export const metadata = {
     siteName: "ValueWeave",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "https://valueweave.in/og-image.png", width: 1200, height: 630, alt: "ValueWeave — Research. Learn. Build. Grow." }],
   },
-  twitter: { card: "summary_large_image", title: "ValueWeave", description: "Research. Learn. Build. Grow." },
+  twitter: { card: "summary_large_image", title: "ValueWeave", description: "Research. Learn. Build. Grow.", images: ["https://valueweave.in/og-image.png"] },
 };
 
 export default function RootLayout({ children }) {

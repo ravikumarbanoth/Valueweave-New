@@ -1,3 +1,4 @@
+import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityList from "@/components/kg/PublicEntityList";
 import { getKgEntities } from "@/lib/cms-static";
@@ -7,7 +8,11 @@ import GraphSourceNote from "@/components/knowledge/GraphSourceNote";
 // Static: this page reads only the static content files (content/knowledge,
 // content/cms, content/site), which change by commit and redeploy, so it is
 // built once and not regenerated on request.
-export const metadata = { title: "Skills | ValueWeave", description: "Explore Bharat-first skills connected to opportunities, districts, schemes, resources, and roadmaps." };
+export const metadata = buildBaseMetadata({
+  title: "Skills | ValueWeave",
+  description: "Explore Bharat-first skills connected to opportunities, districts, schemes, resources, and roadmaps.",
+  alternates: { canonical: `${BASE_URL}/skills` },
+});
 
 export default async function SkillsPage() {
   const cms = await getKgEntities("skills");

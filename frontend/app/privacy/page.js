@@ -1,6 +1,11 @@
+import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import LegalShell from "@/components/LegalShell";
 
-export const metadata = { title: "Privacy — ValueWeave" };
+export const metadata = buildBaseMetadata({
+  title: "Privacy — ValueWeave",
+  description: "How ValueWeave handles information.",
+  alternates: { canonical: `${BASE_URL}/privacy` },
+});
 
 export default function PrivacyPage() {
   return (

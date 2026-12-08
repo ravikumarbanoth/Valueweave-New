@@ -1,3 +1,4 @@
+import { districtHref } from "./districts-data.js";
 // ValueWeave — Automated internal linking engine.
 // Adapted to the EXISTING platform routes: ideas → /ideas/[slug] (Idea
 // Library), next steps → /ideas and /business-ideas (the marketplace is retired).
@@ -38,12 +39,9 @@ export function getArticleRelatedLinks(article) {
   const links = [];
 
   for (const district of article.districtTags) {
-    links.push({
-      label: `Opportunities in ${toTitleCase(district)}`,
-      href: `/district/${district.toLowerCase().replace(/\s+/g, "-")}`,
-      type: "district",
-      relevanceScore: 90,
-    });
+    const href = districtHref(district);
+    if (!href) continue;
+    links.push({ label: `Opportunities in ${toTitleCase(district)}`, href, type: "district", relevanceScore: 90 });
   }
 
   for (const ideaSlug of article.relatedIdeas) {
@@ -137,12 +135,9 @@ export function getRadarItemLinks(item) {
     links.push({ label: "View Business Idea", href: `/ideas/${item.ideaSlug}`, type: "idea", relevanceScore: 90 });
   }
   for (const district of (item.districtSuitability || []).slice(0, 3)) {
-    links.push({
-      label: `${toTitleCase(district.replace(/-/g, " "))} District Profile`,
-      href: `/district/${district}`,
-      type: "district",
-      relevanceScore: 80,
-    });
+    const href = districtHref(district);
+    if (!href) continue;
+    links.push({ label: `${toTitleCase(district.replace(/-/g, " "))} District Profile`, href, type: "district", relevanceScore: 80 });
   }
   links.push({ label: "Explore business ideas", href: "/ideas", type: "idea", relevanceScore: 75 });
 

@@ -16,7 +16,14 @@ import NetworkSection from "@/components/network/NetworkSection";
 import HomeFinalCta from "@/components/HomeFinalCta";
 import HomeNavClient from "@/components/HomeNavClient";
 import { getPlatformSettings, setting } from "@/lib/settings";
-import { BASE_URL, speakableJsonLd, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { BASE_URL, buildBaseMetadata, speakableJsonLd, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
+
+export const metadata = buildBaseMetadata({
+  title: "ValueWeave — Research. Learn. Build. Grow.",
+  description:
+    "Research intelligence, district opportunities, MSME guidance, skills and emerging industries for every district in Telangana and Andhra Pradesh.",
+  alternates: { canonical: BASE_URL },
+});
 
 
 export default async function LandingPage() {

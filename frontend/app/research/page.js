@@ -13,8 +13,20 @@ export const metadata = buildBaseMetadata({
   alternates: { canonical: `${BASE_URL}/research` },
 });
 
+// The hub shows cards, filters and searches by these fields only. Passing whole
+// articles put every article's full text into this page's HTML and its
+// navigation payload (~1.9 MB each). Only what the cards and the filters read
+// goes to the browser.
+const toCard = (a) => ({
+  slug: a.slug, title: a.title, category: a.category ?? null, categoryLabel: a.categoryLabel ?? null,
+  sector: a.sector ?? null, metaDescription: a.metaDescription ?? null, author: a.author ?? null,
+  coverImage: a.coverImage ?? null, readingTime: a.readingTime ?? null, investmentRange: a.investmentRange ?? null,
+  districtTags: a.districtTags ?? [], stateTags: a.stateTags ?? [], keywords: a.keywords ?? [],
+  video: Boolean(a.video),
+});
+
 export default async function ResearchPage() {
-  const articles = await getCombinedArticles();
+  const articles = (await getCombinedArticles()).map(toCard);
   return (
     <div className="min-h-screen bg-cream font-body">
       <SiteNavbar />

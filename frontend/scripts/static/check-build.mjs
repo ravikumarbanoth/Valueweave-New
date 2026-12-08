@@ -156,6 +156,31 @@ for (const u of locs) {
   if (/<meta name="robots" content="[^"]*noindex/.test(h)) fail(`${r}: listed in the sitemap but noindex`);
 }
 
+// Structured data and titles: every JSON-LD block parses and declares
+// schema.org; every https://valueweave.in URL in it is a page or a public file;
+// no two pages share a title.
+const titleOf = new Map();
+let jsonLd = 0;
+for (const r of publicPages) {
+  const h = read(htmlFile(r));
+  const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1];
+  if (t) { if (titleOf.has(t)) fail(`${r}: same title as ${titleOf.get(t)} ("${t}")`); else titleOf.set(t, r); }
+  for (const [, raw] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    jsonLd++;
+    let data;
+    try { data = JSON.parse(raw); } catch { fail(`${r}: JSON-LD does not parse`); continue; }
+    for (const node of Array.isArray(data) ? data : [data])
+      if (!String(node?.["@context"] || "").includes("schema.org")) fail(`${r}: JSON-LD without a schema.org @context`);
+    const walk = (v) => {
+      if (typeof v === "string" && v.startsWith("https://valueweave.in")) {
+        const q = new URL(v).pathname.replace(/(.)\/$/, "$1") || "/";
+        if (!pages.has(q) && !fs.existsSync(path.join(ROOT, "public", q))) fail(`${r}: JSON-LD links ${q}, which does not exist`);
+      } else if (v && typeof v === "object") Object.values(v).forEach(walk);
+    };
+    walk(data);
+  }
+}
+
 // Internal links.
 const publicFiles = new Set(fs.readdirSync(path.join(ROOT, "public")).map((f) => `/${f}`));
 const badLinks = new Map();
@@ -176,4 +201,4 @@ if (problems.length) {
   console.error(`\nstatic build check FAILED — ${problems.length} problem(s):\n  ` + problems.slice(0, 60).join("\n  "));
   process.exit(1);
 }
-console.log(`static build check passed: ${counts.knowledge} knowledge pages and ${counts.ideas} idea pages prerendered, no public page renders on request, ${counts.redirects} redirects served (301, one hop), sitemap = ${counts.sitemap} prerendered pages with canonical + Open Graph, ${counts.links} internal links all reach pages, search index clean, ${clientFiles.length + pageFiles.length} public output files free of secrets (${contacts} published contact details, all on the reviewed contact list)`);
+console.log(`static build check passed: ${counts.knowledge} knowledge pages and ${counts.ideas} idea pages prerendered, no public page renders on request, ${counts.redirects} redirects served (301, one hop), sitemap = ${counts.sitemap} prerendered pages with canonical + Open Graph, ${jsonLd} JSON-LD blocks valid, titles unique, ${counts.links} internal links all reach pages, search index clean, ${clientFiles.length + pageFiles.length} public output files free of secrets (${contacts} published contact details, all on the reviewed contact list)`);

@@ -54,12 +54,22 @@ export async function generateStaticParams() {
     .filter((p) => p.type && p.slug);
 }
 
+const TITLE_TYPE = {
+  BusinessOpportunity: "Business opportunity", Skill: "Skill", MSME: "MSME", GovernmentScheme: "Government scheme",
+  FinancialInstitution: "Financial institution", Industry: "Industry", District: "District", Crop: "Crop",
+  Certification: "Certification", TrainingProvider: "Training provider", Institution: "Institution",
+};
+
 export async function generateMetadata({ params }) {
   if (TYPE_BY_URL[params.type]) {
     const entity = await getEntityBySlug(params.type, params.slug);
     if (!entity) return {};
+    // Two entities can share a name (Carpentry is a skill and a business); their
+    // pages then name the type, so no two pages carry the same title.
+    const sameName = (await knowledgeIndex()).filter((e) => e.canonical_name === entity.canonical_name).length;
+    const name = sameName > 1 ? `${entity.canonical_name} (${TITLE_TYPE[entity.entity_type] || entity.entity_type})` : entity.canonical_name;
     return buildBaseMetadata({
-      title: `${entity.canonical_name} | ValueWeave Knowledge`,
+      title: `${name} | ValueWeave Knowledge`,
       description: `${entity.canonical_name} — what it involves, and the skills, government schemes, districts and businesses connected to it.`,
       alternates: { canonical: `${BASE_URL}/knowledge/${params.type}/${params.slug}` },
     });

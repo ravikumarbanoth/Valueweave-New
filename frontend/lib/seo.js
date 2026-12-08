@@ -102,7 +102,8 @@ export function websiteJsonLd() {
     publisher: ORG_JSON_LD,
     potentialAction: {
       "@type": "SearchAction",
-      target: `${BASE_URL}/search?q={search_term_string}`,
+      // Site search is the knowledge explorer (/search never existed).
+      target: `${BASE_URL}/knowledge?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };

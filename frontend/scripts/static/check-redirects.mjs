@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Redirect and retired-URL verification over HTTP (Phase 4). READ-ONLY.
 //
-//   node scripts/static/check-redirects.mjs --site http://localhost:3002 [--out report.json]
+//   node scripts/static/check-redirects.mjs --site http://localhost:3002 [--out report.json] [--header "Name: value"]
 //
 // Works against any host serving the site (next start, a static host for the
 // export, a preview deployment):
@@ -21,7 +21,8 @@ import fs from "node:fs";
 const arg = (n) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : null; };
 const SITE = arg("--site"), OUT = arg("--out"), ADMIN = arg("--admin");
 const table = JSON.parse(fs.readFileSync(new URL("../../content/redirects/redirects.json", import.meta.url), "utf8"));
-const get = (u) => fetch(SITE + u, { redirect: "manual" });
+const HEADERS = Object.fromEntries(process.argv.flatMap((a, i) => (a === "--header" ? [process.argv[i + 1].split(/:\s*/)] : [])));
+const get = (u) => fetch(SITE + u, { redirect: "manual", headers: HEADERS });
 const pathOf = (loc) => { const u = new URL(loc, SITE); return u.pathname + u.search; };
 
 const report = { site: SITE, redirects: [], retired: [], sitemap: { checked: 0, failures: [] } };

@@ -186,16 +186,20 @@ class PrivacyDisclosureTest(unittest.TestCase):
         """One word, never sent to us, deletable in a tap — and a policy that
         omits a thing because the thing is small still omits it."""
         page = (FE / "app" / "privacy" / "page.js").read_text(encoding="utf-8")
-        self.assertRegex(page, r"(?i)your own browser|on your device")
+        self.assertRegex(page, r"(?i)your own browser|on your (own )?device")
         self.assertIn("Forget me", page)
 
     def test_naming_the_auth_provider_is_not_jargon(self):
-        """The Phase 10 crawl flagged "Supabase" on this page. It is a false
-        positive: naming the processor that handles authentication is a
-        standard disclosure, and removing it would make the policy less
-        honest, not more readable. Recorded so nobody "fixes" it later."""
+        """The Phase 10 crawl flagged "Supabase" on this page; naming the
+        processor that handled sign-in was the honest disclosure then.
+
+        Static Phase 6 (policy approved 8 December 2026): the public site has
+        no sign-in at all, so there is no authentication processor to name —
+        the honest disclosure is now that there is no sign-in, and that the
+        only sign-in is the editors' private tool."""
         page = (FE / "app" / "privacy" / "page.js").read_text(encoding="utf-8")
-        self.assertIn("Supabase", page)
+        self.assertIn("There is no sign-in, registration or user account on this website", page)
+        self.assertIn("The only sign-in we operate is a private tool for our own editorial team", page)
 
 
 class AuditScopeTest(unittest.TestCase):

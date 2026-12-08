@@ -1,0 +1,382 @@
+{
+  "queries": 64,
+  "identical": 60,
+  "order_only": 0,
+  "different": 4,
+  "results": [
+    {
+      "q": "electrician",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "elec",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "PMEGP",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "mudra",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "dairy",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "medak",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "warangal",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "AI",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "solar",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "weldng",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "food processing",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "pickle",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "tailoring",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "drone",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "loan",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "subsidy",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "cold storage",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "millet",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "spices",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "textile",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "EV",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "battery",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "cctv",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "bakery",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "organic",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "nizamabad",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "hyderabad",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "guntur",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "tirupati",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "startup",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "msme",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "udyam",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "iti",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "nsdc",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "export",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "nepal",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "red soil",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "rice",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "banana",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "chilli",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "turmeric",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "agri",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "healthcare",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "diagnostic",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "lift technician",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "mobile repair",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "ac repair",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "plumber",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "తెలంగాణ",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "ఎలక్ట్రీషియన్",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "వ్యవసాయం",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "vyavasayam",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "karimnagar",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "kurnool",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "fpo",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "seed",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "machinery",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "packaging",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "garment",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "zz",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "electrician",
+      "as": "student",
+      "same": false,
+      "same_set": false,
+      "old": [],
+      "new": [
+        "Electrician (Domestic Wiring)",
+        "Industrial Electrician",
+        "Power Distribution Technician",
+        "EV రిపేర్ గ్యారేజ్ బిజినెస్: 2026–2035లో స్థానిక యువతకు గ్రీన్ ఎకానమీ బంగారు అవకాశం",
+        "భారతీయ యువతకు విదేశాల్లో లక్షల జీతాల బ్లూ కాలర్ ఉద్యోగాలు! Electrician నుంచి EV Technician వరకు – ఏ దేశంలో ఏ నైపుణ్యానికి ఎంత డిమాండ్? శిక్షణ, అర్హతలు, జీతాలు, వీసా పూర్తి వివరాలు!",
+        "లిఫ్ట్ టెక్నీషియన్స్ కొరత! | ITI, Diploma, B.Tech వారికి Golden Career | ValueWeave తెలుగు",
+        "Electrical Services (Domestic Wiring & Wireman Work)",
+        "Electrical Contracting (Licensed Supervisor/Contractor)"
+      ],
+      "old_resolved": null,
+      "new_resolved": null
+    },
+    {
+      "q": "loan",
+      "as": "entrepreneur",
+      "same": false,
+      "same_set": false,
+      "old": [],
+      "new": [
+        "Skill Loan Scheme",
+        "Pradhan Mantri MUDRA Yojana",
+        "MSME Loans in India 2026: Eligibility, Schemes, Procedure & Details in Telugu",
+        "MSME రుణం 59 నిమిషాల్లో కావాలా? PSB Loans in 59 Minutes ప్లాట్‌ఫారమ్ ద్వారా ₹5 కోట్ల వరకు ఇన్-ప్రిన్సిపల్ ఆమోదం",
+        "PMMY ముద్రా లోన్: చిన్న వ్యాపారాలకు ₹20 లక్షల వరకు రుణం",
+        "FPO — రైతుల సమూహ శక్తి: చిన్న రైతులను పెద్ద మార్కెట్‌తో కలిపే వ్యాపార మోడల్",
+        "రోడ్డు వ్యాపారులకు తాకట్టు లేని రుణం కావాలా? PM SVANidhi పథకం ద్వారా ₹50,000 వరకు రుణం, 7% వడ్డీ రాయితీ",
+        "మెషినరీ గైడ్: చిన్న పెట్టుబడితో తయారీ వ్యాపారం ప్రారంభించేందుకు : Food Processing, Home Needs & Personal Care Products"
+      ],
+      "old_resolved": null,
+      "new_resolved": null
+    },
+    {
+      "q": "seed",
+      "as": "farmer",
+      "same": false,
+      "same_set": false,
+      "old": [],
+      "new": [
+        "Seed Drill / Seed-cum-Ferti Drill",
+        "Fruit Pulper and Deseeder",
+        "Startup India Seed Fund Scheme",
+        "Groundnut",
+        "Soybean",
+        "Mustard",
+        "Agriculture: Oil Seeds",
+        "Agricultural Seed Cleaning, Grading & Processing Unit"
+      ],
+      "old_resolved": null,
+      "new_resolved": null
+    },
+    {
+      "q": "welding",
+      "as": "skilled-worker",
+      "same": false,
+      "same_set": false,
+      "old": [],
+      "new": [
+        "Welding (MIG/TIG/Arc)",
+        "Welding & Metal Fabrication",
+        "Sheet Metal Fabrication Unit",
+        "Aluminium Fabrication",
+        "Welding Equipment (MIG/TIG)",
+        "AgriTech: Farm Robotics (Weeding and Harvest)"
+      ],
+      "old_resolved": null,
+      "new_resolved": null
+    }
+  ]
+}

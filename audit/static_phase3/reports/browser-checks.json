@@ -1,0 +1,442 @@
+{
+  "site": "http://localhost:3002",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "requests": 53,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/research",
+      "status": 200,
+      "requests": 40,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/research/battery-recycling-business-india",
+      "status": 200,
+      "requests": 52,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/research/aif-agriculture-infrastructure-fund-telugu",
+      "status": 200,
+      "requests": 43,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/ideas",
+      "status": 200,
+      "requests": 44,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/ideas/soil-testing-micro-lab",
+      "status": 200,
+      "requests": 42,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/districts",
+      "status": 200,
+      "requests": 42,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/districts/warangal",
+      "status": 200,
+      "requests": 38,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/district/medak",
+      "status": 200,
+      "requests": 40,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/business-ideas/guntur",
+      "status": 200,
+      "requests": 49,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/schemes",
+      "status": 200,
+      "requests": 40,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/schemes/pradhan-mantri-mudra-yojana",
+      "status": 200,
+      "requests": 37,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/skills",
+      "status": 200,
+      "requests": 48,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/resources",
+      "status": 200,
+      "requests": 46,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/readiness",
+      "status": 200,
+      "requests": 38,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/manufacturing",
+      "status": 200,
+      "requests": 41,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/ai",
+      "status": 200,
+      "requests": 36,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge",
+      "status": 200,
+      "requests": 45,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge?type=skill",
+      "status": 200,
+      "requests": 60,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge?type=msme&page=2",
+      "status": 200,
+      "requests": 55,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge?q=electrician",
+      "status": 200,
+      "requests": 54,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge?q=zzzzqq",
+      "status": 200,
+      "requests": 49,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge/district/warangal",
+      "status": 200,
+      "requests": 37,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge/business/aluminium-fabrication",
+      "status": 200,
+      "requests": 36,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/opportunity-radar",
+      "status": 200,
+      "requests": 43,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/opportunity-radar/students",
+      "status": 200,
+      "requests": 54,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/start/student",
+      "status": 200,
+      "requests": 42,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "requests": 32,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "requests": 46,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "requests": 45,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "requests": 48,
+      "supabase_or_api": [],
+      "page_errors": []
+    }
+  ],
+  "violations": [],
+  "explorer": [
+    {
+      "url": "/knowledge?type=district",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=district&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=district&page=3",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=industry",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=industry&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=industry&page=3",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=industry&page=4",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=business",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=business&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=msme",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=msme&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=skill",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=skill&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=scheme",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=scheme&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=crop",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=crop&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=certification",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=certification&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=institution",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=institution&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=institution&page=3",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=provider",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=provider&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=machinery",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=machinery&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=machinery&page=3",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=market",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=bank",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=material",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=export",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=export&page=2",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=soil",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=climate",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=state",
+      "same": true
+    },
+    {
+      "url": "/knowledge?type=country",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=electrician",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=pmegp",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=dairy",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=medak",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=solar",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=weldng",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=loan",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=millet",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B0%82%E0%B0%97%E0%B0%BE%E0%B0%A3",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=vyavasayam",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=zzzzqq",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=ai",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=solar&type=skill",
+      "same": true
+    },
+    {
+      "url": "/knowledge?q=bank&type=scheme",
+      "same": true
+    }
+  ],
+  "header_search": {
+    "query": "pmegp",
+    "suggestions": [
+      "Prime Minister's Employment Generation Programmematched “PMEGP”Government scheme",
+      "PMEGP Margin Money SubsidyBank or lender",
+      "Pradhan Mantri Jan Dhan Yojanamatched “government scheme”Government scheme",
+      "Pradhan Mantri Kisan Samman Nidhimatched “government scheme”Government scheme",
+      "తెలంగాణ జిల్లాల్లో MSME తయారీ పరిశ్రమ: నిత్యావసర వస్తువులతో స్థిర వ్యాపారం ఎలా నిర్మించుకోవాలి?\"matched “PMEGP”Research article"
+    ]
+  },
+  "summary": {
+    "pages": 31,
+    "violations": 0,
+    "explorer_urls": 50,
+    "explorer_identical": 50,
+    "explorer_different": 0
+  }
+}

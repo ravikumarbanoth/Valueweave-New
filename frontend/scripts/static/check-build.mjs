@@ -25,6 +25,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { scanText, matchesOf } from "./scan.mjs";
+import { loadPublishedContacts } from "./contacts.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
 const APP = path.join(ROOT, ".next", "server", "app");
@@ -119,14 +120,14 @@ const clientFiles = walk(path.join(ROOT, ".next", "static")).filter((f) => /\.(j
 const pageFiles = walk(APP).filter((f) => /\.(html|rsc|body)$/.test(f));
 const rel = (f) => path.relative(ROOT, f);
 for (const f of clientFiles) problems.push(...scanText(rel(f), read(f)));
-const contentFiles = [path.join(ROOT, "content"), path.join(ROOT, "data")]
-  .flatMap(walk).filter((f) => /\.(mdx|json)$/.test(f) && !f.includes(`${path.sep}_import${path.sep}`));
-const published = new Set(contentFiles.flatMap((f) => matchesOf(read(f)).map((m) => m.value)));
+// The contact details a reviewer accepted as public, official contacts
+// (content/site/published-contacts.json; see scripts/static/contacts.mjs).
+const published = loadPublishedContacts(ROOT);
 let contacts = 0;
 for (const f of pageFiles) {
   for (const m of matchesOf(read(f))) {
     if (SECRET.has(m.kind)) problems.push(`${rel(f)}: ${m.kind} found (${m.value.slice(0, 4)}…)`);
-    else if (!published.has(m.value)) problems.push(`${rel(f)}: ${m.kind} not in reviewed content (${m.value.slice(0, 4)}…)`);
+    else if (!published.has(m.value)) problems.push(`${rel(f)}: ${m.kind} not in the reviewed contact list (${m.value.slice(0, 4)}…)`);
     else contacts++;
   }
 }
@@ -175,4 +176,4 @@ if (problems.length) {
   console.error(`\nstatic build check FAILED — ${problems.length} problem(s):\n  ` + problems.slice(0, 60).join("\n  "));
   process.exit(1);
 }
-console.log(`static build check passed: ${counts.knowledge} knowledge pages and ${counts.ideas} idea pages prerendered, no public page renders on request, ${counts.redirects} redirects served (301, one hop), sitemap = ${counts.sitemap} prerendered pages with canonical + Open Graph, ${counts.links} internal links all reach pages, search index clean, ${clientFiles.length + pageFiles.length} public output files free of secrets (${contacts} published contact details, all from reviewed content)`);
+console.log(`static build check passed: ${counts.knowledge} knowledge pages and ${counts.ideas} idea pages prerendered, no public page renders on request, ${counts.redirects} redirects served (301, one hop), sitemap = ${counts.sitemap} prerendered pages with canonical + Open Graph, ${counts.links} internal links all reach pages, search index clean, ${clientFiles.length + pageFiles.length} public output files free of secrets (${contacts} published contact details, all on the reviewed contact list)`);

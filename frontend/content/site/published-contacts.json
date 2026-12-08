@@ -1,0 +1,395 @@
+{
+  "note": "Contact details reviewed as public, official contacts (government helplines, RSETI/KVIC/institution offices, the site address) that may appear in published content. Any other email, phone, Aadhaar- or PAN-like value in content/ or data/ fails the build until a reviewer accepts it with: node scripts/static/contacts.mjs --accept <value>. Baseline: the 78 values in the reviewed research articles and data files as of static Phase 5 (2026-12-08).",
+  "contacts": [
+    {
+      "kind": "email",
+      "value": "abrsetsirikakulam.ap@gmail.com",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "cbrsetikadapa@gmail.com",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "cbrsetikamareddy@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "cbrsetikurnool@gmail.com",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "cbrsetisrisathyasai@gmail.com",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "cbrsetiyadadri@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "cftri@cftri.res.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "dcdi-hyd@dcmsme.gov.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "dcdi-vja@dcmsme.gov.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "help@mudra.org.in",
+      "first_seen_in": "content/research/pmmy-mudra-loan-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "help@standupmitra.in",
+      "first_seen_in": "content/research/stand-up-india-scheme-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "hosbu@canarabank.com",
+      "first_seen_in": "content/research/psb-loans-in-59-minutes-msme-loan-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "iip@iip-in.com",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "info@apcnf.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "info@apfps.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "info@apssdc.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "info@cgtmse.in",
+      "first_seen_in": "content/research/cgtmse-collateral-free-msme-loan-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "info@iifpt.edu.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "info@nimsme.org",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "info@nirdpr.org.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "info@task.telangana.gov.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "kvic@kvic.gov.in",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "kvichg@kvic.gov.in",
+      "first_seen_in": "content/research/pmegp-employment-generation-programme-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "pmfme-fpi@gov.in",
+      "first_seen_in": "content/research/pmfme-micro-food-processing-subsidy-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rseti.chilukur@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rseti.kham.ap@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rseti.krm.ap@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rseti.nizma.ap@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rseti.nlg.ap@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rseti.utnoor.ap@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rseti.wgi.ap@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rsetimedak@yahoo.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rsetivzm@yahoo.in",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rudset_vtm@yahoo.co.in",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rudsetiananthapuramu@gmail.com",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "rudsetvtm@gmail.com",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "sbrseti.mbnr@gmail.com",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "sbrseti.vskp@sbi.co.in",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "sbrseti.vsp@gmail.com",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "sotelangana.kvic@gov.in",
+      "first_seen_in": "content/research/pmegp-employment-generation-programme-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "support.agriinfra@gov.in",
+      "first_seen_in": "content/research/aif-agriculture-infrastructure-fund-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "support@standupmitra.in",
+      "first_seen_in": "content/research/stand-up-india-scheme-telugu.mdx"
+    },
+    {
+      "kind": "email",
+      "value": "tcs@gmail.com",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-internships-2026-telugu-guide.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "040-23078131",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "040-23078132",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "040-23608544",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "040-23633200",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "040-24008439",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "040-24008526",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "0821-2514310",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08455-271321",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08461-222428",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08472-258557",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08542-270394",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08594-246430",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "0861-2162882",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "0863-2336912",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "0866-2550192",
+      "first_seen_in": "content/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08672-224415",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08731-275270",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "0878-2248312",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "0883-242024",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08922-274209",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08924-222725",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "landline number",
+      "value": "08942-222369",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "8500165190",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "8685246488",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "8977787488",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9052321863",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9247540478",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9254997101",
+      "first_seen_in": "content/research/pmfme-micro-food-processing-subsidy-telugu.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9254997102",
+      "first_seen_in": "content/research/pmfme-micro-food-processing-subsidy-telugu.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9254997103",
+      "first_seen_in": "content/research/pmfme-micro-food-processing-subsidy-telugu.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9254997104",
+      "first_seen_in": "content/research/pmfme-micro-food-processing-subsidy-telugu.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9440905477",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9440905478",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9701009265",
+      "first_seen_in": "content/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour.mdx"
+    },
+    {
+      "kind": "mobile number",
+      "value": "9959651481",
+      "first_seen_in": "content/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu.mdx"
+    }
+  ]
+}

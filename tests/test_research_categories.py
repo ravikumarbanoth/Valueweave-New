@@ -177,7 +177,9 @@ class WiringTest(unittest.TestCase):
         self.assertNotIn("CATEGORY_LABELS[selectedCategory]", src)
 
     def test_db_articles_carry_a_label_and_search_on_it(self):
-        src = self.read("lib/research-db.js")
+        # The normaliser moved to lib/research-normalize.js (static Phase 5) so
+        # public pages do not import the Supabase client; research-db re-exports it.
+        src = self.read("lib/research-normalize.js")
         self.assertIn("categoryLabel: cat.label", src)
         self.assertIn("sector: row.category ? cat.label", src)
 

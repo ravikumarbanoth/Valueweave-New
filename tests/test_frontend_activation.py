@@ -519,8 +519,15 @@ class NoDuplicationTest(unittest.TestCase):
         # /manufacturing, /skills/<slug> and /resources/<slug> -> knowledge
         # pages). Each old URL is a 301 in content/redirects/redirects.json or a
         # retired pattern served by the static not-found page.
+        #
+        # 56 -> 57 IN STATIC PHASE 5, DELIBERATELY.
+        # ---------------------------------------------------------------
+        # /admin/sign-in. Phase 4 retired the public sign-in, which left the
+        # private admin with no way in. The admin now has its own sign-in under
+        # /admin (left out of the public static export with the rest of
+        # app/admin), plus its OAuth callback route.
         self.assertEqual(
-            len(pages), 56,
+            len(pages), 57,
             "a new route needs a reason; see the note above")
 
     def test_the_only_route_this_phase_added_is_the_audience_start_page(self):

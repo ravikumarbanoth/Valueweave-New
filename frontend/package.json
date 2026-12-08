@@ -5,12 +5,13 @@
   "scripts": {
     "dev": "next dev -p 3000 -H 0.0.0.0",
     "start": "next start -p 3000 -H 0.0.0.0",
-    "build": "node scripts/research/validate.mjs && node scripts/static/validate-static.mjs && node scripts/static/build-redirects.mjs --check && next build && node scripts/research/check-build.mjs && node scripts/static/check-build.mjs",
+    "build": "node scripts/research/validate.mjs && node scripts/static/validate-static.mjs && node scripts/static/contacts.mjs && node scripts/static/check-separation.mjs && node scripts/static/build-redirects.mjs --check && next build && node scripts/research/check-build.mjs && node scripts/static/check-build.mjs",
     "serve": "next start -p 3000 -H 0.0.0.0",
     "lint": "next lint",
     "research:validate": "node scripts/research/validate.mjs",
-    "static:validate": "node scripts/static/validate-static.mjs && node scripts/static/build-redirects.mjs --check",
-    "static:export": "node scripts/static/export-build.mjs --out out && node scripts/static/check-export.mjs --out out"
+    "static:validate": "node scripts/static/validate-static.mjs && node scripts/static/contacts.mjs && node scripts/static/check-separation.mjs && node scripts/static/build-redirects.mjs --check",
+    "static:export": "node scripts/static/export-build.mjs --out out && node scripts/static/check-export.mjs --out out",
+    "content:sync": "node scripts/content/sync.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.1",

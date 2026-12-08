@@ -11,7 +11,7 @@ import { DISTRICTS } from "@/lib/districts-data";
 import staticDistricts from "@/data/districts.json";
 import { getAllSegments } from "@/lib/radar-data";
 import { IDEAS } from "@/lib/idea-library";
-import { MARKETPLACE_DISTRICTS } from "@/lib/collab";
+import { MARKETPLACE_DISTRICTS } from "@/lib/marketplace-data";
 import { AUDIENCES } from "@/lib/audiences";
 import { knowledgeIndex, URL_BY_TYPE, slugOf } from "@/lib/knowledge";
 import { schemeSupportResources } from "@/lib/scheme-support-resources";

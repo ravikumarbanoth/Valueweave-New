@@ -20,7 +20,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { getAllArticles as getMdxArticles, getArticleBySlug as getMdxArticleBySlug } from "@/lib/mdx";
-import { normalizeDbArticle } from "@/lib/research-db";
+import { normalizeDbArticle } from "@/lib/research-normalize";
 
 const CONTENT_DIR = path.join(process.cwd(), "content/research");
 const SLUG = /^[a-z0-9-]+$/i;

@@ -17,7 +17,7 @@ for (const s of [...fs.readFileSync("lib/districts-data.js", "utf8").matchAll(/s
   urls.push(`/districts/${s}`, `/district/${s}`);
 for (const r of json("data/scheme-support-resources.json").records) urls.push(`/schemes/${r.slug}`);
 urls.push("/schemes/pradhan-mantri-mudra-yojana");
-const collab = fs.readFileSync("lib/collab.js", "utf8").split("MARKETPLACE_SECTORS")[0];
+const collab = fs.readFileSync("lib/marketplace-data.js", "utf8").split("MARKETPLACE_SECTORS")[0];
 for (const m of collab.matchAll(/slug: "([a-z-]+)"/g)) urls.push(`/business-ideas/${m[1]}`);
 for (const s of ["telangana", "andhra-pradesh", "students", "healthcare", "agriculture", "under-5-lakhs"]) urls.push(`/opportunity-radar/${s}`);
 for (const a of ["student", "job-seeker", "entrepreneur", "farmer", "skilled-worker", "business-owner"]) urls.push(`/start/${a}`);

@@ -47,7 +47,7 @@ export default async function AdminResearchLayout({ children }) {
           data-testid="research-publishing-moved"
           className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
         >
-          Research publishing has moved to GitHub MDX. New and updated public research articles are now managed through the repository.
+          Research publishing has moved to GitHub MDX. Articles you publish here reach the public site only after the content-sync workflow exports them to the repository and its pull request is merged (see docs/PUBLISHING.md).
         </p>
       </div>
       {children}

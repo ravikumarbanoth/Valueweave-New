@@ -5,7 +5,7 @@ import { districtHref } from "@/lib/districts-data";
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MARKETPLACE_DISTRICTS, getMarketplaceDistrict } from "@/lib/collab";
+import { MARKETPLACE_DISTRICTS, getMarketplaceDistrict } from "@/lib/marketplace-data";
 import { IDEAS, getSector, formatINR } from "@/lib/idea-library";
 import { buildBaseMetadata, breadcrumbJsonLd, BASE_URL } from "@/lib/seo";
 import SiteNavbar from "@/components/SiteNavbar";

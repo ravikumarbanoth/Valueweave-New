@@ -94,7 +94,10 @@ function walk(dir) {
     d.isDirectory() ? walk(path.join(dir, d.name)) : d.name.endsWith(".json") ? [path.join(dir, d.name)] : []);
 }
 let scanned = 0;
-for (const p of ["knowledge", "site", "cms", "redirects"].flatMap((d) => walk(path.join(C, d)))) {
+// content/site/published-contacts.json IS the reviewed list of official
+// contacts; scripts/static/contacts.mjs checks every file against it.
+const CONTACT_LIST = path.join(C, "site", "published-contacts.json");
+for (const p of ["knowledge", "site", "cms", "redirects"].flatMap((d) => walk(path.join(C, d))).filter((p) => p !== CONTACT_LIST)) {
   scanned++;
   problems.push(...scanText(path.relative(ROOT, p), fs.readFileSync(p, "utf8")));
 }

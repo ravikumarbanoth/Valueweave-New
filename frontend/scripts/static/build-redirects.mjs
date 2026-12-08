@@ -28,7 +28,7 @@ const ofType = (t) => entities.filter((e) => e.entity_type === t);
 const src = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
 // ── Inputs read from the code that defines today's URLs ─────────────────────
-const collab = src("lib/collab.js");
+const collab = src("lib/marketplace-data.js");
 const MARKET = [...collab.split("MARKETPLACE_SECTORS")[0].matchAll(/slug: "([a-z-]+)"[^}]*state: "([A-Za-z ]+)"/g)]
   .map((m) => ({ slug: m[1], state: m[2] === "Telangana" ? "telangana" : "andhra-pradesh" }));
 const SECTORS = [...collab.split("MARKETPLACE_SECTORS")[1].split("];")[0].matchAll(/id: "([a-z-]+)"/g)].map((m) => m[1]);

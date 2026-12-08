@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// One-time, READ-ONLY export of the published research articles.
+// READ-ONLY export of the published research articles (one-time in Phase 1;
+// since Phase 5 also the first step of scripts/content/sync.mjs).
 //
 // Reads exactly what any visitor's browser can read: the public Supabase URL and
 // the public ANON key are taken from valueweave.in's own JavaScript bundle, and
@@ -88,13 +89,28 @@ async function discoverFromGitHistory() {
   throw new Error("no public anon key found in Git history");
 }
 
+// The public URL and anon key from the environment (what the publishing
+// workflow and a local `npm run content:sync` provide). Only an anon-role key
+// for the same project is accepted — never a service-role key.
+function fromEnvironment() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return null;
+  const p = decodeJwtPayload(key);
+  if (p?.role !== "anon") throw new Error(`refusing: NEXT_PUBLIC_SUPABASE_ANON_KEY has role "${p?.role}", expected "anon"`);
+  const ref = new URL(url).hostname.split(".")[0];
+  if (p.ref && p.ref !== ref) throw new Error("refusing: the anon key belongs to a different project than the URL");
+  return { url, key };
+}
+
 async function main() {
-  let found;
-  try {
-    found = await discoverSupabase();
-  } catch (e) {
-    console.log(`live site unavailable (${e.message}); using the public build committed in Git history`);
-    found = await discoverFromGitHistory();
+  let found = fromEnvironment();
+  if (!found) {
+    try {
+      found = await discoverSupabase();
+    } catch (e) {
+      console.log(`live site unavailable (${e.message}); using the public build committed in Git history`);
+      found = await discoverFromGitHistory();
+    }
   }
   const { url, key } = found;
   console.log(`supabase project: ${new URL(url).hostname.split(".")[0].slice(0, 4)}… (anon role confirmed)`);
@@ -117,6 +133,17 @@ async function main() {
     content_sha256: crypto.createHash("sha256").update(String(r.content ?? ""), "utf8").digest("hex"),
   }));
 
+  // Deterministic: when the published rows are the same as the committed export
+  // (same rows, any order), the file is left untouched — including its
+  // timestamp — so a sync with nothing new produces no diff at all.
+  if (fs.existsSync(OUT)) {
+    const prev = JSON.parse(fs.readFileSync(OUT, "utf8"));
+    const key = (rs) => JSON.stringify([...rs].sort((a, b) => String(a.slug).localeCompare(String(b.slug))));
+    if (Array.isArray(prev.rows) && key(prev.rows) === key(rows)) {
+      console.log(`unchanged: ${rows.length} published rows, identical to ${path.relative(process.cwd(), OUT)}`);
+      return;
+    }
+  }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify({
     exported_at: new Date().toISOString(),

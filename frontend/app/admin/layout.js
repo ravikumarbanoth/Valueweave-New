@@ -3,15 +3,24 @@
 // The research sub-layout (/admin/research/layout.js) runs after this and
 // renders its own AppNavbar — so this layout returns children without wrapping.
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAdminStatus } from "@/lib/admin";
+
+// The admin's own sign-in and OAuth callback (Phase 5) render without a
+// session. middleware.js sets x-admin-path on every /admin request, overwriting
+// anything a visitor sends, so this cannot be spoofed.
+const OPEN_ADMIN_PATHS = ["/admin/sign-in", "/admin/auth/callback"];
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }) {
+  if (OPEN_ADMIN_PATHS.includes(headers().get("x-admin-path"))) return children;
+
   const { user, isAdmin } = await getAdminStatus();
 
-  if (!user) redirect("/signin");
+  // The public /signin page was retired in Phase 4; the admin signs in here.
+  if (!user) redirect("/admin/sign-in");
 
   if (!isAdmin) {
     // Import lazily to avoid AppNavbar in this server component tree
@@ -25,7 +34,7 @@ export default async function AdminLayout({ children }) {
           <p className="text-stone-500 text-sm mb-6">
             Your account ({user.email}) does not have admin permissions.
           </p>
-          <Link href="/dashboard" className="btn-secondary">Back to dashboard</Link>
+          <Link href="/" className="btn-secondary">Back to the site</Link>
         </div>
       </div>
     );

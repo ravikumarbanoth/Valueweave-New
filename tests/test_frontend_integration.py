@@ -498,7 +498,11 @@ class AdditiveTest(unittest.TestCase):
         the search index, the sitemap and robots.txt (`force-static`).
         """
         routes = sorted(str(p.relative_to(FE)) for p in (FE / "app").rglob("route.js"))
-        self.assertEqual(routes, ["app/search-index.json/route.js"])
+        public = [r for r in routes if not r.startswith("app/admin/")]
+        self.assertEqual(public, ["app/search-index.json/route.js"])
+        # Static Phase 5: the private admin's own OAuth return (Supabase sign-in
+        # for editors), left out of the public export with the rest of app/admin.
+        self.assertEqual([r for r in routes if r.startswith("app/admin/")], ["app/admin/auth/callback/route.js"])
         for f in ("app/sitemap.js", "app/robots.js", "app/search-index.json/route.js"):
             with self.subTest(file=f):
                 self.assertIn('"force-static"', read(FE / f))

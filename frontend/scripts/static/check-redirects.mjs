@@ -9,12 +9,17 @@
 //     Location answers 200 — one hop, no chain;
 //   - a concrete URL for each of the 15 retired patterns answers 404 with the
 //     static not-found page that explains the retirement;
-//   - every URL in /sitemap.xml answers 200.
+//   - every URL in /sitemap.xml answers 200;
+//   - with --admin 404 (the static public host): /admin URLs answer 404 with the
+//     public not-found page and reference no admin code;
+//     with --admin gate (the full app, run privately with Supabase settings):
+//     /admin URLs redirect a visitor without a session to /admin/sign-in, which
+//     renders, and the OAuth callback without a code returns to it.
 
 import fs from "node:fs";
 
 const arg = (n) => { const i = process.argv.indexOf(n); return i > -1 ? process.argv[i + 1] : null; };
-const SITE = arg("--site"), OUT = arg("--out");
+const SITE = arg("--site"), OUT = arg("--out"), ADMIN = arg("--admin");
 const table = JSON.parse(fs.readFileSync(new URL("../../content/redirects/redirects.json", import.meta.url), "utf8"));
 const get = (u) => fetch(SITE + u, { redirect: "manual" });
 const pathOf = (loc) => { const u = new URL(loc, SITE); return u.pathname + u.search; };
@@ -56,17 +61,53 @@ await batch(urls, 24, async (u) => {
   if (res.status !== 200) report.sitemap.failures.push({ url: u, status: res.status });
 });
 
+// Admin separation.
+if (ADMIN) {
+  report.admin = [];
+  for (const u of ["/admin", "/admin/research", "/admin/knowledge-graph", "/admin/seo"]) {
+    const res = await get(u);
+    const body = res.status === 200 || res.status === 404 ? await res.text() : "";
+    const row = { url: u, status: res.status, location: res.headers.get("location") };
+    if (ADMIN === "404") {
+      if (res.status !== 404 || !body.includes('data-testid="not-found"')) row.problem = "expected the public 404 page";
+      else if (/app\/admin|AdminShell|admin-sidebar/.test(body)) row.problem = "the 404 page references admin code";
+    } else if (ADMIN === "gate") {
+      if (![302, 303, 307, 308].includes(res.status) || !String(row.location).includes(`/admin/sign-in?next=${encodeURIComponent(u)}`)) row.problem = "expected a redirect to /admin/sign-in";
+    }
+    report.admin.push(row);
+  }
+  if (ADMIN === "gate") {
+    // The admin's own sign-in renders without a session (no redirect loop), and
+    // the callback without a code goes back to it with an error.
+    const page = await get("/admin/sign-in");
+    const html = page.status === 200 ? await page.text() : "";
+    report.admin.push({ url: "/admin/sign-in", status: page.status,
+      ...(page.status === 200 && html.includes('data-testid="admin-sign-in"') ? {} : { problem: "expected the admin sign-in page" }) });
+    const cb = await get("/admin/auth/callback");
+    report.admin.push({ url: "/admin/auth/callback", status: cb.status, location: cb.headers.get("location"),
+      ...([302, 303, 307, 308].includes(cb.status) && String(cb.headers.get("location")).includes("/admin/sign-in?error=1") ? {} : { problem: "expected a redirect to /admin/sign-in?error=1" }) });
+  } else if (ADMIN === "404") {
+    for (const u of ["/admin/sign-in", "/admin/auth/callback"]) {
+      const res = await get(u);
+      report.admin.push({ url: u, status: res.status, ...(res.status === 404 ? {} : { problem: "the admin sign-in must not exist on the public host" }) });
+    }
+  }
+}
+
 const bad = report.redirects.filter((r) => r.problem);
+const badAdmin = (report.admin || []).filter((r) => r.problem);
 const badRetired = report.retired.filter((r) => r.problem);
 report.summary = {
   redirects: report.redirects.length, redirects_ok: report.redirects.length - bad.length,
   retired: report.retired.length, retired_ok: report.retired.length - badRetired.length,
   sitemap_urls: report.sitemap.checked, sitemap_failures: report.sitemap.failures.length,
+  ...(ADMIN ? { admin_mode: ADMIN, admin_urls: report.admin.length, admin_ok: report.admin.length - badAdmin.length } : {}),
 };
 report.redirects.sort((a, b) => a.from.localeCompare(b.from));
 if (OUT) fs.writeFileSync(OUT, JSON.stringify(report, null, 2) + "\n");
 for (const r of bad.slice(0, 20)) console.log(`FAIL redirect ${r.from}: ${r.status} -> ${r.location} (${r.problem})`);
 for (const r of badRetired) console.log(`FAIL retired ${r.url}: ${r.status}`);
 for (const r of report.sitemap.failures.slice(0, 20)) console.log(`FAIL sitemap ${r.url}: ${r.status}`);
+for (const r of badAdmin) console.log(`FAIL admin ${r.url}: ${r.status} ${r.location || ""} (${r.problem})`);
 console.log(JSON.stringify(report.summary));
-process.exit(bad.length || badRetired.length || report.sitemap.failures.length ? 1 : 0);
+process.exit(bad.length || badRetired.length || report.sitemap.failures.length || badAdmin.length ? 1 : 0);

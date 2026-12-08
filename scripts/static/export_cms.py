@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export published knowledge-CMS records to frontend/content/cms/. READ-ONLY.
 
-    python3 scripts/static/export_cms.py
+    python3 scripts/static/export_cms.py [--out DIR]
 
 Reads, with the public anon key (NEXT_PUBLIC_SUPABASE_URL / _ANON_KEY), the
 rows of each CMS table that an anonymous visitor can see with status
@@ -26,6 +26,9 @@ PERSONAL_COLUMN = re.compile(r"(^|_)(created_by|updated_by|author_id|owner|owner
 
 
 def main():
+    global OUT
+    if "--out" in sys.argv:  # write elsewhere (the sync's dry run compares, never writes)
+        OUT = Path(sys.argv[sys.argv.index("--out") + 1]).resolve()
     if not f.URL or not f.KEY:
         sys.exit("NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY not set")
     OUT.mkdir(parents=True, exist_ok=True)

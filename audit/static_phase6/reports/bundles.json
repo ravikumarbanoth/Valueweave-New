@@ -20,7 +20,7 @@
       "js_gzip_kb": 148.7,
       "css_kb": 82.1,
       "css_gzip_kb": 12.7,
-      "total_gzip_kb": 186.5
+      "total_gzip_kb": 186.6
     },
     {
       "route": "/research/[slug]",
@@ -31,7 +31,7 @@
       "js_gzip_kb": 149.7,
       "css_kb": 82.1,
       "css_gzip_kb": 12.7,
-      "total_gzip_kb": 218.3
+      "total_gzip_kb": 218.2
     },
     {
       "route": "/knowledge",
@@ -118,7 +118,7 @@
   },
   "all_js": {
     "files": 49,
-    "kb": 1233.7
+    "kb": 1233.8
   },
   "largest_chunks": [
     {
@@ -157,7 +157,7 @@
       "gzip_kb": 20
     },
     {
-      "file": "_next/static/chunks/app/districts/page-19d0da1d8697470e.js",
+      "file": "_next/static/chunks/app/districts/page-317442e74e33ce3b.js",
       "kb": 55.7,
       "gzip_kb": 14.4
     }

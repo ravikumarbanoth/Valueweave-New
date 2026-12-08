@@ -145,8 +145,8 @@
     "sideways_scroll": {}
   },
   "third_party_hosts": {
-    "content.jdmagicbox.com": 1,
-    "mmcm.in": 1
+    "mmcm.in": 1,
+    "content.jdmagicbox.com": 1
   },
   "violations": [],
   "supabase_requests_blocked": 0,

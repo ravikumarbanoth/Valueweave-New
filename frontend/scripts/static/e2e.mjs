@@ -49,21 +49,37 @@ function watch(page) {
   // Third-party content (an article's externally hosted image, a YouTube
   // player) is recorded separately: whether another site answers is not a
   // fault of this one, and the network a check runs on may not reach it.
-  const w = { console: [], errors: [], failed: [], bad: [], external: [] };
+  //
+  // Requests the browser itself cancels because the page navigated away
+  // (net::ERR_ABORTED — typically Next.js prefetching the pages its links point
+  // to) are not failures, and neither is Next's matching "Failed to fetch RSC
+  // payload … Falling back to browser navigation" line for those same URLs.
+  // Every other failed request, 4xx/5xx and page error still fails the run.
+  const raw = { console: [], errors: [], failed: [], bad: [], external: [], aborted: new Set() };
   page.on("console", (m) => {
     if (m.type() !== "error") return;
     const at = m.location()?.url || "";
     if (/^Failed to load resource/.test(m.text()) && at && new URL(at).origin !== ORIGIN) return;
-    w.console.push(m.text().slice(0, 200));
+    raw.console.push(m.text().slice(0, 300));
   });
-  page.on("pageerror", (e) => w.errors.push(String(e.message).slice(0, 200)));
+  page.on("pageerror", (e) => raw.errors.push(String(e.message).slice(0, 200)));
   page.on("requestfailed", (r) => {
-    const line = `${r.url().slice(0, 120)} (${r.failure()?.errorText})`;
-    if (new URL(r.url()).origin === ORIGIN || isSupabase(r.url())) w.failed.push(line); else w.external.push(line);
+    const text = r.failure()?.errorText || "";
+    const line = `${r.url().slice(0, 120)} (${text})`;
+    if (new URL(r.url()).origin !== ORIGIN && !isSupabase(r.url())) return raw.external.push(line);
+    if (text === "net::ERR_ABORTED" && !isSupabase(r.url())) return raw.aborted.add(r.url().split("?")[0].replace(/\.txt$/, ""));
+    raw.failed.push(line);
   });
+  const w = {
+    get console() {
+      return raw.console.filter((c) => !(/^Failed to fetch RSC payload for (\S+)/.test(c) && raw.aborted.has(c.match(/^Failed to fetch RSC payload for (\S+?)\.?\s/)?.[1]?.split("?")[0])));
+    },
+    get errors() { return raw.errors; }, get failed() { return raw.failed; }, get bad() { return raw.bad; },
+    get external() { return raw.external; }, get aborted() { return [...raw.aborted]; },
+  };
   page.on("response", (r) => {
     const u = new URL(r.url());
-    if (u.origin === ORIGIN && r.status() >= 400) w.bad.push(`${r.status()} ${u.pathname}`);
+    if (u.origin === ORIGIN && r.status() >= 400) raw.bad.push(`${r.status()} ${u.pathname}`);
     if (u.origin !== ORIGIN) report.third_party_hosts[u.hostname] = (report.third_party_hosts[u.hostname] || 0) + 1;
   });
   return w;
@@ -77,7 +93,7 @@ function watch(page) {
     const w = watch(page);
     const res = await page.goto(SITE + path, { waitUntil: "networkidle" });
     await page.waitForTimeout(300);
-    const row = { path, status: res?.status(), ...w };
+    const row = { path, status: res?.status(), console: w.console, errors: w.errors, failed: w.failed, bad: w.bad, aborted_prefetches: w.aborted.length };
     report.pages.push(row);
     if (w.external.length) (report.external_failures ??= []).push({ path, requests: w.external });
     if (res?.status() !== 200) violate(path, `HTTP ${res?.status()}`);
@@ -110,6 +126,7 @@ function watch(page) {
   if (!/\/knowledge\?q=pmegp/.test(page.url())) violate("search", `Enter did not open /knowledge?q=pmegp (at ${page.url()})`);
   if (!resultLinks) violate("search", "the results page shows no results for pmegp");
 
+  await page.waitForLoadState("networkidle").catch(() => {}); // let prefetches settle before leaving
   await page.goto(SITE + "/knowledge", { waitUntil: "networkidle" });
   const kbox = page.locator('[data-testid="explorer-search-input"]').first();
   if (await kbox.count()) {

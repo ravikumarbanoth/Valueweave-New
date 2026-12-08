@@ -109,16 +109,20 @@ jobs:
           branch=$(echo "${GITHUB_REF_NAME}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g')
           site="https://valueweave-new-7f1t-git-${branch}-vw-93d7.vercel.app"
           hdr=(); [ -n "$BYPASS" ] && hdr=(-H "x-vercel-protection-bypass: $BYPASS")
-          code=$(curl -s -o /dev/null -w "%{http_code}" "${hdr[@]}" "$site/")
-          echo "preview $site -> HTTP $code" | tee -a "$GITHUB_STEP_SUMMARY"
+          out=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "${hdr[@]}" "$site/"); code=${out%% *}; loc=${out#* }
+          echo "preview $site -> HTTP $code ${loc}" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "site=$site" >> "$GITHUB_OUTPUT"
           echo "code=$code" >> "$GITHUB_OUTPUT"
-          if [ "$code" = "401" ] || [ "$code" = "403" ]; then
-            echo "The preview is protected (Vercel Authentication). Add the repository secret VERCEL_AUTOMATION_BYPASS_SECRET to verify it." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 1
+          # Vercel Authentication answers 401/403, or 302 to vercel.com/sso-api (the Vercel login).
+          if [ "$code" = "401" ] || [ "$code" = "403" ] || { [ "$code" = "302" ] && [[ "$loc" == https://vercel.com/sso-api* ]]; }; then
+            echo "::warning::The preview is protected (Vercel Authentication) and was NOT verified. Add the repository secret VERCEL_AUTOMATION_BYPASS_SECRET to verify it."
+            echo "NOT VERIFIED: the preview is protected (Vercel Authentication). Add the repository secret VERCEL_AUTOMATION_BYPASS_SECRET to verify it." >> "$GITHUB_STEP_SUMMARY"
+            echo "protected=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           test "$code" = "200"
       - name: Verify the Vercel preview (HTTP, SEO, Chromium with Supabase blocked)
+        if: steps.url.outputs.protected != 'true'
         working-directory: frontend
         env:
           BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}

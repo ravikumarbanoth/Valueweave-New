@@ -8,7 +8,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/research",
@@ -17,7 +17,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/research/battery-recycling-business-india",
@@ -26,7 +26,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/research/pmmy-mudra-loan-telugu",
@@ -35,7 +35,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/knowledge",
@@ -44,7 +44,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/knowledge?type=scheme",
@@ -53,7 +53,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/districts/warangal",
@@ -62,7 +62,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/ideas/soil-testing-micro-lab",
@@ -71,7 +71,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/schemes/pradhan-mantri-mudra-yojana",
@@ -80,7 +80,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/discover",
@@ -89,7 +89,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/privacy",
@@ -98,7 +98,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     },
     {
       "path": "/terms",
@@ -107,7 +107,7 @@
       "errors": [],
       "failed": [],
       "bad": [],
-      "external": []
+      "aborted_prefetches": 0
     }
   ],
   "search": {
@@ -148,21 +148,12 @@
     "content.jdmagicbox.com": 1,
     "mmcm.in": 1
   },
-  "violations": [
-    {
-      "where": "search",
-      "what": "console: Failed to fetch RSC payload for http://localhost:3003/privacy. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (http://localhost:3003/_next/static/chunks/519-0b89ac49a35e87bc.j | Failed to fetch RSC payload for http://localhost:3003/knowledge/scheme/prime-minister-s-employment-generation-programme. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (http:/ | Failed to fetch RSC payload for http://localhost:3003/knowledge/bank/pmegp-margin-money-subsidy. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (http://localhost:3003/_next/st | Failed to fetch RSC payload for http://localhost:3003/knowledge/scheme/pradhan-mantri-jan-dhan-yojana. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (http://localhost:3003/_n | Failed to fetch RSC payload for http://localhost:3003/terms. Falling back to browser navigation. TypeError: Failed to fetch\n    at s (http://localhost:3003/_next/static/chunks/519-0b89ac49a35e87bc.js:"
-    },
-    {
-      "where": "search",
-      "what": "failed: http://localhost:3003/privacy.txt?_rsc=9wgh5 (net::ERR_ABORTED) | http://localhost:3003/knowledge/scheme/prime-minister-s-employment-generation-programme.txt?_rsc=9wgh5 (net::ERR_ABORTED) | http://localhost:3003/_next/static/chunks/app/about/page-edf134445865c0c1.js (net::ERR_ABORTED) | http://localhost:3003/knowledge/bank/pmegp-margin-money-subsidy.txt?_rsc=9wgh5 (net::ERR_ABORTED) | http://localhost:3003/knowledge/scheme/pradhan-mantri-jan-dhan-yojana.txt?_rsc=9wgh5 (net::ERR_ABORTED) | http://localhost:3003/terms.txt?_rsc=9wgh5 (net::ERR_ABORTED)"
-    }
-  ],
+  "violations": [],
   "supabase_requests_blocked": 0,
   "summary": {
     "pages": 12,
     "pages_ok": 12,
     "supabase_requests": 0,
-    "violations": 2
+    "violations": 0
   }
 }

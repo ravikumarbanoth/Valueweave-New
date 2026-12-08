@@ -20,7 +20,7 @@
       "js_gzip_kb": 148.7,
       "css_kb": 82.1,
       "css_gzip_kb": 12.7,
-      "total_gzip_kb": 186.6
+      "total_gzip_kb": 186.5
     },
     {
       "route": "/research/[slug]",
@@ -157,7 +157,7 @@
       "gzip_kb": 20
     },
     {
-      "file": "_next/static/chunks/app/districts/page-c3a90fa516217786.js",
+      "file": "_next/static/chunks/app/districts/page-19d0da1d8697470e.js",
       "kb": 55.7,
       "gzip_kb": 14.4
     }

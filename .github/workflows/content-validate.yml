@@ -20,7 +20,7 @@ on:
       - governance/vocabulary/**
       - .github/workflows/content-validate.yml
   push:
-    branches: [static-phase5-admin]
+    branches: [main]
     paths:
       - frontend/**
       - .github/workflows/content-validate.yml

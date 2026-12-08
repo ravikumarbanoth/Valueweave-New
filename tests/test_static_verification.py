@@ -70,3 +70,56 @@ class VerificationToolsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TermsTest(unittest.TestCase):
+    def test_the_approved_terms_are_live(self):
+        page = read("app/terms/page.js")
+        self.assertIn("Last updated: 8 December 2026", page)
+        self.assertIn("These terms are governed by the laws of India.", page)
+        self.assertNotIn("[These terms", page)
+        visible = page[page.index("export default function"):]  # the page, not the comment quoting the old terms
+        for retired in ("other users", "suspend abusive accounts", "fraudulent opportunities"):
+            self.assertNotIn(retired, visible)
+
+
+class VercelProductionTest(unittest.TestCase):
+    """Phase 7: main deploys on Vercel (valueweave-new-7f1t) as the public site."""
+
+    def test_the_branch_guard_is_gone(self):
+        self.assertFalse((FE / "vercel.json").exists())
+        self.assertFalse((FE / "scripts" / "vercel-ignore-build.sh").exists())
+
+    def test_vercel_builds_the_public_site_without_supabase(self):
+        import json
+        scripts = json.loads(read("package.json"))["scripts"]
+        self.assertEqual(scripts["vercel-build"], "node scripts/static/vercel-build.mjs")
+        src = read("scripts/static/vercel-build.mjs")
+        self.assertIn('path.join(ROOT, "app", "admin")', src)
+        self.assertIn('path.join(ROOT, "middleware.js")', src)
+        self.assertIn('run("npm run build")', src)
+        self.assertIn('process.env.VERCEL !== "1"', src, "must never delete admin outside Vercel's build container")
+
+    def test_the_script_refuses_outside_vercel_and_leaves_admin_alone(self):
+        import os
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        env = {k: v for k, v in os.environ.items() if k not in ("VERCEL", "VW_DISPOSABLE_CHECKOUT") and "SUPABASE" not in k}
+        r = subprocess.run([node, "scripts/static/vercel-build.mjs"], cwd=FE, capture_output=True, text=True, env=env, timeout=60)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("refusing", r.stderr)
+        self.assertTrue((FE / "app" / "admin" / "layout.js").exists())
+        self.assertTrue((FE / "middleware.js").exists())
+
+    def test_workflows_after_the_merge(self):
+        wf = ROOT / ".github" / "workflows"
+        validate = (wf / "content-validate.yml").read_text(encoding="utf-8")
+        self.assertIn("branches: [main]", validate)
+        sync = (wf / "content-sync.yml").read_text(encoding="utf-8")
+        self.assertNotIn("push:", sync, "the sync only ever runs by hand and opens a pull request")
+        verify = (wf / "site-verify.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", verify)
+        self.assertIn("--admin 404", verify)

@@ -11,7 +11,8 @@
     "research:validate": "node scripts/research/validate.mjs",
     "static:validate": "node scripts/static/validate-static.mjs && node scripts/static/contacts.mjs && node scripts/static/check-separation.mjs && node scripts/static/build-redirects.mjs --check",
     "static:export": "node scripts/static/export-build.mjs --out out && node scripts/static/check-export.mjs --out out",
-    "content:sync": "node scripts/content/sync.mjs"
+    "content:sync": "node scripts/content/sync.mjs",
+    "vercel-build": "node scripts/static/vercel-build.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.1",

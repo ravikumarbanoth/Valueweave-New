@@ -7,8 +7,7 @@
 # Supabase settings), and opens a pull request with the changes. Nothing
 # reaches the public site until a person merges that pull request.
 #
-# On pushes to static-phase5-admin it runs as a DRY RUN: it proves the export
-# reproduces the committed content exactly and commits the report.
+# Tick "dry_run" to only report what would change (no branch, no pull request).
 #
 # Credentials: the public anon key only (repository secrets
 # NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY if set, otherwise
@@ -23,14 +22,6 @@ on:
         description: "Only report what would change"
         type: boolean
         default: false
-  push:
-    branches: [static-phase5-admin]
-    paths:
-      - frontend/scripts/content/**
-      - frontend/scripts/research/export-published.mjs
-      - frontend/scripts/research/convert-export.mjs
-      - scripts/static/export_cms.py
-      - .github/workflows/content-sync.yml
 
 permissions:
   contents: write
@@ -49,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run }}
+      DRY_RUN: ${{ inputs.dry_run }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,7 +69,7 @@ jobs:
             node scripts/research/supabase-public.mjs
           fi
 
-      - name: Sync (dry run on push)
+      - name: Sync (or dry run)
         id: sync
         working-directory: frontend
         run: |
@@ -114,14 +105,3 @@ jobs:
             echo "Could not open the pull request automatically (Actions may not be allowed to create PRs)."
             echo "Open it here: https://github.com/${GITHUB_REPOSITORY}/compare/${GITHUB_REF_NAME}...${branch}" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
-
-      - name: Commit the dry-run report (branch dry run)
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audit/static_phase5/reports
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "data(phase5): content sync dry-run report"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"

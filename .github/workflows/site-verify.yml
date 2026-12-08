@@ -1,0 +1,70 @@
+# Verify a deployed ValueWeave site end to end. Run it from the Actions tab
+# ("Run workflow") with the address to check — e.g. the Vercel production URL
+# https://valueweave-new-7f1t.vercel.app after a merge, then
+# https://valueweave.in after the domain is attached. READ-ONLY.
+#
+#   - 315 approved redirects: 301 to the approved page, one hop; 15 retired
+#     URLs: 404 with the "feature retired" page; every sitemap URL answers 200;
+#     /admin, /admin/sign-in and the callback answer the public 404;
+#   - robots.txt and sitemap.xml; every page's canonical, Open Graph, Twitter
+#     card, JSON-LD (valid, links resolve), lang tags, unique titles, the share
+#     image;
+#   - Chromium with *.supabase.co blocked: key pages without errors, search,
+#     the assessment, the phone menu.
+# Reports are kept as a downloadable artifact of the run.
+name: site-verify
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Address to verify (no trailing slash)"
+        required: true
+        default: "https://valueweave-new-7f1t.vercel.app"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SITE: ${{ inputs.site }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies and Playwright (CI only)
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Reachable
+        run: |
+          out=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "$SITE/"); echo "$SITE -> $out" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "${out%% *}" = "200"
+      - name: Redirects, retired URLs, sitemap URLs, /admin
+        working-directory: frontend
+        run: |
+          mkdir -p /tmp/reports
+          node scripts/static/check-redirects.mjs --site "$SITE" --admin 404 --out /tmp/reports/redirects.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: SEO, metadata, JSON-LD, robots, sitemap
+        if: always()
+        working-directory: frontend
+        run: node scripts/static/verify-site.mjs --site "$SITE" --out /tmp/reports/site.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Chromium end to end with Supabase blocked
+        if: always()
+        working-directory: frontend
+        run: node scripts/static/e2e.mjs --site "$SITE" --out /tmp/reports/e2e.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-verify-reports
+          path: /tmp/reports

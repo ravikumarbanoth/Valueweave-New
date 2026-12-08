@@ -9,8 +9,8 @@ to Git and merged by pull request.
                 editors                               everyone
                    │                                     │
    ┌───────────────▼───────────────┐      ┌──────────────▼──────────────┐
-   │ Private admin (full app)      │      │ Public site (static files)  │
-   │ /admin, Supabase, sign-in     │      │ npm run static:export → out/│
+   │ Private admin (full app)      │      │ Public site (static-first)  │
+   │ /admin, Supabase, sign-in     │      │ Vercel: no Supabase/admin   │
    └───────────────┬───────────────┘      └──────────────▲──────────────┘
                    │ content-sync workflow                │ build on merge
                    │ (read-only, anon key)                │
@@ -93,14 +93,24 @@ The admin is the **full application** (`next build` / `next start` or
    `http://localhost:3000/admin/auth/callback` and
    `https://<private-admin-host>/admin/auth/callback`. (The retired public
    `/auth/callback` is no longer used.)
-5. A hosted admin belongs on a separate, access-protected deployment of the full
-   app — never on the public host. The public host serves the static export, in
-   which `/admin` answers 404 and no admin or Supabase code exists.
+5. A hosted admin belongs on a separate, access-protected Vercel project of the
+   same repository with the two Supabase variables set (its build log says
+   `PRIVATE ADMIN build`) — never on the public project. See
+   `docs/DEPLOYMENT_VERCEL.md`, section D.
 
 ## 4. Building the public site
 
-`cd frontend && npm run static:export` builds the public site with
-`output: "export"` into `frontend/out/` (without `app/admin` and
-`middleware.js`), writes `out/_redirects` (315 exact-path 301s), and verifies
-the result. Any static host can serve `out/`; `404.html` is the not-found page
-(retired features included).
+**Production (Vercel, `valueweave-new-7f1t`):** Vercel runs `npm run
+vercel-build` (`scripts/static/vercel-build.mjs`). With no Supabase variables
+it removes `app/admin` and `middleware.js` from Vercel's disposable build
+checkout and runs `npm run build` with every gate, so the public deployment has
+no admin route, no admin JavaScript and no middleware; `/admin` is the public
+404. Redirects are served by `next.config.js` (315 exact-path 301s). The cutover
+and rollback steps are in `docs/DEPLOYMENT_VERCEL.md`; verify any deployment
+with the `site-verify` workflow.
+
+**Any static host (portable alternative):** `cd frontend && npm run
+static:export` builds the public site with `output: "export"` into
+`frontend/out/` (without `app/admin` and `middleware.js`), writes
+`out/_redirects` (315 exact-path 301s), and verifies the result. `404.html` is
+the not-found page (retired features included).

@@ -26,6 +26,10 @@ on:
 permissions:
   contents: write
 
+defaults:
+  run:
+    shell: bash  # -eo pipefail: a failing check is never hidden by a pipe
+
 concurrency:
   group: static-phase3-validate
   cancel-in-progress: true

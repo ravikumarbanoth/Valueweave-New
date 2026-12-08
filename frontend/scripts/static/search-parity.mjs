@@ -31,9 +31,14 @@ const raw = await (await fetch(`${NEW}/search-index.json`)).json();
 const index = buildIndex(raw);
 const pick = (p) => ({ resolved: p.resolved ?? null, items: (p.items || []).map((i) => ({ id: i.id, name: i.name, href: i.href, group: i.group, kind: i.kind, match: i.match ?? null })) });
 
+// main's endpoint allows 60 requests per 10 s per address; stay well under it,
+// and treat any non-200 answer as an error, never as an empty suggestion list.
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
 for (const [q, as] of [...QUERIES.map((q) => [q, null]), ...AUDIENCE]) {
+  await pause(250);
   const res = await fetch(`${OLD}/api/search/suggest?q=${encodeURIComponent(q)}${as ? `&as=${as}` : ""}`);
+  if (res.status !== 200) { console.error(`old API answered ${res.status} for "${q}"`); process.exit(2); }
   const old = pick(await res.json());
   const now = pick(suggestIn(index, q, { boost: as ? boostFor(as) : undefined }));
   const same = isDeepStrictEqual(old, now);

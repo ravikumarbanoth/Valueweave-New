@@ -18,7 +18,7 @@
     {
       "path": "/research/battery-recycling-business-india",
       "status": 200,
-      "requests": 52,
+      "requests": 50,
       "supabase_or_api": [],
       "page_errors": []
     },
@@ -130,7 +130,7 @@
     {
       "path": "/knowledge?type=skill",
       "status": 200,
-      "requests": 60,
+      "requests": 58,
       "supabase_or_api": [],
       "page_errors": []
     },
@@ -151,7 +151,7 @@
     {
       "path": "/knowledge?q=zzzzqq",
       "status": 200,
-      "requests": 49,
+      "requests": 47,
       "supabase_or_api": [],
       "page_errors": []
     },
@@ -200,21 +200,21 @@
     {
       "path": "/about",
       "status": 200,
-      "requests": 46,
+      "requests": 45,
       "supabase_or_api": [],
       "page_errors": []
     },
     {
       "path": "/privacy",
       "status": 200,
-      "requests": 45,
+      "requests": 46,
       "supabase_or_api": [],
       "page_errors": []
     },
     {
       "path": "/terms",
       "status": 200,
-      "requests": 48,
+      "requests": 44,
       "supabase_or_api": [],
       "page_errors": []
     }

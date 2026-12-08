@@ -1,8 +1,8 @@
 {
   "queries": 64,
-  "identical": 60,
-  "order_only": 0,
-  "different": 4,
+  "identical": 63,
+  "order_only": 1,
+  "different": 0,
   "results": [
     {
       "q": "electrician",
@@ -307,66 +307,31 @@
     {
       "q": "electrician",
       "as": "student",
-      "same": false,
-      "same_set": false,
-      "old": [],
-      "new": [
-        "Electrician (Domestic Wiring)",
-        "Industrial Electrician",
-        "Power Distribution Technician",
-        "EV రిపేర్ గ్యారేజ్ బిజినెస్: 2026–2035లో స్థానిక యువతకు గ్రీన్ ఎకానమీ బంగారు అవకాశం",
-        "భారతీయ యువతకు విదేశాల్లో లక్షల జీతాల బ్లూ కాలర్ ఉద్యోగాలు! Electrician నుంచి EV Technician వరకు – ఏ దేశంలో ఏ నైపుణ్యానికి ఎంత డిమాండ్? శిక్షణ, అర్హతలు, జీతాలు, వీసా పూర్తి వివరాలు!",
-        "లిఫ్ట్ టెక్నీషియన్స్ కొరత! | ITI, Diploma, B.Tech వారికి Golden Career | ValueWeave తెలుగు",
-        "Electrical Services (Domestic Wiring & Wireman Work)",
-        "Electrical Contracting (Licensed Supervisor/Contractor)"
-      ],
-      "old_resolved": null,
-      "new_resolved": null
+      "same": true
     },
     {
       "q": "loan",
       "as": "entrepreneur",
-      "same": false,
-      "same_set": false,
-      "old": [],
-      "new": [
-        "Skill Loan Scheme",
-        "Pradhan Mantri MUDRA Yojana",
-        "MSME Loans in India 2026: Eligibility, Schemes, Procedure & Details in Telugu",
-        "MSME రుణం 59 నిమిషాల్లో కావాలా? PSB Loans in 59 Minutes ప్లాట్‌ఫారమ్ ద్వారా ₹5 కోట్ల వరకు ఇన్-ప్రిన్సిపల్ ఆమోదం",
-        "PMMY ముద్రా లోన్: చిన్న వ్యాపారాలకు ₹20 లక్షల వరకు రుణం",
-        "FPO — రైతుల సమూహ శక్తి: చిన్న రైతులను పెద్ద మార్కెట్‌తో కలిపే వ్యాపార మోడల్",
-        "రోడ్డు వ్యాపారులకు తాకట్టు లేని రుణం కావాలా? PM SVANidhi పథకం ద్వారా ₹50,000 వరకు రుణం, 7% వడ్డీ రాయితీ",
-        "మెషినరీ గైడ్: చిన్న పెట్టుబడితో తయారీ వ్యాపారం ప్రారంభించేందుకు : Food Processing, Home Needs & Personal Care Products"
-      ],
-      "old_resolved": null,
-      "new_resolved": null
+      "same": true
     },
     {
       "q": "seed",
       "as": "farmer",
-      "same": false,
-      "same_set": false,
-      "old": [],
-      "new": [
-        "Seed Drill / Seed-cum-Ferti Drill",
-        "Fruit Pulper and Deseeder",
-        "Startup India Seed Fund Scheme",
-        "Groundnut",
-        "Soybean",
-        "Mustard",
-        "Agriculture: Oil Seeds",
-        "Agricultural Seed Cleaning, Grading & Processing Unit"
-      ],
-      "old_resolved": null,
-      "new_resolved": null
+      "same": true
     },
     {
       "q": "welding",
       "as": "skilled-worker",
       "same": false,
-      "same_set": false,
-      "old": [],
+      "same_set": true,
+      "old": [
+        "Welding (MIG/TIG/Arc)",
+        "Welding & Metal Fabrication",
+        "Aluminium Fabrication",
+        "Sheet Metal Fabrication Unit",
+        "Welding Equipment (MIG/TIG)",
+        "AgriTech: Farm Robotics (Weeding and Harvest)"
+      ],
       "new": [
         "Welding (MIG/TIG/Arc)",
         "Welding & Metal Fabrication",

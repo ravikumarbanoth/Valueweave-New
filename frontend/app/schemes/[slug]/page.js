@@ -1,7 +1,7 @@
 import { redirect, notFound } from "next/navigation";
 import { getKgEntityBySlug, getKgEntities } from "@/lib/cms-static";
 import { detailWithGraphFallback } from "@/lib/kg-fallback";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityDetail from "@/components/kg/PublicEntityDetail";
 import { kgStructuredData } from "@/lib/cms-static";
 import SchemeSupportDetail from "@/components/schemes/SchemeSupportDetail";
@@ -50,7 +50,7 @@ export default async function DetailPage({ params }) {
   if (imported) {
     return (
       <>
-        <AppNavbar />
+        <SiteNavbar />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -76,7 +76,7 @@ export default async function DetailPage({ params }) {
 
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kgStructuredData("schemes", row)) }} />
       <PublicEntityDetail entity={row} typeLabel="Government Scheme" backHref="/schemes" backLabel="Back to schemes" fields={FIELDS} />
     </>

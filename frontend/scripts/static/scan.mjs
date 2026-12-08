@@ -12,6 +12,17 @@ const PATTERNS = [
   ["Supabase URL", /[a-z0-9]{20}\.supabase\.co/g],
   ["private key", /-----BEGIN [A-Z ]*PRIVATE KEY-----/g],
 ];
+// Every match, with the allowed site address left out.
+export function matchesOf(text) {
+  const found = [];
+  for (const [kind, rx] of PATTERNS) {
+    for (const m of text.matchAll(rx)) {
+      if (kind === "email" && ALLOWED_EMAILS.has(m[0].toLowerCase())) continue;
+      found.push({ kind, value: m[0] });
+    }
+  }
+  return found;
+}
 export function scanText(label, text) {
   const found = [];
   for (const [kind, rx] of PATTERNS) {

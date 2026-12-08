@@ -1,6 +1,6 @@
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import { DISTRICTS } from "@/lib/districts-data";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import DistrictIndexClient from "@/components/DistrictIndexClient";
 
 export const metadata = buildBaseMetadata({
@@ -16,7 +16,7 @@ export default function DistrictIndexPage() {
 
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <DistrictIndexClient telangana={telangana} ap={ap} />
     </div>
   );

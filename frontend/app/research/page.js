@@ -1,6 +1,6 @@
 import { getCombinedArticles } from "@/lib/research";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import { ResearchHubClient } from "./ResearchHubClient";
 
 // Every research article is a file in content/research, so the hub is built
@@ -17,7 +17,7 @@ export default async function ResearchPage() {
   const articles = await getCombinedArticles();
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <ResearchHubClient articles={articles} />
     </div>
   );

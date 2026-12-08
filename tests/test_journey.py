@@ -367,8 +367,10 @@ class SurfaceWiringTest(unittest.TestCase):
         route = (FE / "app" / "api" / "search" / "suggest" / "route.js").read_text(encoding="utf-8")
         self.assertIn('searchParams.get("as")', route)
         self.assertIn("public, s-maxage", route)
+        # Static site (Phase 3): the box ranks in the browser, so the audience
+        # goes straight to the ranker as the same validated boost.
         client = (FE / "components" / "search" / "LiveSearch.jsx").read_text(encoding="utf-8")
-        self.assertIn("&as=", client)
+        self.assertIn("isAudience(as) ? boostFor(as) : undefined", client)
 
     def test_an_unknown_audience_in_the_url_is_ignored(self):
         """`as` arrives from a URL anybody can type. It is validated against
@@ -397,8 +399,12 @@ class SurfaceWiringTest(unittest.TestCase):
 
         universal = (FE / "lib" / "search" / "universal.js").read_text(encoding="utf-8")
         self.assertRegex(universal, r"export async function suggest\([^)]*boost[^)]*\)")
-        self.assertRegex(universal, r"universalSearch\(q,\s*\{[^}]*boost[^}]*\}\)")
-        self.assertRegex(universal, r"rankEntities\(index,\s*q,\s*\{[^}]*boost[^}]*\}\)")
+        # Static site (Phase 3): the logic moved to lib/search/core.js, which the
+        # server wrappers and the browser box both call.
+        self.assertRegex(universal, r"suggestIn\([^)]*boost[^)]*\)")
+        core = (FE / "lib" / "search" / "core.js").read_text(encoding="utf-8")
+        self.assertRegex(core, r"rankIndex\(index,\s*q,\s*\{[^}]*boost[^}]*\}\)")
+        self.assertRegex(core, r"rankEntities\(index,\s*q,\s*\{[^}]*boost[^}]*\}\)")
 
 
 @unittest.skipUnless(NODE, NODE_REASON)

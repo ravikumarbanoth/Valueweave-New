@@ -32,27 +32,15 @@ import ProvenanceLine from "@/components/knowledge/ProvenanceLine";
 import KnowledgeEmptyState from "@/components/knowledge/KnowledgeEmptyState";
 import { rankEntities, relatedSearches } from "@/lib/knowledge-search";
 import { hrefFor } from "@/lib/knowledge-shared";
+import { loadRawIndex } from "@/lib/search/browser";
 
 // Ranks in the browser over /search-index.json (written at build from the static
 // knowledge files), with the same ranker and the same rows the Supabase-backed
-// version used: entity id, type, name, package and confidence. Fetched once, on
-// the first search, never on page load.
-let indexPromise = null;
-function loadIndex() {
-  if (!indexPromise) {
-    indexPromise = fetch("/search-index.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        const rows = d?.knowledge || [];
-        if (!rows.length) indexPromise = null; // never cache a failure
-        return rows;
-      })
-      .catch(() => {
-        indexPromise = null;
-        return [];
-      });
-  }
-  return indexPromise;
+// version used: entity id, type, name, package and confidence. The file is
+// fetched once, on the first search, and a failed fetch is not cached
+// (lib/search/browser.js, shared with the header search).
+async function loadIndex() {
+  return (await loadRawIndex()).knowledge || [];
 }
 
 async function searchKnowledge(query, { entityType, limit = 20 } = {}) {

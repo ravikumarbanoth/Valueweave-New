@@ -8,7 +8,7 @@ import { MARKETPLACE_DISTRICTS, getMarketplaceDistrict } from "@/lib/collab";
 import { IDEAS, getSector, formatINR } from "@/lib/idea-library";
 import { getDistrictBySlug } from "@/lib/districts-data";
 import { buildBaseMetadata, breadcrumbJsonLd, BASE_URL } from "@/lib/seo";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 
 const stateToSlug = (stateName) => (stateName === "Telangana" ? "telangana" : "andhra-pradesh");
 
@@ -45,7 +45,7 @@ export default function DistrictBusinessIdeasPage({ params }) {
 
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(breadcrumbs)) }} />
       <main className="pb-16">
         <section className="relative overflow-hidden bg-ink px-4 sm:px-6 py-12">

@@ -24,7 +24,8 @@ export default function FooterClient({ footerText, contactEmail, footerLinks }) 
       "/district": "nav.districts",
       "/districts": "nav.districts",
       "/opportunity-radar": "nav.opportunity-radar",
-      "/collaborators": "nav.collaborators",
+      "/resources": "nav.resources",
+      "/discover": "nav.discover",
     };
     const key = keyMap[link.href];
     return key ? t(key, link.label) : link.label;
@@ -55,7 +56,7 @@ export default function FooterClient({ footerText, contactEmail, footerLinks }) 
               </div>
               <span className="font-display font-extrabold text-lg tracking-tight">Value<span className="text-amber-500">Weave</span></span>
             </Link>
-            <p className="text-sm text-muted leading-relaxed">{t("footer.tagline", footerText)}</p>
+            <p className="text-sm text-muted leading-relaxed">{footerText}</p>
             {/* Founded by Ravi Kumar Banoth */}
             <p className="text-xs text-stone-500 mt-2 font-medium" data-testid="footer-founder">
               <FooterFounder />

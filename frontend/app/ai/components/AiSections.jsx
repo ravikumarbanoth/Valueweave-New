@@ -31,7 +31,7 @@ export default async function AiSections() {
       description:
         "Suggestions matched to your skills and district. Every one tells you why we suggested it and where the information came from.",
       status: "LIVE",
-      href: "/dashboard",
+      href: "/discover",
     },
     {
       emoji: "🕸️",
@@ -77,7 +77,7 @@ export default async function AiSections() {
       ]}
       capabilities={[
         { label: "Everything we have researched", status: total ? "LIVE" : "NOT_AVAILABLE_YET", href: "/knowledge", count: total },
-        { label: "Rule-based recommendations", status: "LIVE", href: "/dashboard" },
+        { label: "Rule-based recommendations", status: "LIVE", href: "/discover" },
         { label: "AI district advisor", dependency: NO_MODEL },
         { label: "AI manufacturing advisor", dependency: NO_MODEL },
         { label: "AI readiness advisor", dependency: NO_MODEL },

@@ -1,4 +1,4 @@
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityList from "@/components/kg/PublicEntityList";
 import { getKgEntities } from "@/lib/cms-static";
 import { withGraphFallback, rowHref } from "@/lib/kg-fallback";
@@ -20,7 +20,7 @@ export default async function ResourcesPage() {
   const { items, source } = await withGraphFallback("resources", cms);
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <GraphSourceNote source={source} kind="resources" browseHref="/knowledge?type=provider" />
       <PublicEntityList
         title="Resource Directory"

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityDetail from "@/components/kg/PublicEntityDetail";
 import { getKgEntityBySlug, kgStructuredData } from "@/lib/cms-static";
 
@@ -16,5 +16,5 @@ export async function generateMetadata({ params }) {
 export default async function RoadmapDetailPage({ params }) {
   const roadmap = await getKgEntityBySlug("roadmaps", params.slug);
   if (!roadmap) notFound();
-  return <><AppNavbar /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kgStructuredData("roadmaps", roadmap)) }} /><PublicEntityDetail entity={roadmap} typeLabel="Roadmap" backHref="/roadmaps" backLabel="Back to roadmaps" titleField="title" fields={[{ key: "description", label: "Description" }, { key: "estimated_cost", label: "Estimated Cost" }]} /></>;
+  return <><SiteNavbar /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kgStructuredData("roadmaps", roadmap)) }} /><PublicEntityDetail entity={roadmap} typeLabel="Roadmap" backHref="/roadmaps" backLabel="Back to roadmaps" titleField="title" fields={[{ key: "description", label: "Description" }, { key: "estimated_cost", label: "Estimated Cost" }]} /></>;
 }

@@ -5,9 +5,7 @@ import { buildDistrictMetadata, localBusinessJsonLd, breadcrumbJsonLd, pageSumma
 import { getDistrictRelatedLinks } from "@/lib/internal-links";
 import { DistrictProfile } from "@/components/district/DistrictProfile";
 import SnapshotPanel from "@/components/geo/SnapshotPanel";
-import AppNavbar from "@/components/AppNavbar";
-import PageTracker from "@/components/PageTracker";
-import RequestContentWidget from "@/components/RequestContentWidget";
+import SiteNavbar from "@/components/SiteNavbar";
 import DistrictIntelligencePanel from "@/components/knowledge/DistrictIntelligencePanel";
 import { getDistrictKnowledge, resolveTerms } from "@/lib/knowledge";
 
@@ -76,13 +74,7 @@ export default async function DistrictPage({ params }) {
 
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
-      <PageTracker
-        pageType="district"
-        slug={district.slug}
-        title={district.name}
-        district={district.name}
-      />
+      <SiteNavbar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -121,18 +113,6 @@ export default async function DistrictPage({ params }) {
         />
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 pb-10">
-        <div className="flex items-center justify-between pt-6 border-t border-stone-200 mt-2">
-          <p className="text-[13px] text-stone-400">Missing something about {district.name}?</p>
-          <RequestContentWidget
-            defaultType="district"
-            district={district.name}
-            prefillTitle={`${district.name} District Report`}
-            buttonLabel="Request District Report"
-            compact
-          />
-        </div>
-      </div>
     </div>
   );
 }

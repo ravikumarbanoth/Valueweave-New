@@ -280,8 +280,8 @@ class NavigationTest(unittest.TestCase):
         self.assertEqual(extra, [], f"unused type routes: {extra}")
 
     def test_the_explorer_offers_every_type_that_has_entities(self):
-        src = read(APP / "knowledge" / "page.js")
-        block = src[src.index("const SECTIONS = ["):src.index("export default")]
+        src = read(APP / "knowledge" / "explorer-shared.jsx")
+        block = src[src.index("const SECTIONS = ["):src.index("export function BROWSE_LABEL")]
         listed = set(re.findall(r'\["([A-Za-z]+)",', block))
         missing = sorted(self.entity_types - listed)
         self.assertEqual(missing, [],
@@ -312,7 +312,10 @@ class KnowledgeBindingTest(unittest.TestCase):
     BOUND = {
         "components/HomeFeatureGrid.jsx": ["featuredByType", "typeCounts"],
         "components/platform/KnowledgeSearch.jsx": ["searchKnowledge"],
-        "app/knowledge/page.js": ["listEntities", "typeCounts"],
+        # Static site (Phase 3): the page prerenders the category index from
+        # typeCounts; browsing and search run in the browser over the index.
+        "app/knowledge/page.js": ["typeCounts"],
+        "app/knowledge/KnowledgeExplorer.jsx": ["searchGroupedIn", "guidanceIn"],
         # `getConnectedKnowledge` wraps `getRelatedByType` and adds the second
         # hop — see PX Phase 5. The binding this test protects is unchanged:
         # the page reads the projection rather than a static file.

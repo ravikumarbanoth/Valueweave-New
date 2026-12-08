@@ -1,0 +1,11 @@
+{
+  "note": "Curated homepage sections (static). Edit by pull request. featured_ideas: idea-library slugs shown under \"Business ideas worth starting\", in this order (one per sector, beginner-friendly where the sector has one).",
+  "featured_ideas": [
+    "soil-testing-micro-lab",
+    "pickle-papad-brand",
+    "steel-gate-and-grill-fabrication",
+    "tele-health-facilitation-centre",
+    "solar-installation-service",
+    "whatsapp-commerce-setup"
+  ]
+}

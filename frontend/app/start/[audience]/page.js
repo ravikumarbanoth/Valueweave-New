@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import RememberAudience from "@/components/RememberAudience";
 import AudienceStartClient from "@/components/AudienceStartClient";
 import { AUDIENCES, AUDIENCE_BY_SLUG } from "@/lib/audiences";
@@ -26,7 +26,7 @@ export default function AudienceStartPage({ params }) {
   return (
     <>
       <RememberAudience slug={audience.slug} />
-      <AppNavbar />
+      <SiteNavbar />
       <AudienceStartClient audience={audience} />
       <div className="hidden" aria-hidden="true">
         <span>{audience.headline}</span>

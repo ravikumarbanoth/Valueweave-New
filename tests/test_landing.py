@@ -116,7 +116,7 @@ class HeroSearchTest(unittest.TestCase):
         first = body.index("<HomeHeroSearch")
         # HomepageStats ("Who is here so far") is no longer on the homepage.
         for later in ("<HomeHowItWorks", "<HomeFeatureGrid",
-                      "<HomeFeaturedOpportunities", "<HomeResearchArticles"):
+                      "<HomeFeaturedIdeas", "<HomeResearchArticles"):
             with self.subTest(section=later):
                 self.assertLess(first, body.index(later))
 

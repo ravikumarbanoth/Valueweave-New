@@ -1,4 +1,4 @@
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityList from "@/components/kg/PublicEntityList";
 import { getKgEntities } from "@/lib/cms-static";
 import { withGraphFallback } from "@/lib/kg-fallback";
@@ -14,7 +14,7 @@ export default async function SkillsPage() {
   const { items, source } = await withGraphFallback("skills", cms);
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <GraphSourceNote source={source} kind="skills" browseHref="/knowledge?type=skill" />
       <PublicEntityList title="Skill Intelligence" eyebrow="SKILLS" description="Explore practical skills and how they connect to local entrepreneurship opportunities." items={items} basePath={source === "GRAPH" ? "/knowledge/skill" : "/skills"} emptyTitle="More skills coming soon"
         emptyText="We add new skills every few weeks. In the meantime, see which businesses people are starting near you — each one lists the skills it needs."

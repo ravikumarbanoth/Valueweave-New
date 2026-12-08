@@ -4,10 +4,10 @@ import { getPlatformSettings, setting } from "@/lib/settings";
 
 const FALLBACK_LINKS = [
   { href: "/about", label: "About" },
-  { href: "/readiness", label: "Industrial Readiness" },
+  { href: "/opportunity-radar", label: "Opportunity Radar" },
+  { href: "/resources", label: "Support resources" },
+  { href: "/discover", label: "Assessment" },
   { href: "/manufacturing", label: "Manufacturing" },
-  { href: "/scale", label: "Scale" },
-  { href: "/network", label: "Network" },
   { href: "/ai", label: "AI" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
@@ -21,7 +21,7 @@ function safeLinks(value) {
 // data-testid="footer-founder"
 export default async function Footer() {
   const settings = await getPlatformSettings();
-  const footerText = setting(settings, "footer.text") || "ValueWeave connects entrepreneurs across Bharat with opportunities, market intelligence, schemes, and partners.";
+  const footerText = setting(settings, "footer.text") || "Research. Learn. Build. Grow.";
   const contactEmail = setting(settings, "footer.contact_email") || setting(settings, "contact.email") || "contact@valueweave.in";
   const footerLinks = safeLinks(setting(settings, "footer.links"));
 

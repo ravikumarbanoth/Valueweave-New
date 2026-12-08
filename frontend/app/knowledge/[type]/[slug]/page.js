@@ -14,7 +14,7 @@
 // types lead the page. Three near-identical pages would have drifted within a month.
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import { getAllKnowledgeItems, getKnowledgeItem, knowledgeLabels } from "@/lib/static-knowledge";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import {
@@ -256,7 +256,7 @@ async function GraphDetail({ params }) {
     const label = TYPE_LABEL_PLURAL[TYPE_BY_URL[params.type]];
     return (
       <>
-        <AppNavbar />
+        <SiteNavbar />
         <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 flex flex-col gap-4">
           <Link href="/knowledge" className="text-[12px] text-muted hover:text-ink w-fit">
             ← Back to everything we have researched
@@ -291,7 +291,7 @@ async function GraphDetail({ params }) {
 
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-7">
         <EntityHeader entity={entity} detail={detail} />
 
@@ -450,7 +450,7 @@ function StaticDetail({ item, type }) {
   const entries = Object.entries(item).filter(([key]) => !["slug", "name"].includes(key));
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <main>
         <section className="relative overflow-hidden bg-ink px-4 sm:px-6 py-14">
           <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-500/20 blur-3xl" />

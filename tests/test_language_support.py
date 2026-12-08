@@ -1,4 +1,9 @@
-"""Focused static and runtime tests for the English/Telugu UI layer."""
+"""Static tests for the interface text layer.
+
+Phase 3 (static site), decision 4: the public site is English-only. The runtime
+English/Telugu switch, the stored preference and the Telugu interface dictionary
+were removed; these tests pin that contract. Article bodies keep their own
+language (Telugu articles are marked lang="te")."""
 
 import json
 import unittest
@@ -17,32 +22,32 @@ class LanguageModuleTests(unittest.TestCase):
     def setUpClass(cls):
         cls.language = source(FRONTEND / "lib" / "language.js")
 
-    def test_english_is_default_and_telugu_supported(self):
-        self.assertIn("export const DEFAULT_LANGUAGE = 'en'", self.language)
-        self.assertIn("const SUPPORTED_LANGUAGES = ['en', 'te']", self.language)
+    def test_the_interface_is_english_only(self):
+        self.assertIn('export const DEFAULT_LANGUAGE = "en"', self.language)
+        self.assertIn('export const SUPPORTED_LANGUAGES = ["en"]', self.language)
+        self.assertNotIn("te: {", self.language, "the Telugu interface dictionary is gone")
 
-    def test_persistence_and_document_language(self):
-        self.assertIn("localStorage.setItem(STORAGE_KEY, lang)", self.language)
-        self.assertIn("document.documentElement.lang = lang", self.language)
-        self.assertIn("localStorage.getItem(STORAGE_KEY)", self.language)
+    def test_no_stored_language_preference(self):
+        self.assertNotIn("localStorage", self.language)
+        self.assertIn("export function setLanguage() {}", self.language)
 
     def test_fallback_hierarchy_never_returns_raw_namespace_key(self):
-        self.assertIn("TRANSLATION_DICTIONARY[DEFAULT_LANGUAGE]", self.language)
+        self.assertIn("TRANSLATION_DICTIONARY.en", self.language)
         self.assertIn("humanizeKey", self.language)
         self.assertNotIn("return english?.[key] || key", self.language,
                          "t() must never return a raw key with namespace prefix")
 
-    def test_industrial_readiness_key_present_in_both_languages(self):
+    def test_industrial_readiness_key_present(self):
         self.assertIn("'nav.industrial-readiness': 'Industrial Readiness'", self.language)
-        self.assertIn("'nav.industrial-readiness': 'పారిశ్రామిక సంసిద్ధత'", self.language)
 
-    def test_founder_identity_translations_present(self):
+    def test_founder_identity_present_in_english(self):
         self.assertIn("'footer.founded_by': 'Founded by Ravi Kumar Banoth'", self.language)
-        self.assertIn("'footer.founded_by': 'రవి కుమార్ బానోత్ చే స్థాపించబడింది'", self.language)
         self.assertIn("'about.founder_name': 'Ravi Kumar Banoth'", self.language)
-        self.assertIn("'about.founder_name': 'రవి కుమార్ బానోత్'", self.language)
         self.assertIn("'about.founder_title': 'Founder, ValueWeave'", self.language)
-        self.assertIn("'about.founder_title': 'వ్యవస్థాపకుడు, వేల్యూవీవ్'", self.language)
+
+    def test_no_telugu_interface_strings_remain(self):
+        import re
+        self.assertEqual(re.findall("[\u0C00-\u0C7F]+", self.language), [])
 
     def test_welcome_back_and_journey_keys_present_in_both_languages(self):
         for key in [
@@ -136,34 +141,18 @@ class LanguageModuleTests(unittest.TestCase):
 
 
 class HomepageComponentLocalizationTests(unittest.TestCase):
-    def test_client_components_wire_use_language(self):
-        components = [
-            "HomeHeroSearch.jsx",
-            "HomeHowItWorks.jsx",
-            "HomeSuccessJourney.jsx",
-            "HomepageStatsClient.jsx",
-            "HomeFeaturedOpportunitiesClient.jsx",
-            "HomeLiveActivityClient.jsx",
-            "HomeWhySection.jsx",
-            "HomeDiscoverSection.jsx",
-            "HomeSectorsSection.jsx",
-            "HomeFinalCta.jsx",
-            "HomeNavClient.jsx",
-            "HomeHeroValueProps.jsx",
-            "AppNavbar.jsx",
-            "FooterClient.jsx",
-            "AudienceStartClient.jsx",
-            "CollaboratorsClient.jsx",
-            "LegalShell.jsx",
-            "DistrictIndexClient.jsx",
-            "DistrictsPageClient.jsx",
-            "search/GroupedResults.jsx",
-            "search/NoResultsGuide.jsx",
-        ]
-        for comp in components:
-            src = source(FRONTEND / "components" / comp)
-            self.assertIn("useLanguage", src, f"{comp} must import or use useLanguage")
-            self.assertIn("use client", src, f"{comp} must be a client component for dynamic translation")
+    def test_no_component_offers_a_language_switch(self):
+        """Decision 4: nothing on the public site switches the interface language."""
+        import re
+        offenders = []
+        for path in [p for p in list((FRONTEND / "components").rglob("*.jsx")) + list((FRONTEND / "app").rglob("*.js*")) if p.is_file()]:
+            rel = str(path.relative_to(FRONTEND))
+            if rel.startswith("app/admin") or path.name in ("LanguageSelector.jsx", "FloatingLanguageSwitcher.jsx", "LanguageInitializer.jsx"):
+                continue
+            text = source(path)
+            if re.search(r"<(LanguageSelector|FloatingLanguageSwitcher|LanguageInitializer)\b|setLanguage\(", text):
+                offenders.append(rel)
+        self.assertEqual(offenders, [])
 
     def test_public_pages_wire_use_language(self):
         pages = [
@@ -197,7 +186,7 @@ class HomepageComponentLocalizationTests(unittest.TestCase):
             "<HomeHeroSearch",
             "<HomeHowItWorks",
             "<HomeFeatureGrid",
-            "<HomeFeaturedOpportunities",
+            "<HomeFeaturedIdeas",
             "<HomeResearchArticles",
         ]
         for ident in required_identifiers:
@@ -207,9 +196,10 @@ class HomepageComponentLocalizationTests(unittest.TestCase):
 
 
 class NavigationIntegrationTests(unittest.TestCase):
-    def test_global_layout_has_floating_language_switcher(self):
+    def test_global_layout_has_no_language_switcher(self):
         layout_src = source(FRONTEND / "app" / "layout.js")
-        self.assertIn("<FloatingLanguageSwitcher />", layout_src)
+        self.assertNotIn("FloatingLanguageSwitcher", layout_src)
+        self.assertNotIn("LanguageInitializer", layout_src)
 
     def test_navigation_menus_have_no_duplicate_selectors(self):
         navbar_src = source(FRONTEND / "components" / "AppNavbar.jsx")
@@ -223,9 +213,11 @@ class NavigationIntegrationTests(unittest.TestCase):
         self.assertIn('data-testid="language-toggle-en"', switcher_src)
         self.assertIn('data-testid="language-toggle-te"', switcher_src)
 
-    def test_mobile_nav_menu_passes_fallback_label(self):
+    def test_mobile_nav_uses_the_site_navigation(self):
+        """Phase 3: one static English navigation list for every header."""
         menu_src = source(FRONTEND / "components" / "MobileNavMenu.jsx")
-        self.assertIn("t(`nav.${l.label.toLowerCase().replaceAll(\" \", \"-\")}`, l.label)", menu_src)
+        self.assertIn('from "@/lib/site-nav"', menu_src)
+        self.assertIn("{l.label}", menu_src)
 
     def test_search_keeps_query_navigation_unchanged(self):
         live_search = source(FRONTEND / "components" / "search" / "LiveSearch.jsx")

@@ -1,4 +1,4 @@
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import GraphSourceNote from "@/components/knowledge/GraphSourceNote";
 import SchemeSupportDirectory from "@/components/schemes/SchemeSupportDirectory";
 import { getKgEntities } from "@/lib/cms-static";
@@ -27,7 +27,7 @@ export default async function SchemesPage() {
 
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <GraphSourceNote source={source} kind="schemes" browseHref="/knowledge?type=scheme" />
       <SchemeSupportDirectory
         records={schemeSupportResources}

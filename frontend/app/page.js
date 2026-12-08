@@ -3,9 +3,9 @@ import HomeHeroValueProps from "@/components/HomeHeroValueProps";
 import HomeHowItWorks from "@/components/HomeHowItWorks";
 import HomeVideoEmbed from "@/components/HomeVideoEmbed";
 import HomeFeatureGrid from "@/components/HomeFeatureGrid";
-import HomeFeaturedOpportunities from "@/components/HomeFeaturedOpportunities";
+import HomeFeaturedIdeas from "@/components/HomeFeaturedIdeas";
 import HomeSuccessJourney from "@/components/HomeSuccessJourney";
-import HomeLiveActivity from "@/components/HomeLiveActivity";
+import HomeResearchCoverage from "@/components/HomeResearchCoverage";
 import HomeWhySection from "@/components/HomeWhySection";
 import HomeDiscoverSection from "@/components/HomeDiscoverSection";
 import HomeSectorsSection from "@/components/HomeSectorsSection";
@@ -15,24 +15,12 @@ import HomeHeroHub from "@/components/HomeHeroHub";
 import NetworkSection from "@/components/network/NetworkSection";
 import HomeFinalCta from "@/components/HomeFinalCta";
 import HomeNavClient from "@/components/HomeNavClient";
-import { getPlatformSettings, enabled, setting } from "@/lib/settings";
-import { NAVIGATION_SETTING_KEYS } from "@/lib/settings-schema";
+import { getPlatformSettings, setting } from "@/lib/settings";
 import { BASE_URL, speakableJsonLd, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
 
-const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/discover", label: "Discover", settingKey: NAVIGATION_SETTING_KEYS.discover },
-  { href: "/districts", label: "Districts", settingKey: NAVIGATION_SETTING_KEYS.districts },
-  { href: "/readiness", label: "Industrial Readiness" },
-  { href: "/manufacturing", label: "Manufacturing" },
-  { href: "/scale", label: "Scale" },
-  { href: "/network", label: "Network", settingKey: NAVIGATION_SETTING_KEYS.collaborators },
-  { href: "/ai", label: "AI" },
-];
 
 export default async function LandingPage() {
   const settings = await getPlatformSettings();
-  const navLinks = NAV_LINKS.filter((link) => !link.settingKey || enabled(settings, link.settingKey));
   const heroHeading = setting(settings, "homepage.hero.heading");
   const heroSubheading = setting(settings, "homepage.hero.subheading");
   const primaryCta = { label: setting(settings, "homepage.cta.primary.label"), href: setting(settings, "homepage.cta.primary.href") };
@@ -56,7 +44,7 @@ export default async function LandingPage() {
     <div className="min-h-screen bg-cream font-body">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ── NAV ───────────────────────────────────────────────── */}
-      <HomeNavClient navLinks={navLinks} />
+      <HomeNavClient />
 
       {/* ── HERO: the question, the search, and the hub ─────────── */}
       <NetworkSection index={0} first testId="net-hero">
@@ -73,8 +61,8 @@ export default async function LandingPage() {
       {/* "Who is here so far" (HomepageStats) was removed from the homepage
           earlier; the component is kept, not deleted. */}
 
-      {/* ── OPPORTUNITIES ─────────────────────────────────────── */}
-      <NetworkSection index={1} testId="net-opportunities"><HomeFeaturedOpportunities /></NetworkSection>
+      {/* ── BUSINESS IDEAS: curated, static (content/site/homepage.json) ── */}
+      <NetworkSection index={1} testId="net-opportunities"><HomeFeaturedIdeas /></NetworkSection>
 
       {/* ── RESEARCH ──────────────────────────────────────────── */}
       <NetworkSection index={2} tone="warm" testId="net-research"><HomeResearchArticles /></NetworkSection>
@@ -90,8 +78,8 @@ export default async function LandingPage() {
       <NetworkSection index={6} tone="warm" testId="net-video"><HomeVideoEmbed youtubeUrl={homepageVideoUrl} /></NetworkSection>
       <NetworkSection index={7} testId="net-journey"><HomeSuccessJourney /></NetworkSection>
 
-      {/* ── CONNECT: people, and the gap they fill ────────────── */}
-      <NetworkSection index={8} tone="warm" testId="net-activity"><HomeLiveActivity /></NetworkSection>
+      {/* ── WHAT WE HAVE RESEARCHED: counts from the static content ── */}
+      <NetworkSection index={8} tone="warm" testId="net-activity"><HomeResearchCoverage /></NetworkSection>
       <NetworkSection index={9} testId="net-why"><HomeWhySection /></NetworkSection>
       <NetworkSection index={10} tone="warm" testId="net-discover"><HomeDiscoverSection /></NetworkSection>
       <NetworkSection index={11} testId="net-sectors"><HomeSectorsSection /></NetworkSection>

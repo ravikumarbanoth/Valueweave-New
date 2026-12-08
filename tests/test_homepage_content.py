@@ -154,14 +154,16 @@ class ResearchArticlesSectionTest(unittest.TestCase):
     def test_headings_are_translated(self):
         lang = read(FE / "lib" / "language.js")
         for key in ("home.research_title", "home.research_subtitle", "home.research_explore_all"):
-            self.assertEqual(lang.count(f"'{key}':"), 2, key)
+            # English-only interface (Phase 3, decision 4): one entry per key.
+            self.assertEqual(lang.count(f"'{key}':"), 1, key)
             self.assertIn(f't( "{key}"'.replace("( ", "("), self.client_code.replace("t( ", "t("))
 
     def test_it_sits_after_opportunities_and_before_the_final_cta(self):
         # Directly after opportunities: Discover → Opportunities → Research.
         # (It sat near the bottom until the network redesign moved it up.)
         body = self.page[self.page.index("return ("):]
-        self.assertLess(body.index("<HomeFeaturedOpportunities"), body.index("<HomeResearchArticles"))
+        # Phase 3: the live opportunity feed became curated business ideas.
+        self.assertLess(body.index("<HomeFeaturedIdeas"), body.index("<HomeResearchArticles"))
         self.assertLess(body.index("<HomeResearchArticles"), body.index("<HomeConnections"))
         self.assertLess(body.index("<HomeResearchArticles"), body.index("<HomeFinalCta"))
 

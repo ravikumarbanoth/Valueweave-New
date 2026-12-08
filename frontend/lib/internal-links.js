@@ -1,6 +1,6 @@
 // ValueWeave — Automated internal linking engine.
 // Adapted to the EXISTING platform routes: ideas → /ideas/[slug] (Idea
-// Library), collaborators → /explore (Opportunity Marketplace).
+// Library), next steps → /ideas and /business-ideas (the marketplace is retired).
 
 function toTitleCase(str) {
   return str
@@ -76,9 +76,9 @@ export function getArticleRelatedLinks(article) {
   }
 
   links.push({
-    label: "Explore live opportunities",
-    href: "/explore",
-    type: "collaborator",
+    label: "Explore business ideas",
+    href: "/ideas",
+    type: "idea",
     relevanceScore: 70,
   });
 
@@ -117,9 +117,9 @@ export function getDistrictRelatedLinks(district, allArticles) {
   });
 
   links.push({
-    label: `Explore opportunities near ${district.name}`,
-    href: "/explore",
-    type: "collaborator",
+    label: `Business ideas for ${district.name}`,
+    href: `/business-ideas/${district.slug}`,
+    type: "idea",
     relevanceScore: 70,
   });
 
@@ -144,7 +144,7 @@ export function getRadarItemLinks(item) {
       relevanceScore: 80,
     });
   }
-  links.push({ label: "Explore live opportunities", href: "/explore", type: "collaborator", relevanceScore: 75 });
+  links.push({ label: "Explore business ideas", href: "/ideas", type: "idea", relevanceScore: 75 });
 
   return links;
 }

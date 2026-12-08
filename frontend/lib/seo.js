@@ -9,7 +9,7 @@ const ORG_JSON_LD = {
   url: BASE_URL,
   logo: `${BASE_URL}/logo.png`,
   description:
-    "ValueWeave is a Bharat-focused collaboration and opportunity discovery platform for research, district intelligence, business ideas, collaborators, and local opportunities.",
+    "ValueWeave is a Bharat-focused research platform for district intelligence, business ideas, MSMEs, skills, government schemes and local opportunities.",
   sameAs: [
     "https://www.youtube.com/@valueweave",
     "https://www.instagram.com/valueweave",
@@ -23,7 +23,7 @@ export function buildBaseMetadata(overrides = {}) {
   return {
     metadataBase: new URL(BASE_URL),
     description:
-      "Discover local business ideas, find collaborators, and explore district-level opportunities across Telangana and Andhra Pradesh.",
+      "Research local business ideas, MSMEs, skills and schemes, and explore district-level opportunities across Telangana and Andhra Pradesh.",
     openGraph: {
       siteName: "ValueWeave",
       type: "website",
@@ -63,7 +63,7 @@ export function buildArticleMetadata(article) {
 // ── District page metadata ──
 export function buildDistrictMetadata(district) {
   const title = `Business Opportunities in ${district.name}, ${district.state}`;
-  const description = `Explore top business ideas, emerging sectors, government schemes, and collaborator opportunities in ${district.name} district.`;
+  const description = `Explore top business ideas, emerging sectors, government schemes, skills and research for ${district.name} district.`;
   const url = `${BASE_URL}/district/${district.slug}`;
   return buildBaseMetadata({
     title,
@@ -98,7 +98,7 @@ export function webApplicationJsonLd() {
     url: BASE_URL,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    description: "Discover business ideas, district intelligence, research, opportunities, and collaborators on ValueWeave.",
+    description: "Research, district intelligence, business ideas, MSMEs, skills and schemes on ValueWeave.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
     publisher: ORG_JSON_LD,
   };

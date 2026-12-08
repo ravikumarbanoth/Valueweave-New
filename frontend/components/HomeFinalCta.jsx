@@ -30,11 +30,11 @@ export default function HomeFinalCta() {
             {t("home.step_subheading", "Free. Sign in with Google — no password to remember.")}
           </p>
           <div className="flex items-center justify-center gap-3 flex-wrap">
-            <Link href="/get-started" data-testid="footer-cta-join" className="btn-primary !px-7 !py-3.5 text-base">
-              {t("home.join_sparkle", "Join ValueWeave ✨")}
+            <Link href="/discover" data-testid="footer-cta-assessment" className="btn-primary !px-7 !py-3.5 text-base">
+              {t("home.join_sparkle", "Take the assessment ✨")}
             </Link>
-            <Link href="/signin" data-testid="footer-cta-signin" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white rounded-full px-7 py-3.5 font-display font-semibold text-base transition-colors min-h-[44px]">
-              {t("nav.signin", "Sign in")}
+            <Link href="/research" data-testid="footer-cta-research" className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white rounded-full px-7 py-3.5 font-display font-semibold text-base transition-colors min-h-[44px]">
+              Explore research
             </Link>
           </div>
         </div>

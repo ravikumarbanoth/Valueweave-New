@@ -620,7 +620,10 @@ class KnowledgeUiTest(unittest.TestCase):
         # lib/knowledge.js re-exports them. Both are the knowledge library.
         cls.klib = read(FE / "lib" / "knowledge.js") + read(FE / "lib" / "knowledge-shared.js")
         cls.detail = read(FE / "app" / "knowledge" / "[type]" / "[slug]" / "page.js")
-        cls.explorer = read(FE / "app" / "knowledge" / "page.js")
+        # Static site (Phase 3): the explorer is the static page, its shared view
+        # pieces and the browser explorer that handles ?q, ?type and ?page.
+        cls.explorer = "".join(read(FE / "app" / "knowledge" / f)
+                               for f in ("page.js", "explorer-shared.jsx", "KnowledgeExplorer.jsx"))
         cls.dashboard = read(FE / "app" / "dashboard" / "page.js")
 
     # ── the data layer ──────────────────────────────────────────────────────
@@ -728,7 +731,7 @@ class KnowledgeUiTest(unittest.TestCase):
     # ── the two general requirements ────────────────────────────────────────
     def test_every_knowledge_surface_names_its_source_package(self):
         surfaces = {
-            "app/knowledge/page.js": "explorer",
+            "app/knowledge/KnowledgeExplorer.jsx": "explorer",
             "components/knowledge/EntityHeader.jsx": "detail header",
             "components/knowledge/LatestKnowledgeCard.jsx": "latest knowledge",
         }

@@ -13,8 +13,8 @@ export const NAVIGATION_SETTING_KEYS = {
 
 export const DEFAULT_PLATFORM_SETTINGS = {
   "site.title": "ValueWeave",
-  "site.description": "India's collaboration and opportunity discovery platform for builders, local businesses, and district-first entrepreneurship.",
-  "site.tagline": "Where ambition finds its team.",
+  "site.description": "Research intelligence, district opportunities, MSME guidance, skills and emerging industries for every district in Telangana and Andhra Pradesh.",
+  "site.tagline": "Research. Learn. Build. Grow.",
   // PX Phase 7. Was "Where Ambition Finds Its Team." with a 33-word
   // subheading. Both are still admin-editable; only the DEFAULTS changed.
   //
@@ -27,16 +27,16 @@ export const DEFAULT_PLATFORM_SETTINGS = {
   "homepage.hero.subheading": "Skills, business ideas and government schemes for every district in Telangana and Andhra Pradesh — researched from official sources, free to use.",
   "homepage.cta.primary.label": "Discover Yourself",
   "homepage.cta.secondary.label": "Explore Ideas",
-  "homepage.cta.tertiary.label": "Find Collaborators",
+  "homepage.cta.tertiary.label": "Take the Assessment",
   "homepage.video.url": "https://youtu.be/hRhhYQLPJ7Q?si=ZPAl8q878ZuNFZkY",
   "footer.text": "Where ambition finds its team. Find what to build and who to build it with — from your district.",
   "footer.contact_email": "valueweave.team@gmail.com",
   "footer.links": [
     { "href": "/about", "label": "About" },
-    { "href": "/readiness", "label": "Industrial Readiness" },
+    { "href": "/opportunity-radar", "label": "Opportunity Radar" },
+    { "href": "/resources", "label": "Support resources" },
+    { "href": "/discover", "label": "Assessment" },
     { "href": "/manufacturing", "label": "Manufacturing" },
-    { "href": "/scale", "label": "Scale" },
-    { "href": "/network", "label": "Network" },
     { "href": "/ai", "label": "AI" },
     { "href": "/privacy", "label": "Privacy" },
     { "href": "/terms", "label": "Terms" }

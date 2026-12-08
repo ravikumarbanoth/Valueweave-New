@@ -41,8 +41,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Loader2, CornerDownLeft } from "lucide-react";
-import { trackSearch } from "@/lib/search-tracking";
-import { recall } from "@/lib/journey";
+import { recall, boostFor, isAudience } from "@/lib/journey";
+import { loadSearchIndex } from "@/lib/search/browser";
+import { suggestIn } from "@/lib/search/core";
 import { useLanguage } from "@/lib/language";
 
 //: Matches MIN_QUERY on the server. Suggesting after one character means
@@ -148,38 +149,21 @@ export default function LiveSearch({
     setLoading(true);
     const timer = setTimeout(async () => {
       try {
-        // Phase 9. `as` is the audience this visitor told us they were, or
-        // nothing at all. It goes in the URL rather than a header or a cookie
-        // because the route is a shared public cache: two students typing
-        // "elec" must hit one cache entry, and a student and a farmer must hit
-        // two. A header would have made every one of them cache-identical and
-        // served the farmer the student's order.
+        // Ranked in the browser over /search-index.json with the same code the
+        // server route ran (lib/search/core.js). `as` is the audience this
+        // visitor told us they were (Phase 9), applied as the same boost.
         const as = recall();
-        const response = await fetch(
-          `/api/search/suggest?q=${encodeURIComponent(q)}${as ? `&as=${as}` : ""}`);
-        const data = await response.json();
+        const index = await loadSearchIndex();
+        const data = suggestIn(index, q, { boost: isAudience(as) ? boostFor(as) : undefined });
         if (mine !== seq.current) return;
         setItems(data.items || []);
         setResolved(data.resolved || null);
         setOpen(true);
         setActive(-1);
-        // The signal the research backlog reads.
-        //
-        // `search_events` and `lib/search-tracking.js` have both existed since
-        // migration 004, and `trackSearch` had ZERO callers — the admin page
-        // at /admin/search-intelligence renders a "No-Results Searches —
-        // content gaps" panel over an empty table and says so in its own copy.
-        // Every no-result search since launch was discarded at the moment it
-        // happened.
-        //
-        // Recorded on the SETTLED query only: the debounce means "electrician"
-        // produces one event rather than eleven, and a prefix of a word nobody
-        // finished typing is not a content gap. Fire-and-forget — trackSearch
-        // swallows its own errors and this must never delay the list.
-        trackSearch({ query: q, page: "search", resultsCount: (data.items || []).length });
+        // No search tracking: the static site writes nothing (Phase 3).
       } catch {
-        // Offline, or the route is down. Leave whatever is on screen and let
-        // the Search button do its job — the form still works without this.
+        // The index could not load. Leave whatever is on screen and let the
+        // Search button do its job — the form still works without this.
         if (mine === seq.current) setItems([]);
       } finally {
         if (mine === seq.current) setLoading(false);

@@ -347,7 +347,7 @@ class TrustWithoutFearTest(unittest.TestCase):
     def test_every_surface_that_carried_the_old_notice_carries_the_new_one(self):
         """Six call sites. A rename that drops one is a silent regression."""
         surfaces = [
-            APP / "knowledge" / "page.js",
+            APP / "knowledge" / "KnowledgeExplorer.jsx",
             APP / "dashboard" / "page.js",
             APP / "knowledge" / "[type]" / "[slug]" / "page.js",
             COMPONENTS / "knowledge" / "IntelligencePanel.jsx",
@@ -383,7 +383,9 @@ class TrustWithoutFearTest(unittest.TestCase):
                          "the number belongs in the tooltip, not on the chip")
         self.assertIn("data-confidence", src, "the number must stay machine-readable")
         # And the bands themselves must read as source descriptions.
-        intel = code(FE / "lib" / "intelligence.js")
+        # Moved to lib/confidence.js (pure) so the badge does not pull the
+        # Supabase client into the browser; lib/intelligence.js re-exports it.
+        intel = code(FE / "lib" / "confidence.js")
         block = intel[intel.index("export function confidenceBand"):]
         block = block[:block.index("\n}")]
         labels = re.findall(r'label:\s*"([^"]+)"', block)
@@ -610,7 +612,7 @@ class StudentFirstTest(unittest.TestCase):
     """
 
     PAGES = {
-        "app/knowledge/page.js": ["district", "skill", "business", "scheme"],
+        "app/knowledge/explorer-shared.jsx": ["district", "skill", "business", "scheme"],
         "app/readiness/components/ReadinessSections.jsx": ["skill"],
         "app/manufacturing/components/ManufacturingSections.jsx": ["business"],
         "app/network/components/NetworkSections.jsx": ["collaborator"],
@@ -637,7 +639,7 @@ class StudentFirstTest(unittest.TestCase):
         # The explorer box is LiveSearch now and its placeholder arrives as a
         # prop. Still an example, still naming the four kinds of thing behind
         # it, so the wording is asserted where it is actually written.
-        explorer = read(APP / "knowledge" / "page.js")
+        explorer = read(APP / "knowledge" / "explorer-shared.jsx")
         self.assertIn("A district, a skill, a scheme, a business idea", explorer)
 
 

@@ -71,7 +71,10 @@ def code(path):
 class SearchResultHeadingTest(unittest.TestCase):
 
     def setUp(self):
-        self.src = code(APP / "knowledge" / "page.js")
+        # Static site (Phase 3): the explorer is the page, its shared pieces and
+        # the browser explorer.
+        self.src = "".join(code(APP / "knowledge" / f)
+                           for f in ("page.js", "explorer-shared.jsx", "KnowledgeExplorer.jsx"))
 
     def test_the_heading_shows_the_query(self):
         self.assertIn('searching ? "Search results" : "Explore"', self.src)

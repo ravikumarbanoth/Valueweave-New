@@ -1,7 +1,7 @@
 import { redirect, notFound } from "next/navigation";
 import { getKgEntityBySlug } from "@/lib/cms-static";
 import { detailWithGraphFallback } from "@/lib/kg-fallback";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityDetail from "@/components/kg/PublicEntityDetail";
 import { kgStructuredData } from "@/lib/cms-static";
 
@@ -37,7 +37,7 @@ export default async function DetailPage({ params }) {
 
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kgStructuredData("skills", row)) }} />
       <PublicEntityDetail entity={row} typeLabel="Skill" backHref="/skills" backLabel="Back to skills" fields={FIELDS} />
     </>

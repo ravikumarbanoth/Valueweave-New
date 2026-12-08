@@ -40,69 +40,12 @@ import { getCombinedArticles } from "@/lib/research.js";
 //: The order groups appear in on a results page. Places first because a
 //: student almost always has one in mind; research last because it is reading
 //: rather than doing, and a reader who wants it will scroll.
-export const GROUPS = [
-  { id: "places", label: "Places" },
-  { id: "business", label: "Business opportunities" },
-  { id: "skills", label: "Skills & training" },
-  { id: "schemes", label: "Government support" },
-  { id: "agriculture", label: "Agriculture" },
-  { id: "industry", label: "Industries & companies" },
-  { id: "education", label: "Education" },
-  { id: "inputs", label: "Machinery & materials" },
-  { id: "research", label: "Research & guides" },
-];
+// Groups, type labels and the planned sources live in ./groups.js, which has no
+// file-system imports, so the browser search can use them too.
+import { GROUPS, GROUP_LABEL, TYPE_GROUP, groupOf, kindLabel, PLANNED } from "./groups.js";
 
-export const GROUP_LABEL = Object.fromEntries(GROUPS.map((g) => [g.id, g.label]));
+export { GROUPS, GROUP_LABEL, TYPE_GROUP, groupOf, kindLabel };
 
-//: Which group each knowledge entity type belongs to, and what one row of it
-//: is called in a sentence. The type name is an implementation detail;
-//: "Government scheme" is what a person calls the thing.
-export const TYPE_GROUP = {
-  District: ["places", "District"],
-  State: ["places", "State"],
-  Country: ["places", "Country"],
-  ExportCountry: ["places", "Export destination"],
-
-  BusinessOpportunity: ["business", "Business opportunity"],
-  MSME: ["business", "Small business"],
-
-  Skill: ["skills", "Skill"],
-  Certification: ["skills", "Certification"],
-  TrainingProvider: ["skills", "Training provider"],
-
-  GovernmentScheme: ["schemes", "Government scheme"],
-  FinancialInstitution: ["schemes", "Bank or lender"],
-
-  Crop: ["agriculture", "Crop"],
-  Soil: ["agriculture", "Soil type"],
-  ClimateZone: ["agriculture", "Climate zone"],
-
-  Industry: ["industry", "Industry"],
-  Market: ["industry", "Market channel"],
-
-  Institution: ["education", "Institution"],
-
-  Machinery: ["inputs", "Machinery"],
-  RawMaterial: ["inputs", "Raw material"],
-
-  ResearchArticle: ["research", "Research article"],
-};
-
-/** The group a document belongs to, with a sane fallback for a new type. */
-export function groupOf(entityType) {
-  return (TYPE_GROUP[entityType] || ["industry", entityType])[0];
-}
-
-/** What one row of this type is called, in words a reader uses. */
-export function kindLabel(entityType) {
-  return (TYPE_GROUP[entityType] || [null, entityType])[1];
-}
-
-// ─── Sources ────────────────────────────────────────────────────────────────
-
-//: Articles have no confidence_score — the concept does not apply to an essay.
-//: 70 places them among the better-sourced knowledge rows without letting them
-//: win a tie against a verified fact, and confidence only ever breaks ties.
 const ARTICLE_CONFIDENCE = 70;
 
 /**
@@ -170,13 +113,7 @@ export const SOURCES = [
     loader: loadResearchArticles,
   },
 
-  // ── Declared, not yet written. No loaders, and deliberately so. ───────────
-  { id: "blogs", label: "Blog posts", status: "planned" },
-  { id: "news", label: "News & updates", status: "planned" },
-  { id: "mentors", label: "Mentors", status: "planned" },
-  { id: "courses", label: "Courses", status: "planned" },
-  { id: "stories", label: "Success stories", status: "planned" },
-  { id: "reports", label: "Opportunity reports", status: "planned" },
+  ...PLANNED,
 ];
 
 export const LIVE_SOURCES = SOURCES.filter((s) => s.status === "live");

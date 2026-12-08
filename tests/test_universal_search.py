@@ -167,7 +167,10 @@ class ResearchIsSearchableTest(UniversalBase):
 class RegistryTest(unittest.TestCase):
 
     def setUp(self):
-        self.src = code(REGISTRY)
+        # Static site (Phase 3): the groups, type labels and planned sources
+        # moved to lib/search/groups.js (no file-system imports, so the browser
+        # search can use them); registry.js imports and re-exports them.
+        self.src = code(REGISTRY) + code(SEARCH / "groups.js")
 
     def test_a_planned_source_has_no_loader(self):
         """A "planned" source with a loader that returned three plausible
@@ -296,14 +299,17 @@ class GuidanceTest(UniversalBase):
         self.assertIn('mode = "empty"', src)
         self.assertIn('const empty = mode !== "thin";', src)
         self.assertIn("{empty && (", src)
-        route = code(FE / "app" / "knowledge" / "page.js")
+        route = code(FE / "app" / "knowledge" / "KnowledgeExplorer.jsx")
         self.assertIn('mode="thin"', route)
 
     def test_the_request_goes_to_the_real_queue(self):
-        """Not a mailto and not a dead form. RequestContentWidget writes to
-        `user_requests`, which is the queue the research work already runs from."""
-        self.assertIn("RequestContentWidget", code(GUIDE))
-        self.assertIn("user_requests", read(FE / "components" / "RequestContentWidget.jsx"))
+        """Static site (Phase 3, decision 6: no public database writes). The
+        request no longer writes to `user_requests`; it opens an email to the
+        site's public contact address, prefilled with the topic."""
+        src = code(GUIDE)
+        self.assertNotIn("RequestContentWidget", src)
+        self.assertIn("mailto:", src)
+        self.assertIn('getStaticSettings()["contact.email"]', src)
 
 
 # ═══════════════════════════ 5. the live box

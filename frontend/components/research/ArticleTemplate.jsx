@@ -85,7 +85,9 @@ export function ArticleTemplate({ article, relatedLinks, relatedArticles, mdx })
               description={article.video?.description}
             />
 
-            <div>{mdx}</div>
+            {/* The site is English; an article written in Telugu says so, for
+                screen readers, search engines and the browser's font choice. */}
+            <div lang={article.bodyLanguage === "te" ? "te" : undefined}>{mdx}</div>
 
             {/* District Suitability Chips */}
             {article.districtTags.length > 0 && (
@@ -163,7 +165,7 @@ export function ArticleTemplate({ article, relatedLinks, relatedArticles, mdx })
               </div>
 
               <div className="mt-5 space-y-2">
-                <Link href="/explore" className="btn-primary w-full !py-2.5 text-sm">Explore Opportunities</Link>
+                <Link href="/ideas" className="btn-primary w-full !py-2.5 text-sm">Explore Business Ideas</Link>
                 <Link href="/opportunity-radar" className="btn-secondary w-full !py-2.5 text-sm">View Opportunity Radar</Link>
               </div>
             </div>

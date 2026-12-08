@@ -164,7 +164,9 @@ class RewriteTest(unittest.TestCase):
                      "Industrial Scaling Resources"):
             with self.subTest(old=gone):
                 self.assertNotIn(gone, src)
-        for expected in ("Your district", "What to learn", "People and money",
+        # Phase 3: "People and money" became "Support and money" when the
+        # collaborator features were retired; still plain words.
+        for expected in ("Your district", "What to learn", "Support and money",
                          "Making things", "Growing a business"):
             with self.subTest(new=expected):
                 self.assertIn(f'title: "{expected}"', src)

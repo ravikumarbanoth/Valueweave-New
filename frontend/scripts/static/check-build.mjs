@@ -8,11 +8,16 @@
 //   - none of the pages built from static content regenerates on request (only
 //     the retired marketplace pages, redirected in a later phase, still do);
 //   - /search-index.json exists, holds every entity and research article, and
-//     contains no personal data or secrets.
+//     contains no personal data or secrets;
+//   - the public output (client JavaScript, prerendered HTML and RSC payloads)
+//     contains no secret, the client JavaScript no contact details at all, and
+//     every email or phone number on a page is one already published in the
+//     reviewed content in Git (official helplines and training-centre
+//     contacts in research articles), so nothing reaches a page from outside.
 
 import fs from "node:fs";
 import path from "node:path";
-import { scanText } from "./scan.mjs";
+import { scanText, matchesOf } from "./scan.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..", "..");
 const APP = path.join(ROOT, ".next", "server", "app");
@@ -69,9 +74,29 @@ else {
   problems.push(...scanText("search-index.json", text));
 }
 
+// Public output: secrets and personal data.
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true })
+  .flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+const SECRET = new Set(["JWT", "service-role reference", "Supabase URL", "private key"]);
+const clientFiles = walk(path.join(ROOT, ".next", "static")).filter((f) => /\.(js|json|css)$/.test(f));
+const pageFiles = walk(APP).filter((f) => /\.(html|rsc|body)$/.test(f));
+const rel = (f) => path.relative(ROOT, f);
+for (const f of clientFiles) problems.push(...scanText(rel(f), read(f)));
+const sources = [path.join(ROOT, "content"), path.join(ROOT, "data")]
+  .flatMap(walk).filter((f) => /\.(mdx|json)$/.test(f) && !f.includes(`${path.sep}_import${path.sep}`));
+const published = new Set(sources.flatMap((f) => matchesOf(read(f)).map((m) => m.value)));
+let contacts = 0;
+for (const f of pageFiles) {
+  for (const m of matchesOf(read(f))) {
+    if (SECRET.has(m.kind)) problems.push(`${rel(f)}: ${m.kind} found (${m.value.slice(0, 4)}…)`);
+    else if (!published.has(m.value)) problems.push(`${rel(f)}: ${m.kind} not in reviewed content (${m.value.slice(0, 4)}…)`);
+    else contacts++;
+  }
+}
+
 const counts = { knowledge: knowledgeUrls.length, ideas: ideas.length };
 if (problems.length) {
   console.error(`\nstatic build check FAILED — ${problems.length} problem(s):\n  ` + problems.slice(0, 60).join("\n  "));
   process.exit(1);
 }
-console.log(`static build check passed: ${counts.knowledge} knowledge pages and ${counts.ideas} idea pages prerendered, no static-content page regenerates, search index clean`);
+console.log(`static build check passed: ${counts.knowledge} knowledge pages and ${counts.ideas} idea pages prerendered, no static-content page regenerates, search index clean, ${clientFiles.length + pageFiles.length} public output files free of secrets (${contacts} published contact details, all from reviewed content)`);

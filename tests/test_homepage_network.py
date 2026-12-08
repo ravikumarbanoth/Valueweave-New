@@ -147,7 +147,8 @@ class HubTest(unittest.TestCase):
         lang = read(FE / "lib" / "language.js")
         for key in ("hub.title", "hub.subtitle", "hub.tagline", "hub.research", "hub.networks_desc",
                     "connections.title", "connections.note", "footer.network_line"):
-            self.assertEqual(lang.count(f"'{key}':"), 2, key)
+            # English-only interface (Phase 3, decision 4): one entry per key.
+            self.assertEqual(lang.count(f"'{key}':"), 1, key)
 
 
 class ConnectionsDataTest(unittest.TestCase):

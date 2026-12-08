@@ -1,4 +1,4 @@
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityList from "@/components/kg/PublicEntityList";
 import { getKgEntities } from "@/lib/cms-static";
 
@@ -22,7 +22,7 @@ export default async function RoadmapsPage() {
   const items = await getKgEntities("roadmaps");
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <PublicEntityList
         title="Entrepreneurship Roadmaps"
         eyebrow="ROADMAPS"

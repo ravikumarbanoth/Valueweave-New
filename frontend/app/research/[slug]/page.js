@@ -7,9 +7,7 @@ import { buildArticleMetadata, articleJsonLd, faqJsonLd, breadcrumbJsonLd, BASE_
 import { getArticleRelatedLinks } from "@/lib/internal-links";
 import { ArticleTemplate } from "@/components/research/ArticleTemplate";
 import { mdxComponents } from "@/components/research/MDXContent";
-import AppNavbar from "@/components/AppNavbar";
-import PageTracker from "@/components/PageTracker";
-import RequestContentWidget from "@/components/RequestContentWidget";
+import SiteNavbar from "@/components/SiteNavbar";
 
 // Every published article is a file in content/research, so every article page
 // is built ahead of time. A slug that is not a published file is a 404, never
@@ -62,21 +60,19 @@ export default async function ResearchArticlePage({ params }) {
   ];
 
   const mdx = await renderBody(article);
-  const { content, ...articleMeta } = article;
+  const { content, ...meta } = article;
+  // Mostly Telugu text (by letters) is marked lang="te"; English-with-a-few-
+  // Telugu-words stays English.
+  const telugu = (content.match(/[\u0C00-\u0C7F]/g) || []).length;
+  const latin = (content.match(/[A-Za-z]/g) || []).length;
+  const articleMeta = { ...meta, bodyLanguage: telugu > 0.3 * (telugu + latin) ? "te" : "en" };
 
   const jsonLd = [articleJsonLd(article), breadcrumbJsonLd(breadcrumbs)];
   if (article.faq.length > 0) jsonLd.push(faqJsonLd(article.faq));
 
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
-      <PageTracker
-        pageType="research"
-        slug={article.slug}
-        title={article.title}
-        district={article.district || null}
-        sector={article.category || null}
-      />
+      <SiteNavbar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -87,19 +83,6 @@ export default async function ResearchArticlePage({ params }) {
         relatedArticles={relatedArticles}
         mdx={mdx}
       />
-      <div className="max-w-3xl mx-auto px-4 pb-10">
-        <div className="flex items-center justify-between pt-6 border-t border-stone-200 mt-6">
-          <p className="text-[13px] text-stone-400">Can&apos;t find what you need?</p>
-          <RequestContentWidget
-            defaultType="research"
-            district={article.district || null}
-            sector={article.category || null}
-            prefillTitle={article.title}
-            buttonLabel="Request Related Article"
-            compact
-          />
-        </div>
-      </div>
     </div>
   );
 }

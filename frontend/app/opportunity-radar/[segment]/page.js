@@ -3,7 +3,7 @@ import Link from "next/link";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import { getRadarBySegment, getAllSegments, SEGMENT_LABELS } from "@/lib/radar-data";
 import { ScoreBadge } from "@/components/ui/index";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 
 export async function generateStaticParams() {
   return getAllSegments().map((segment) => ({ segment }));
@@ -28,7 +28,7 @@ export default function RadarSegmentPage({ params }) {
 
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <main className="pb-16">
         {/* Hero */}
         <section className="relative overflow-hidden bg-ink px-4 sm:px-6 py-12">

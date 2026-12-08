@@ -3,10 +3,8 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { getIdea, getSector, getBucket, getInvestmentRange, formatINR } from "@/lib/idea-library";
 import { BASE_URL, breadcrumbJsonLd, businessIdeaJsonLd, pageSummaryJsonLd } from "@/lib/seo";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import ShareButton from "@/components/ShareButton";
-import PageTracker from "@/components/PageTracker";
-import RequestContentWidget from "@/components/RequestContentWidget";
 import SnapshotPanel from "@/components/geo/SnapshotPanel";
 import BusinessKnowledgeSection from "@/components/knowledge/BusinessKnowledgeSection";
 import { MapPin, Users, Target, Wrench, IndianRupee, TrendingUp, Sparkles, ShieldCheck, Landmark, ShoppingBag } from "lucide-react";
@@ -100,13 +98,6 @@ export default function IdeaDetailClient({ knowledge = null }) {
   return (
     <Shell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageTracker
-        pageType="idea"
-        slug={idea.slug}
-        title={idea.title}
-        sector={idea.sector}
-        district={seedDistrict || null}
-      />
       <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
         <Link href="/ideas" className="text-sm font-display font-semibold text-muted hover:text-ink">← Back to ideas</Link>
         <ShareButton url={`/ideas/${idea.slug}`} title={`${idea.title} — ValueWeave Idea Library`} />
@@ -231,25 +222,13 @@ export default function IdeaDetailClient({ knowledge = null }) {
           <p className="text-sm text-muted mb-4 max-w-md mx-auto">
             Post it as an opportunity. We&apos;ll prefill the title, category, skills{seedDistrict ? `, and seed ${seedDistrict}` : ""} so you can publish in 30 seconds.
           </p>
-          <Link href={postHref} data-testid="idea-start-cta" className="btn-primary">Start this in your district →</Link>
+          <Link href="/schemes" data-testid="idea-start-cta" className="btn-primary">Find schemes that support this →</Link>
         </div>
       </article>
 
-      <div className="flex items-center justify-between mt-4 px-1">
-        <p className="text-[13px] text-stone-400">Want a detailed business guide for this idea?</p>
         {/* ── Phase 6: researched counterparts from Packages 004/006/007/008 ──
           Additive, below the editorial detail. Links; never merges. */}
       <BusinessKnowledgeSection data={knowledge} sectorLabel={sector.label} />
-
-      <RequestContentWidget
-          defaultType="idea"
-          sector={idea.sector}
-          district={seedDistrict || null}
-          prefillTitle={idea.title}
-          buttonLabel="Request Full Guide"
-          compact
-        />
-      </div>
     </Shell>
   );
 }
@@ -277,7 +256,7 @@ function Stat({ label, value }) {
 function Shell({ children }) {
   return (
     <div className="min-h-screen bg-cream pb-24 md:pb-12 font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">{children}</main>
     </div>
   );

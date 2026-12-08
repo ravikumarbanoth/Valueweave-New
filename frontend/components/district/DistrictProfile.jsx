@@ -256,7 +256,7 @@ export function DistrictProfile({ district, relatedLinks, relatedArticles }) {
               </div>
 
               <div className="mt-5 space-y-2">
-                <Link href="/explore" className="btn-primary w-full !py-2.5 text-sm">
+                <Link href="/ideas" className="btn-primary w-full !py-2.5 text-sm">
                   Explore opportunities
                 </Link>
                 <Link href="/ideas" className="btn-secondary w-full !py-2.5 text-sm">

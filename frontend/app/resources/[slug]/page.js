@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityDetail from "@/components/kg/PublicEntityDetail";
 import { getKgEntityBySlug, kgStructuredData } from "@/lib/cms-static";
 import { detailWithGraphFallback, rowHref } from "@/lib/kg-fallback";
@@ -27,5 +27,5 @@ export default async function ResourceDetailPage({ params }) {
   if (!row) notFound();
   if (source === "GRAPH") redirect(rowHref("resources", row));
   const resource = row;
-  return <><AppNavbar /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kgStructuredData("resources", resource)) }} /><PublicEntityDetail entity={resource} typeLabel="Resource" backHref="/resources" backLabel="Back to resources" fields={[{ key: "type", label: "Resource Type" }, { key: "provider_name", label: "Provider" }, { key: "location", label: "Location" }, { key: "cost_range", label: "Cost Range" }, { key: "contact_url", label: "Contact URL" }]} /></>;
+  return <><SiteNavbar /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kgStructuredData("resources", resource)) }} /><PublicEntityDetail entity={resource} typeLabel="Resource" backHref="/resources" backLabel="Back to resources" fields={[{ key: "type", label: "Resource Type" }, { key: "provider_name", label: "Provider" }, { key: "location", label: "Location" }, { key: "cost_range", label: "Cost Range" }, { key: "contact_url", label: "Contact URL" }]} /></>;
 }

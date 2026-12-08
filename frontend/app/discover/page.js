@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import LiveMatches from "@/components/LiveMatches";
 
 // ─── DISTRICT MASTER ──────────────────────────────────────────────────────────
 // Tiers: Metro | Tier-1 | Tier-2 | Tier-3 | Rural
@@ -530,7 +529,15 @@ function getRecommendations(archetype, secondaryArchetype, sectorScores, epScore
   return { careers, courses, ideas };
 }
 
-// Builds a prefilled /opportunities/new link for an idea + profile
+// The researched knowledge for an idea: skills, schemes and businesses behind
+// it. (This used to prefill an opportunity post; posting is retired.)
+function researchLink(idea) {
+  return `/knowledge?q=${encodeURIComponent(idea.name)}`;
+}
+
+// Retired with opportunity posting; kept for reference until Phase 4 removes
+// the posting route.
+// eslint-disable-next-line no-unused-vars
 function buildOpportunityLink(idea, profile) {
   const arch = ARCHETYPES[profile.archetype];
   const params = new URLSearchParams({
@@ -820,7 +827,6 @@ export default function DiscoverYourselfPage() {
     const sArch = ARCHETYPES[profile.secondaryArchetype];
     const tabs = [
       { id: "ideas", label: "Ideas", icon: "🚀" },
-      { id: "network", label: "Network", icon: "🤝" },
       { id: "summary", label: "Profile", icon: "🎯" },
       { id: "careers", label: "Careers", icon: "💼" },
       { id: "courses", label: "Courses", icon: "🎓" },
@@ -922,9 +928,9 @@ export default function DiscoverYourselfPage() {
                   </div>
                   <div className="flex items-center justify-between pt-3 border-t border-stone-100">
                     <span className="text-amber-600 text-xs font-display font-bold">💰 {idea.investLabel}</span>
-                    <Link href={buildOpportunityLink(idea, profile)}
+                    <Link href={researchLink(idea)}
                       className="text-xs font-display font-bold px-3.5 py-2 rounded-full bg-teal-500 hover:bg-teal-600 text-white hover:-translate-y-0.5 transition-all duration-200">
-                      Create Opportunity →
+                      Research this idea →
                     </Link>
                   </div>
                 </div>
@@ -933,7 +939,6 @@ export default function DiscoverYourselfPage() {
           )}
 
           {/* NETWORK — live marketplace matches */}
-          {activeTab === "network" && <LiveMatches profile={profile} />}
 
           {/* PROFILE */}
           {activeTab === "summary" && (
@@ -1010,7 +1015,7 @@ export default function DiscoverYourselfPage() {
           )}
 
           <div className="flex flex-col gap-3 mt-6">
-            <Link href="/explore" className="btn-secondary w-full">Explore live opportunities →</Link>
+            <Link href="/ideas" className="btn-secondary w-full">Explore business ideas →</Link>
             <button onClick={reset}
               className="w-full py-3.5 rounded-full bg-white border-2 border-stone-200 text-muted text-sm font-display font-semibold hover:text-ink hover:border-stone-300 transition-all duration-200">
               ↺ Retake Assessment

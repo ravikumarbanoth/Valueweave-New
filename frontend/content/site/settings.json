@@ -1,5 +1,5 @@
 {
-  "note": "Public site settings (static). Exported read-only from Supabase platform_settings on 2026-12-07 (40 keys, last edited 2026-06-20), with the code default for footer.links and social.whatsapp, and the homepage hero and buttons updated per the Phase 2 decisions. The admin editor no longer changes the public site; edit this file by pull request.",
+  "note": "Public site settings (static). Exported read-only from Supabase platform_settings on 2026-12-07 (40 keys, last edited 2026-06-20), with the code default for footer.links and social.whatsapp, and the homepage hero and buttons updated per the Phase 2 decisions; tagline, description, footer text and navigation flags updated in Phase 3. The admin editor no longer changes the public site; edit this file by pull request.",
   "settings": {
     "announcement.enabled": false,
     "announcement.text": "",
@@ -11,20 +11,20 @@
         "label": "About"
       },
       {
-        "href": "/readiness",
-        "label": "Industrial Readiness"
+        "href": "/opportunity-radar",
+        "label": "Opportunity Radar"
+      },
+      {
+        "href": "/resources",
+        "label": "Support resources"
+      },
+      {
+        "href": "/discover",
+        "label": "Assessment"
       },
       {
         "href": "/manufacturing",
         "label": "Manufacturing"
-      },
-      {
-        "href": "/scale",
-        "label": "Scale"
-      },
-      {
-        "href": "/network",
-        "label": "Network"
       },
       {
         "href": "/ai",
@@ -39,7 +39,7 @@
         "label": "Terms"
       }
     ],
-    "footer.text": "Where ambition finds its team. Find what to build and who to build it with — from your district.",
+    "footer.text": "Research. Learn. Build. Grow. Practical research on district opportunities, MSMEs, skills, schemes and emerging industries across Telangana and Andhra Pradesh.",
     "homepage.cta.primary.href": "/research",
     "homepage.cta.primary.label": "Explore Research",
     "homepage.cta.secondary.href": "/districts",
@@ -59,18 +59,18 @@
     "modules.roadmaps.enabled": true,
     "modules.schemes.enabled": true,
     "modules.skills.enabled": true,
-    "navigation.collaborators.enabled": true,
+    "navigation.collaborators.enabled": false,
     "navigation.discover.enabled": true,
     "navigation.districts.enabled": true,
-    "navigation.questions.enabled": true,
+    "navigation.questions.enabled": false,
     "navigation.radar.enabled": true,
     "navigation.research.enabled": true,
     "navigation.resources.enabled": true,
     "navigation.roadmaps.enabled": true,
     "navigation.schemes.enabled": true,
     "navigation.skills.enabled": true,
-    "site.description": "India's collaboration and opportunity discovery platform for builders, local businesses, and district-first entrepreneurship.",
-    "site.tagline": "Where ambition finds its team.",
+    "site.description": "Research intelligence, district opportunities, MSME guidance, skills and emerging industries for every district in Telangana and Andhra Pradesh.",
+    "site.tagline": "Research. Learn. Build. Grow.",
     "site.title": "ValueWeave",
     "social.instagram": "",
     "social.whatsapp": "",

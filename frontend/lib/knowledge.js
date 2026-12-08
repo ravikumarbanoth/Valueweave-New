@@ -143,6 +143,11 @@ function searchIndex() {
   return searchRows;
 }
 
+/** Ids whose facts are not yet human-reviewed (verification_status NEEDS_REVIEW). */
+export async function needsReviewIds() {
+  return table("kg_entities").filter((e) => String(e.verification_status || "").includes("NEEDS_REVIEW")).map((e) => e.global_entity_id);
+}
+
 /** The ranking corpus, for callers that rank it themselves (lib/search/universal.js). */
 export async function knowledgeIndex() {
   return searchIndex();

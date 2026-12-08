@@ -42,13 +42,13 @@ const FEATURES = [
   },
   {
     emoji: "🤝",
-    title: "People and money",
+    title: "Support and money",
     subtitle: "You do not have to do it alone.",
-    description: "Find people to build with, and see who lends to small businesses like yours.",
-    href: "/network",
+    description: "See who lends to small businesses like yours, and where to get training and advice.",
+    href: "/resources",
     accent: "rose",
-    buttonLabel: "Build Network",
-    items: ["Co-founders", "Experts", "Investors", "Institutions", "Communities"],
+    buttonLabel: "Find Support",
+    items: ["Banks & lenders", "Training providers", "Institutions", "Government support"],
   },
   {
     emoji: "🏭",

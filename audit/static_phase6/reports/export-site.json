@@ -1,0 +1,18 @@
+{
+  "site": "http://localhost:3003",
+  "summary": {
+    "sitemap_pages": 935,
+    "pages_ok": 935,
+    "json_ld_blocks": 1196,
+    "json_ld_site_urls": 2940,
+    "json_ld_files_checked": 1,
+    "research_articles": 45,
+    "telugu_articles": 38,
+    "english_articles": 7,
+    "distinct_titles": 935,
+    "duplicate_titles": 0,
+    "problems": 0
+  },
+  "duplicate_titles": [],
+  "problems": []
+}

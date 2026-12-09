@@ -1,6 +1,11 @@
+import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import LegalShell from "@/components/LegalShell";
 
-export const metadata = { title: "About — ValueWeave" };
+export const metadata = buildBaseMetadata({
+  title: "About — ValueWeave",
+  description: "About ValueWeave: free, source-backed research on business ideas, MSMEs, skills, schemes and district opportunities across Telangana and Andhra Pradesh.",
+  alternates: { canonical: `${BASE_URL}/about` },
+});
 
 export default function AboutPage() {
   return (

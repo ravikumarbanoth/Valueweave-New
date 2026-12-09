@@ -35,7 +35,7 @@ export default function HomeSectorsSection() {
           ))}
         </div>
         <div className="text-center mt-10">
-          <Link href="/explore" className="btn-secondary">{t("home.explore_opps", "Explore opportunities →")}</Link>
+          <Link href="/ideas" className="btn-secondary">{t("home.explore_ideas", "Explore business ideas →")}</Link>
         </div>
       </div>
     </section>

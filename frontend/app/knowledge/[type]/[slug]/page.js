@@ -14,8 +14,7 @@
 // types lead the page. Three near-identical pages would have drifted within a month.
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import AppNavbar from "@/components/AppNavbar";
-import { getAllKnowledgeItems, getKnowledgeItem, knowledgeLabels } from "@/lib/static-knowledge";
+import SiteNavbar from "@/components/SiteNavbar";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import {
   TYPE_BY_URL,
@@ -24,6 +23,9 @@ import {
   getConnectedKnowledge,
   knowledgeAvailable,
   hrefFor,
+  knowledgeIndex,
+  URL_BY_TYPE,
+  slugOf,
 } from "@/lib/knowledge";
 import EntityHeader from "@/components/knowledge/EntityHeader";
 import AttributeGrid, { isPresent } from "@/components/knowledge/AttributeGrid";
@@ -37,32 +39,42 @@ import KnowledgeEmptyState from "@/components/knowledge/KnowledgeEmptyState";
 import KnowledgeCardGrid from "@/components/knowledge/KnowledgeCardGrid";
 import TrustPanel from "@/components/knowledge/TrustPanel";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 
-// Only the static pages are pre-rendered. Graph entities are served on demand:
-// pre-building 647 of them at deploy time would tie the build to a database that
-// is not yet deployed.
-export function generateStaticParams() {
-  return getAllKnowledgeItems().map((item) => ({ type: item.type, slug: item.slug }));
+// Every page is prerendered: the 647 researched entities from the static
+// knowledge files. The 56 legacy editorial URLs (/knowledge/<plural>/<slug>)
+// are permanent redirects to their researched successor or category
+// (content/redirects/redirects.json). Any other URL is a 404.
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return (await knowledgeIndex()).map((e) => ({ type: URL_BY_TYPE[e.entity_type], slug: slugOf(e) }))
+    .filter((p) => p.type && p.slug);
 }
+
+const TITLE_TYPE = {
+  BusinessOpportunity: "Business opportunity", Skill: "Skill", MSME: "MSME", GovernmentScheme: "Government scheme",
+  FinancialInstitution: "Financial institution", Industry: "Industry", District: "District", Crop: "Crop",
+  Certification: "Certification", TrainingProvider: "Training provider", Institution: "Institution",
+};
 
 export async function generateMetadata({ params }) {
   if (TYPE_BY_URL[params.type]) {
     const entity = await getEntityBySlug(params.type, params.slug);
     if (!entity) return {};
+    // Two entities can share a name (Carpentry is a skill and a business); their
+    // pages then name the type, so no two pages carry the same title.
+    const sameName = (await knowledgeIndex()).filter((e) => e.canonical_name === entity.canonical_name).length;
+    const name = sameName > 1 ? `${entity.canonical_name} (${TITLE_TYPE[entity.entity_type] || entity.entity_type})` : entity.canonical_name;
     return buildBaseMetadata({
-      title: `${entity.canonical_name} | ValueWeave Knowledge`,
+      title: `${name} | ValueWeave Knowledge`,
       description: `${entity.canonical_name} — what it involves, and the skills, government schemes, districts and businesses connected to it.`,
       alternates: { canonical: `${BASE_URL}/knowledge/${params.type}/${params.slug}` },
     });
   }
-  const item = getKnowledgeItem(params.type, params.slug);
-  if (!item) return {};
-  return buildBaseMetadata({
-    title: `${item.name} | ValueWeave`,
-    description: item.summary || item.description || item.purpose || item.overview || "",
-    alternates: { canonical: `${BASE_URL}/knowledge/${params.type}/${params.slug}` },
-  });
+  return {};
 }
 
 // ─── Per-type attribute maps ────────────────────────────────────────────────
@@ -225,11 +237,8 @@ const UNAVAILABLE_SECTIONS = {
 const DESCRIPTION_KEYS = ["description", "objective", "benefit_summary", "scientific_name"];
 
 export default async function KnowledgeDetailPage({ params }) {
-  if (TYPE_BY_URL[params.type]) return <GraphDetail params={params} />;
-
-  const item = getKnowledgeItem(params.type, params.slug);
-  if (!item) notFound();
-  return <StaticDetail item={item} type={params.type} />;
+  if (!TYPE_BY_URL[params.type]) notFound();
+  return <GraphDetail params={params} />;
 }
 
 // ─── Graph-backed detail ────────────────────────────────────────────────────
@@ -246,7 +255,7 @@ async function GraphDetail({ params }) {
     const label = TYPE_LABEL_PLURAL[TYPE_BY_URL[params.type]];
     return (
       <>
-        <AppNavbar />
+        <SiteNavbar />
         <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 flex flex-col gap-4">
           <Link href="/knowledge" className="text-[12px] text-muted hover:text-ink w-fit">
             ← Back to everything we have researched
@@ -281,7 +290,7 @@ async function GraphDetail({ params }) {
 
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-7">
         <EntityHeader entity={entity} detail={detail} />
 
@@ -405,98 +414,5 @@ function NextSteps({ entity, related }) {
       ))}
       <Link href="/knowledge" className="btn-secondary text-sm">Browse all knowledge →</Link>
     </nav>
-  );
-}
-
-// ─── Static detail — preserved for URL stability, demoted in the UI ─────────
-//
-// Step 4 removed every link into these 56 pages: the homepage featured cards and
-// the search results both read the projection now. The routes still resolve
-// because they are indexed URLs and breaking them to make a point about data
-// quality would be a worse trade than leaving them reachable.
-//
-// What changed is the framing. A page reached from a search engine now opens
-// with a banner saying it is editorial, unsourced, and superseded — and links to
-// the researched equivalent. Silently serving 2023 hand-written JSON as if it
-// were the knowledge base is the exact confusion this step exists to end.
-const STATIC_TYPE_HINT = {
-  districts: "district",
-  industries: "industry",
-  skills: "skill",
-  schemes: "scheme",
-  manufacturing: "business",
-  training: "provider",
-  products: null,
-};
-
-function valueToText(value) {
-  if (Array.isArray(value)) return value.join(", ");
-  if (value && typeof value === "object") return JSON.stringify(value);
-  return value;
-}
-
-function StaticDetail({ item, type }) {
-  const typeLabel = knowledgeLabels[type] || "Knowledge";
-  const entries = Object.entries(item).filter(([key]) => !["slug", "name"].includes(key));
-  return (
-    <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
-      <main>
-        <section className="relative overflow-hidden bg-ink px-4 sm:px-6 py-14">
-          <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-500/20 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl" />
-          <div className="relative max-w-4xl mx-auto text-center">
-            <span className="chip bg-amber-500/20 text-amber-300 border border-amber-500/30 mb-4">{typeLabel}</span>
-            <h1 className="font-display font-extrabold tracking-tight text-3xl sm:text-4xl md:text-5xl text-white leading-tight mb-4">{item.name}</h1>
-            <p className="text-white/65 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              {item.summary || item.description || item.purpose || item.overview || "Static knowledge preview for the ValueWeave ecosystem."}
-            </p>
-          </div>
-        </section>
-
-        <section className="max-w-5xl mx-auto px-4 sm:px-6 py-12 pb-20">
-          <div
-            data-testid="static-superseded-notice"
-            className="rounded-2xl border border-dashed border-amber-200 bg-amber-50 p-5 mb-8"
-          >
-            <p className="font-display font-bold text-sm text-ink">
-              An early preview, since replaced by better information
-            </p>
-            <p className="text-xs text-muted mt-1.5 leading-relaxed max-w-2xl">
-              This was written early on, before our research team had covered this
-              area. We now have far more on the same subject, checked against official
-              public sources. This page is kept only so older links still work.
-            </p>
-            <div className="flex flex-wrap gap-2 mt-4">
-              {STATIC_TYPE_HINT[type] && (
-                <Link href={`/knowledge?type=${STATIC_TYPE_HINT[type]}`} className="btn-primary text-sm">
-                  Researched {typeLabel.toLowerCase()}s →
-                </Link>
-              )}
-              <Link
-                href={`/knowledge?q=${encodeURIComponent(item.name || "")}`}
-                className="btn-secondary text-sm"
-              >
-                Search for “{item.name}” →
-              </Link>
-            </div>
-          </div>
-          <div className="grid md:grid-cols-2 gap-4">
-            {entries.map(([key, value]) => (
-              <div key={key} className="card-base p-5">
-                <p className="text-[11px] uppercase tracking-wider text-stone-400 font-display font-bold mb-2">{key.replace(/([A-Z])/g, " $1")}</p>
-                {Array.isArray(value) ? (
-                  <div className="flex flex-wrap gap-2">
-                    {value.map((entry) => <span key={entry} className="chip bg-stone-50 text-stone-600 border border-stone-100">{entry}</span>)}
-                  </div>
-                ) : (
-                  <p className="text-sm text-muted leading-relaxed">{valueToText(value)}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      </main>
-    </div>
   );
 }

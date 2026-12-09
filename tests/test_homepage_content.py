@@ -82,24 +82,25 @@ class BudgetLabelTest(unittest.TestCase):
 
 
 class FeaturedOpportunitiesSourceTest(unittest.TestCase):
+    """The Supabase featured-opportunity widget this class guarded (a "?" where
+    the rupee sign belonged, a doubled "₹₹") was replaced in static Phase 3 by
+    curated featured ideas, and its files were removed in Phase 4. The property
+    carries over: money goes through one formatter and is never hand-prefixed."""
 
     def setUp(self):
-        self.client = code(COMP / "HomeFeaturedOpportunitiesClient.jsx")
+        self.client = code(COMP / "HomeFeaturedIdeas.jsx")
 
-    def test_the_corrupted_question_mark_is_gone(self):
-        self.assertNotRegex(self.client, r"\?\s*\{opp\.investment_range\}")
-        self.assertNotIn('"View All Opportunities ?"', self.client)
+    def test_the_old_widget_is_gone(self):
+        for name in ("HomeFeaturedOpportunities.jsx", "HomeFeaturedOpportunitiesClient.jsx", "OpportunityCard.jsx"):
+            with self.subTest(file=name):
+                self.assertFalse((COMP / name).exists())
 
     def test_the_budget_goes_through_the_formatter(self):
-        self.assertIn("formatBudgetLabel(opp.investment_range)", self.client)
+        self.assertIn("formatINR(idea.investment_min)", self.client)
 
     def test_no_component_prefixes_a_symbol_the_value_already_has(self):
-        for path in (COMP / "HomeFeaturedOpportunities.jsx", COMP / "HomeFeaturedOpportunitiesClient.jsx"):
-            self.assertNotRegex(code(path), r"₹\s*\{[^}]*investment_range", path.name)
-
-    def test_there_is_one_card_not_two(self):
-        server = code(COMP / "HomeFeaturedOpportunities.jsx")
-        self.assertNotIn("function OpportunityCard", server)
+        self.assertNotRegex(self.client, r"₹\s*\{[^}]*investment")
+        self.assertNotRegex(self.client, r"\?\s*\{idea\.investment")
 
 
 class RemovedSectionsTest(unittest.TestCase):
@@ -108,8 +109,9 @@ class RemovedSectionsTest(unittest.TestCase):
         page = read(FE / "app" / "page.js")
         self.assertNotIn("<HomepageStats", page)
         self.assertNotIn('import HomepageStats', page)
-        # Kept, not deleted.
-        self.assertTrue((COMP / "HomepageStats.jsx").exists())
+        # Kept until static Phase 4, which removed it with the other components
+        # nothing imported (it read live member counts from Supabase).
+        self.assertFalse((COMP / "HomepageStats.jsx").exists())
 
     def test_what_we_are_building_next_is_not_on_the_homepage(self):
         grid = code(COMP / "HomeFeatureGrid.jsx")
@@ -154,14 +156,16 @@ class ResearchArticlesSectionTest(unittest.TestCase):
     def test_headings_are_translated(self):
         lang = read(FE / "lib" / "language.js")
         for key in ("home.research_title", "home.research_subtitle", "home.research_explore_all"):
-            self.assertEqual(lang.count(f"'{key}':"), 2, key)
+            # English-only interface (Phase 3, decision 4): one entry per key.
+            self.assertEqual(lang.count(f"'{key}':"), 1, key)
             self.assertIn(f't( "{key}"'.replace("( ", "("), self.client_code.replace("t( ", "t("))
 
     def test_it_sits_after_opportunities_and_before_the_final_cta(self):
         # Directly after opportunities: Discover → Opportunities → Research.
         # (It sat near the bottom until the network redesign moved it up.)
         body = self.page[self.page.index("return ("):]
-        self.assertLess(body.index("<HomeFeaturedOpportunities"), body.index("<HomeResearchArticles"))
+        # Phase 3: the live opportunity feed became curated business ideas.
+        self.assertLess(body.index("<HomeFeaturedIdeas"), body.index("<HomeResearchArticles"))
         self.assertLess(body.index("<HomeResearchArticles"), body.index("<HomeConnections"))
         self.assertLess(body.index("<HomeResearchArticles"), body.index("<HomeFinalCta"))
 

@@ -1,7 +1,8 @@
-import AppNavbar from "@/components/AppNavbar";
+import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
+import SiteNavbar from "@/components/SiteNavbar";
 import GraphSourceNote from "@/components/knowledge/GraphSourceNote";
 import SchemeSupportDirectory from "@/components/schemes/SchemeSupportDirectory";
-import { getKgEntities } from "@/lib/knowledge-graph";
+import { getKgEntities } from "@/lib/cms-static";
 import { withGraphFallback } from "@/lib/kg-fallback";
 import {
   getSchemeSupportCategories,
@@ -9,11 +10,14 @@ import {
   schemeSupportResources,
 } from "@/lib/scheme-support-resources";
 
-export const revalidate = 300;
-export const metadata = {
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
+export const metadata = buildBaseMetadata({
   title: "Schemes and Support Resources | ValueWeave",
   description: "Explore government schemes, training centres, entrepreneurship support, awareness portals, and grievance resources.",
-};
+  alternates: { canonical: `${BASE_URL}/schemes` },
+});
 
 export default async function SchemesPage() {
   const cms = await getKgEntities("schemes");
@@ -25,7 +29,7 @@ export default async function SchemesPage() {
 
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <GraphSourceNote source={source} kind="schemes" browseHref="/knowledge?type=scheme" />
       <SchemeSupportDirectory
         records={schemeSupportResources}

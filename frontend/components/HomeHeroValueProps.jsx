@@ -22,14 +22,16 @@ export default function HomeHeroValueProps({ primaryCta, secondaryCta, tertiaryC
       </ul>
 
       <div className="flex flex-wrap justify-center gap-3 mt-6" data-testid="hero-secondary-ctas">
-        <Link href="/discover" data-testid="hero-cta-discover" className="btn-secondary text-sm">
-          ⚡ {t("home.cta_discover", primaryCta || "Discover Yourself")}
+        {/* Labels and destinations come from the static site settings
+            (homepage.cta.*), and every destination is a static page. */}
+        <Link href={primaryCta?.href || "/research"} data-testid="hero-cta-primary" className="btn-secondary text-sm">
+          📚 {primaryCta?.label || "Explore Research"}
         </Link>
-        <Link href="/ideas" data-testid="hero-cta-ideas" className="btn-secondary text-sm">
-          💡 {t("home.cta_ideas", secondaryCta || "Explore Ideas")}
+        <Link href={secondaryCta?.href || "/districts"} data-testid="hero-cta-secondary" className="btn-secondary text-sm">
+          📍 {secondaryCta?.label || "Explore Districts"}
         </Link>
-        <Link href="/network" data-testid="hero-cta-collabs" className="btn-secondary text-sm">
-          👥 {t("home.cta_network", tertiaryCta || "Find Collaborators")}
+        <Link href={tertiaryCta?.href || "/discover"} data-testid="hero-cta-tertiary" className="btn-secondary text-sm">
+          ⚡ {tertiaryCta?.label || "Take the Assessment"}
         </Link>
       </div>
     </>

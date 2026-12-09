@@ -1,0 +1,4 @@
+{
+  "note": "Public announcements (static). Supabase had none active or visible on 2026-12-07. Add an entry with id, title, message, link, link_label, priority to show a banner.",
+  "announcements": []
+}

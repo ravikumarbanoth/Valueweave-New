@@ -695,3 +695,15 @@ export function getDistrictBySlug(slug) {
 export function getAllDistrictSlugs() {
   return DISTRICTS.map((d) => d.slug);
 }
+
+// The district page for a name or slug ("Warangal", "west-godavari"), or null
+// when the site has no page for it — so a tag like "general" or "Telangana"
+// renders as plain text instead of a broken link. Covers the editorial
+// districts and data/districts.json, exactly the slugs /districts/[slug]
+// prerenders.
+import staticDistrictRecords from "../data/districts.json";
+const DISTRICT_PAGE_SLUGS = new Set([...DISTRICTS.map((d) => d.slug), ...staticDistrictRecords.map((d) => d.slug)]);
+export function districtHref(nameOrSlug) {
+  const slug = String(nameOrSlug || "").trim().toLowerCase().replace(/\s+/g, "-");
+  return DISTRICT_PAGE_SLUGS.has(slug) ? `/districts/${slug}` : null;
+}

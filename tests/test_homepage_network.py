@@ -79,7 +79,9 @@ class ContinuityTest(unittest.TestCase):
         self.assertLess(fork, 64)  # py-16, the smallest padding on the homepage
 
     def test_sections_no_longer_paint_over_the_network(self):
-        for f in ("HomeVideoEmbed.jsx", "HomeFeatureGrid.jsx", "HomeLiveActivityClient.jsx",
+        # HomeLiveActivityClient was replaced by HomeResearchCoverage in static
+        # Phase 3 and removed in Phase 4.
+        for f in ("HomeVideoEmbed.jsx", "HomeFeatureGrid.jsx", "HomeResearchCoverage.jsx",
                   "HomeWhySection.jsx", "HomeSectorsSection.jsx"):
             first = re.search(r"<section[^>]*className=\"([^\"]*)\"", read(COMP / f)).group(1)
             self.assertNotIn("bg-warm", first, f)
@@ -147,7 +149,8 @@ class HubTest(unittest.TestCase):
         lang = read(FE / "lib" / "language.js")
         for key in ("hub.title", "hub.subtitle", "hub.tagline", "hub.research", "hub.networks_desc",
                     "connections.title", "connections.note", "footer.network_line"):
-            self.assertEqual(lang.count(f"'{key}':"), 2, key)
+            # English-only interface (Phase 3, decision 4): one entry per key.
+            self.assertEqual(lang.count(f"'{key}':"), 1, key)
 
 
 class ConnectionsDataTest(unittest.TestCase):

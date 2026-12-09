@@ -5,7 +5,7 @@ import {
   IDEAS, SECTORS, BUCKETS, PRIORITY_DISTRICTS, INVESTMENT_RANGES, ALL_TAGS,
   formatINR, getSector, getInvestmentRange,
 } from "@/lib/idea-library";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 import { Search, MapPin, Sparkles, SlidersHorizontal, X } from "lucide-react";
 import { useLanguage } from "@/lib/language";
 
@@ -88,7 +88,7 @@ export default function IdeasPage() {
 
   return (
     <div className="min-h-screen bg-cream pb-24 md:pb-16 font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <header className="mb-6">
           <span className="chip bg-amber-100 text-amber-700 mb-3">{t("ideas.badge", "IDEA LIBRARY · BETA")}</span>
@@ -234,9 +234,9 @@ export default function IdeasPage() {
 
         <div className="mt-12 bg-gradient-to-r from-amber-50 to-teal-50 border border-amber-200 rounded-2xl p-6 text-center">
           <Sparkles className="inline-block text-amber-600 mb-2" size={22} />
-          <h3 className="font-display font-bold text-lg mb-1">{t("ideas.post_cta_title", "Have an idea that's not listed?")}</h3>
-          <p className="text-sm text-muted mb-4 max-w-md mx-auto">{t("ideas.post_cta_desc", "Post it as an opportunity — other builders in your district can find and collaborate on it.")}</p>
-          <Link href="/opportunities/new" data-testid="ideas-post-cta" className="btn-primary">{t("ideas.post_cta_btn", "Post your idea →")}</Link>
+          <h3 className="font-display font-bold text-lg mb-1">{t("ideas.post_cta_title", "Not sure which idea fits you?")}</h3>
+          <p className="text-sm text-muted mb-4 max-w-md mx-auto">{t("ideas.post_cta_desc", "Take the 7-minute assessment: it matches your strengths, budget and district to ideas worth starting.")}</p>
+          <Link href="/discover" data-testid="ideas-post-cta" className="btn-primary">{t("ideas.assessment_cta_btn", "Take the assessment →")}</Link>
         </div>
       </main>
     </div>

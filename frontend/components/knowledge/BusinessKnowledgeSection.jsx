@@ -14,78 +14,18 @@
 // every card says which it is and the section header says it too.
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import KnowledgeCard from "./KnowledgeCard";
 import KnowledgeCardGrid from "./KnowledgeCardGrid";
 import TrustPanel from "./TrustPanel";
-import { getNeighbours, resolveTerms, hrefFor } from "@/lib/knowledge";
+import { hrefFor } from "@/lib/knowledge-shared";
 
-export default function BusinessKnowledgeSection({ sectorLabel, skills = [], districts = [] }) {
-  const [state, setState] = useState({ loading: true });
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      // The sector crosswalk resolves 11 of 22 idea sectors (Step 0). When it
-      // misses, that is reported rather than hidden: half the library has no
-      // researched industry to hang off yet.
-      const [sectorHit, skillHits, districtHits] = await Promise.all([
-        resolveTerms("sector", sectorLabel ? [sectorLabel] : []),
-        resolveTerms("skill", skills),
-        resolveTerms("district", districts),
-      ]);
-
-      const industry = sectorHit.resolved[0] || null;
-
-      // Businesses in this industry, reached through PART_OF.
-      const members = industry
-        ? await getNeighbours(industry.global_entity_id, {
-            relationshipType: "PART_OF",
-            direction: "in",
-            limit: 40,
-          })
-        : [];
-      const businesses = members
-        .filter(({ entity }) => ["MSME", "BusinessOpportunity"].includes(entity.entity_type))
-        .slice(0, 6);
-
-      // Schemes reachable from those businesses.
-      const schemeLists = await Promise.all(
-        businesses.map(({ entity }) =>
-          getNeighbours(entity.global_entity_id, {
-            relationshipType: "SUPPORTED_BY_SCHEME",
-            direction: "out",
-            limit: 8,
-          })
-        )
-      );
-      const seen = new Set();
-      const schemes = [];
-      schemeLists.flat().forEach(({ entity, edge }) => {
-        if (seen.has(entity.global_entity_id)) return;
-        seen.add(entity.global_entity_id);
-        schemes.push({ entity, edge });
-      });
-
-      if (!cancelled) {
-        setState({
-          loading: false,
-          industry,
-          businesses,
-          schemes: schemes.slice(0, 6),
-          skillHits,
-          districtHits,
-        });
-      }
-    })().catch(() => {
-      if (!cancelled) setState({ loading: false, failed: true });
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [sectorLabel, JSON.stringify(skills), JSON.stringify(districts)]);
+// `data` is computed at build time by lib/business-knowledge.js (the steps this
+// component used to run in the browser against Supabase). Without it the
+// section shows its loading state, as it did before data arrived.
+export default function BusinessKnowledgeSection({ data = null, sectorLabel }) {
+  const state = data ? { loading: false, ...data } : { loading: true };
 
   if (state.loading) {
     return (

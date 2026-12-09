@@ -1,11 +1,8 @@
 import "./globals.css";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import Footer from "@/components/Footer";
-import FeedbackWidget from "@/components/FeedbackWidget";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
 import ThemeStyle from "@/components/ThemeStyle";
-import LanguageInitializer from "@/components/LanguageInitializer";
-import FloatingLanguageSwitcher from "@/components/FloatingLanguageSwitcher";
 import { organizationJsonLd } from "@/lib/seo";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -23,18 +20,19 @@ const inter = Inter({
 
 export const metadata = {
   metadataBase: new URL("https://valueweave.in"),
-  title: "ValueWeave — Where Ambition Finds Its Team",
+  title: "ValueWeave — Research. Learn. Build. Grow.",
   description:
-    "India's collaboration & opportunity discovery platform. Connect with builders, find co-founders, post opportunities — from tier-2 towns to global ambitions.",
+    "Research intelligence, district opportunities, MSME guidance, skills and emerging industries for every district in Telangana and Andhra Pradesh.",
   openGraph: {
-    title: "ValueWeave — Where Ambition Finds Its Team",
-    description: "India's collaboration & opportunity discovery platform.",
+    title: "ValueWeave — Research. Learn. Build. Grow.",
+    description: "Research intelligence, district opportunities, MSMEs, skills and emerging industries across Telangana and Andhra Pradesh.",
     url: "https://valueweave.in",
     siteName: "ValueWeave",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "https://valueweave.in/og-image.png", width: 1200, height: 630, alt: "ValueWeave — Research. Learn. Build. Grow." }],
   },
-  twitter: { card: "summary_large_image", title: "ValueWeave", description: "Where Ambition Finds Its Team." },
+  twitter: { card: "summary_large_image", title: "ValueWeave", description: "Research. Learn. Build. Grow.", images: ["https://valueweave.in/og-image.png"] },
 };
 
 export default function RootLayout({ children }) {
@@ -42,7 +40,6 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${jakarta.variable} ${inter.variable}`}>
       <body className="font-body antialiased">
         <ThemeStyle />
-          <LanguageInitializer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
@@ -50,8 +47,6 @@ export default function RootLayout({ children }) {
         <AnnouncementBanner />
         {children}
         <Footer />
-        <FeedbackWidget />
-        <FloatingLanguageSwitcher />
       </body>
     </html>
   );

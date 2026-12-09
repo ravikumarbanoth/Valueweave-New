@@ -1,41 +1,29 @@
-import { unstable_cache } from "next/cache";
-import { createClient } from "@supabase/supabase-js";
+// Public site settings — static. Read from content/site/settings.json at build.
+//
+// Same exports as before (getPlatformSettings, getSetting, setting, enabled), so
+// every caller is unchanged. What changed: no Supabase query, and no
+// `unstable_cache({ revalidate: 60 })`, which used to give EVERY page a
+// 60-second regeneration because the shared footer calls this. Settings now
+// change by pull request and redeploy, like content.
+//
+// The admin environment keeps the Supabase-backed version in lib/settings-db.js.
+
+import SITE from "@/content/site/settings.json";
 import { DEFAULT_PLATFORM_SETTINGS } from "@/lib/settings-schema";
 
-function anonClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
-  return createClient(url, key, { auth: { persistSession: false } });
+const SETTINGS = Object.freeze({ ...DEFAULT_PLATFORM_SETTINGS, ...(SITE.settings || {}) });
+
+export async function getPlatformSettings() {
+  return { ...SETTINGS };
 }
 
-async function fetchSettings() {
-  const settings = { ...DEFAULT_PLATFORM_SETTINGS };
-  try {
-    const supabase = anonClient();
-    if (!supabase) return settings;
-    const { data, error } = await supabase
-      .from("platform_settings")
-      .select("key,value")
-      .limit(500);
-    if (error) return settings;
-    for (const row of data || []) {
-      settings[row.key] = row.value;
-    }
-  } catch {
-    return settings;
-  }
-  return settings;
+/** Synchronous access, for client components (the file is bundled, small and public). */
+export function getStaticSettings() {
+  return SETTINGS;
 }
-
-export const getPlatformSettings = unstable_cache(fetchSettings, ["platform-settings"], {
-  revalidate: 60,
-  tags: ["platform-settings"],
-});
 
 export async function getSetting(key) {
-  const settings = await getPlatformSettings();
-  return settings[key];
+  return SETTINGS[key];
 }
 
 export function setting(settings, key) {

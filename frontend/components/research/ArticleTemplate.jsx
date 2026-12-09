@@ -85,24 +85,32 @@ export function ArticleTemplate({ article, relatedLinks, relatedArticles, mdx })
               description={article.video?.description}
             />
 
-            <div>{mdx}</div>
+            {/* The site is English; an article written in Telugu says so, for
+                screen readers, search engines and the browser's font choice. */}
+            <div lang={article.bodyLanguage === "te" ? "te" : undefined}>{mdx}</div>
 
             {/* District Suitability Chips */}
-            {article.districtTags.length > 0 && (
+            {article.districtLinks?.length > 0 && (
               <div className="mt-10 p-5 bg-teal-50 border border-teal-200 rounded-2xl">
                 <p className="text-sm font-display font-bold text-teal-700 mb-3 uppercase tracking-wider">
                   Most Suitable Districts
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {article.districtTags.map((d) => (
-                    <Link
-                      key={d}
-                      href={`/district/${d.toLowerCase().replace(/\s+/g, "-")}`}
-                      className="px-3 py-1.5 bg-white text-teal-700 border border-teal-200 rounded-full text-sm font-display font-semibold hover:bg-teal-600 hover:text-white hover:border-teal-600 transition-colors capitalize"
-                    >
-                      {d.replace(/-/g, " ")}
-                    </Link>
-                  ))}
+                  {article.districtLinks.map(({ label, href }) =>
+                    href ? (
+                      <Link
+                        key={label}
+                        href={href}
+                        className="px-3 py-1.5 bg-white text-teal-700 border border-teal-200 rounded-full text-sm font-display font-semibold hover:bg-teal-600 hover:text-white hover:border-teal-600 transition-colors capitalize"
+                      >
+                        {label.replace(/-/g, " ")}
+                      </Link>
+                    ) : (
+                      <span key={label} className="px-3 py-1.5 bg-white text-teal-700 border border-teal-200 rounded-full text-sm font-display font-semibold capitalize">
+                        {label.replace(/-/g, " ")}
+                      </span>
+                    )
+                  )}
                 </div>
               </div>
             )}
@@ -163,7 +171,7 @@ export function ArticleTemplate({ article, relatedLinks, relatedArticles, mdx })
               </div>
 
               <div className="mt-5 space-y-2">
-                <Link href="/explore" className="btn-primary w-full !py-2.5 text-sm">Explore Opportunities</Link>
+                <Link href="/ideas" className="btn-primary w-full !py-2.5 text-sm">Explore Business Ideas</Link>
                 <Link href="/opportunity-radar" className="btn-secondary w-full !py-2.5 text-sm">View Opportunity Radar</Link>
               </div>
             </div>

@@ -1,0 +1,20 @@
+{
+  "mode": "check",
+  "research": {
+    "published": 42,
+    "added": [],
+    "updated": [],
+    "removed": []
+  },
+  "cms": {
+    "kg_schemes.json": "unchanged"
+  },
+  "validation": {
+    "research": "passed",
+    "static content": "passed",
+    "contact review": "passed",
+    "admin/public separation": "passed",
+    "redirect table": "passed"
+  },
+  "changed": false
+}

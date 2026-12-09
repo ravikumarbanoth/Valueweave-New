@@ -1,0 +1,160 @@
+# Phase 5 validation: admin isolation. Nothing is deployed; Supabase, Vercel
+# and DNS are not touched. Runs only on the static-phase5-admin branch.
+#
+#   public-host   the static export (what a static host serves), served with
+#                 Cloudflare Pages semantics: 315 redirects, 15 retired patterns,
+#                 every sitemap URL, and /admin answering the public 404 with no
+#                 admin code; Chromium: zero Supabase/API requests.
+#   private-admin the full application, built and run the way a private admin
+#                 deployment would be, with the real public Supabase settings
+#                 (anon key): all admin routes compile, and the admin sign-in gate
+#                 sends a visitor without a session to /?auth=required. No login
+#                 is attempted and nothing is written to Supabase.
+name: static-phase5-validate
+
+on:
+  push:
+    branches: [static-phase5-admin]
+    paths:
+      - frontend/**
+      - .github/workflows/static-phase5-validate.yml
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: static-phase5-validate
+  cancel-in-progress: true
+
+jobs:
+  public-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: static-phase5-admin
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Static export (no Supabase settings) and verification
+        working-directory: frontend
+        run: |
+          if env | grep -q SUPABASE; then echo "Supabase variables are set; refusing"; exit 1; fi
+          mkdir -p ../audit/static_phase5/reports
+          node scripts/static/export-build.mjs --out /tmp/export
+          node scripts/static/check-export.mjs --out /tmp/export --report ../audit/static_phase5/reports/export-check.json
+      - name: Serve the export
+        working-directory: frontend
+        run: |
+          (nohup node scripts/static/serve-static.mjs --dir /tmp/export --port 3003 > /tmp/static.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:3003/ && break; sleep 1; done
+      - name: HTTP checks, /admin must be the public 404
+        working-directory: frontend
+        run: node scripts/static/check-redirects.mjs --site http://localhost:3003 --admin 404 --out ../audit/static_phase5/reports/public-host.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Install Playwright (CI only)
+        working-directory: frontend
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Chromium checks on the public host
+        working-directory: frontend
+        run: node scripts/static/browser-checks.mjs --site http://localhost:3003 --out ../audit/static_phase5/reports/public-host-browser.json | tail -n 50 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-host-reports
+          path: audit/static_phase5/reports
+
+  private-admin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: static-phase5-admin
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Public Supabase config (anon, read-only)
+        working-directory: frontend
+        run: node scripts/research/supabase-public.mjs
+      - name: Build the full application (admin included) with Supabase settings
+        working-directory: frontend
+        run: |
+          npx next build | tee /tmp/build.txt
+          n=$(grep -cE '^(├|└|┌) ƒ /admin' /tmp/build.txt || true)
+          echo "admin routes compiled: $n" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$n" -ge 30
+      - name: Admin gate with the real Supabase project
+        working-directory: frontend
+        run: |
+          mkdir -p ../audit/static_phase5/reports
+          (nohup npx next start -p 3002 > /tmp/next.log 2>&1 &)
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3002/ && break; sleep 1; done
+          node scripts/static/check-redirects.mjs --site http://localhost:3002 --admin gate --out ../audit/static_phase5/reports/private-admin.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Admin sign-in starts Google sign-in on the real project (no login)
+        working-directory: frontend
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+          node -e '
+            const { chromium } = require("playwright");
+            (async () => {
+              const b = await chromium.launch(); const p = await b.newPage();
+              await p.goto("http://localhost:3002/admin/sign-in?next=/admin/research", { waitUntil: "networkidle" });
+              const [req] = await Promise.all([
+                p.waitForRequest((r) => r.url().includes("/auth/v1/authorize"), { timeout: 15000 }),
+                p.click("[data-testid=admin-sign-in-google]"),
+              ]);
+              const u = new URL(req.url());
+              const want = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname;
+              const ok = u.hostname === want && u.searchParams.get("provider") === "google"
+                && u.searchParams.get("redirect_to") === "http://localhost:3002/admin/auth/callback?next=%2Fadmin%2Fresearch";
+              console.log(`authorize on the project host: ${u.hostname === want}, provider: ${u.searchParams.get("provider")}, redirect_to: ${u.searchParams.get("redirect_to")}`);
+              await b.close(); process.exit(ok ? 0 : 1);
+            })();' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Server log
+        if: always()
+        run: tail -n 40 /tmp/next.log || true
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-admin-reports
+          path: audit/static_phase5/reports
+
+  commit-reports:
+    needs: [public-host, private-admin]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: static-phase5-admin
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/reports
+      - name: Commit reports to this branch
+        run: |
+          mkdir -p audit/static_phase5/reports
+          find /tmp/reports -name '*.json' -exec cp {} audit/static_phase5/reports/ \;
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit/static_phase5/reports
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data(phase5): admin isolation reports"
+          git pull --rebase origin static-phase5-admin
+          git push origin HEAD:static-phase5-admin

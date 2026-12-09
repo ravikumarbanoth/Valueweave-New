@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import RequestContentWidget from "@/components/RequestContentWidget";
+import { getStaticSettings } from "@/lib/settings";
 import { useLanguage } from "@/lib/language";
 
 export default function NoResultsGuide({ guidance, query, scopeLabel, mode = "empty" }) {
@@ -107,12 +107,14 @@ export default function NoResultsGuide({ guidance, query, scopeLabel, mode = "em
             {t("search.request_topic_desc", "Ask for it and we will look into it. This is how most of what is on ValueWeave got here.")}
           </p>
         </div>
-        <RequestContentWidget
-          defaultType="research"
-          prefillTitle={query}
-          buttonLabel={t("search.request_topic_btn", "Request this topic")}
-          compact
-        />
+        {/* Static site: no request form (it wrote to the database); the
+            public contact address instead. */}
+        <a
+          href={`mailto:${getStaticSettings()["contact.email"]}?subject=${encodeURIComponent(`Research request: ${query}`)}`}
+          className="btn-secondary text-sm whitespace-nowrap"
+        >
+          {t("search.request_topic_btn", "Request this topic")}
+        </a>
       </section>
 
       {planned.length > 0 && (

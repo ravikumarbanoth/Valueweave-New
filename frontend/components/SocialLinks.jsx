@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Youtube, Instagram } from "lucide-react";
-import { createClient } from "@/lib/supabase-browser";
+import { getStaticSettings } from "@/lib/settings";
 
 export const SOCIAL_URLS = {
   youtube:   "https://www.youtube.com/@valueweave",
@@ -21,7 +21,7 @@ export const SOCIAL_SETTING_KEYS = [
 ];
 
 /**
- * The live social URLs: the defaults above, overridden by platform_settings.
+ * The social URLs: the defaults above, overridden by the static site settings.
  *
  * Extracted from the SocialLinks body so the header can show the SAME YouTube
  * channel as the footer without a second copy of the URL or a second fetch
@@ -29,28 +29,17 @@ export const SOCIAL_SETTING_KEYS = [
  * caller is expected to render nothing for it.
  */
 export function useSocialUrls() {
-  const [urls, setUrls] = useState(SOCIAL_URLS);
-
-  useEffect(() => {
-    let live = true;
-    createClient()
-      .from("platform_settings")
-      .select("key,value")
-      .in("key", SOCIAL_SETTING_KEYS)
-      .then(({ data }) => {
-        if (!live) return;
-        const map = Object.fromEntries((data || []).map((row) => [row.key, row.value]));
-        setUrls({
-          youtube: map["social.youtube"] || SOCIAL_URLS.youtube,
-          instagram: map["social.instagram"] || SOCIAL_URLS.instagram,
-          x: map["social.x"] || SOCIAL_URLS.x,
-          whatsapp: map["social.whatsapp"] || SOCIAL_URLS.whatsapp,
-        });
-      });
-    return () => { live = false; };
+  // Static: content/site/settings.json, read at build. An empty setting falls
+  // back to the default above, exactly as the database version did.
+  return useMemo(() => {
+    const map = getStaticSettings();
+    return {
+      youtube: map["social.youtube"] || SOCIAL_URLS.youtube,
+      instagram: map["social.instagram"] || SOCIAL_URLS.instagram,
+      x: map["social.x"] || SOCIAL_URLS.x,
+      whatsapp: map["social.whatsapp"] || SOCIAL_URLS.whatsapp,
+    };
   }, []);
-
-  return urls;
 }
 
 // Lucide (already in the project) ships Youtube + Instagram in v0.453.0. It has

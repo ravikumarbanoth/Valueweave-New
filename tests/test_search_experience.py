@@ -279,7 +279,13 @@ class SearchWiringTest(unittest.TestCase):
     def test_a_failed_index_fetch_is_not_cached(self):
         """One cold start would otherwise leave search empty for the whole
         process life, with no error anywhere."""
-        self.assertIn("searchIndexPromise = null;", self.lib.split("async function searchIndex")[1])
+        # Static site (Phase 2): the server index is read from files and cannot
+        # fail transiently; the browser loader (KnowledgeSearch) fetches
+        # /search-index.json and must not cache a failed fetch.
+        # Phase 3: both search boxes share lib/search/browser.js.
+        loader = (FE / "lib" / "search" / "browser.js").read_text(encoding="utf-8")
+        self.assertIn("rawPromise = null; // never cache a failure", loader)
+        self.assertIn(".catch(", loader)
 
     def test_the_ui_explains_a_non_obvious_match(self):
         """"Power Distribution Technician" for "electrician" looks like a bug

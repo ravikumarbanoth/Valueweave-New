@@ -1,0 +1,159 @@
+{
+  "site": "http://localhost:3003",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/research",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/research/battery-recycling-business-india",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/research/pmmy-mudra-loan-telugu",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/knowledge",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/knowledge?type=scheme",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/districts/warangal",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/ideas/soil-testing-micro-lab",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/schemes/pradhan-mantri-mudra-yojana",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "console": [],
+      "errors": [],
+      "failed": [],
+      "bad": [],
+      "aborted_prefetches": 0
+    }
+  ],
+  "search": {
+    "header": {
+      "query": "pmegp",
+      "suggestions": 8,
+      "landed_on": "/knowledge?q=pmegp",
+      "result_links": 24
+    },
+    "knowledge": {
+      "query": "solar",
+      "result_links": 12
+    }
+  },
+  "discover": {
+    "questions_answered": 24,
+    "result_heading": "Innovator",
+    "onward_links": 5
+  },
+  "mobile": {
+    "device": "iPhone 13",
+    "menu_items": [
+      "Research",
+      "Districts",
+      "Business Ideas",
+      "Schemes & Support",
+      "Skills & Careers",
+      "Readiness",
+      "Knowledge",
+      "Take the assessment →"
+    ],
+    "missing": [],
+    "assessment_button": true,
+    "menu_navigates": true,
+    "sideways_scroll": {}
+  },
+  "third_party_hosts": {
+    "mmcm.in": 1,
+    "content.jdmagicbox.com": 1
+  },
+  "violations": [],
+  "supabase_requests_blocked": 0,
+  "summary": {
+    "pages": 12,
+    "pages_ok": 12,
+    "supabase_requests": 0,
+    "violations": 0
+  }
+}

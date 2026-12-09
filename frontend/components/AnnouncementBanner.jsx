@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase-browser";
+import { getStaticSettings } from "@/lib/settings";
+import ANNOUNCEMENTS from "@/content/site/announcements.json";
 import { X, Megaphone } from "lucide-react";
 
 const PRIORITY_COLORS = {
@@ -14,49 +15,40 @@ export default function AnnouncementBanner() {
   const [announcements, setAnnouncements] = useState([]);
   const [dismissed, setDismissed] = useState(new Set());
 
+  // Static: settings (maintenance / announcement switches) and
+  // content/site/announcements.json, both read at build. The same rules as the
+  // database version: settings banners first, then up to three announcements
+  // by priority, skipping ones dismissed this session.
   useEffect(() => {
-    const sb = createClient();
-
-    sb.from("platform_settings")
-      .select("key,value")
-      .in("key", ["maintenance.enabled", "maintenance.text", "announcement.enabled", "announcement.text"])
-      .then(({ data }) => {
-        const map = Object.fromEntries((data || []).map((row) => [row.key, row.value]));
-        const settingsAnnouncements = [];
-        if (map["maintenance.enabled"] === true) {
-          settingsAnnouncements.push({
-            id: "platform-maintenance",
-            title: "Maintenance Mode",
-            message: map["maintenance.text"] || "Some features may be temporarily unavailable.",
-            priority: "high",
-          });
-        }
-        if (map["announcement.enabled"] === true && map["announcement.text"]) {
-          settingsAnnouncements.push({
-            id: "platform-announcement",
-            title: "Important Announcement",
-            message: map["announcement.text"],
-            priority: "normal",
-          });
-        }
-        if (settingsAnnouncements.length) setAnnouncements((prev) => [...settingsAnnouncements, ...prev]);
+    const map = getStaticSettings();
+    const settingsAnnouncements = [];
+    if (map["maintenance.enabled"] === true) {
+      settingsAnnouncements.push({
+        id: "platform-maintenance",
+        title: "Maintenance Mode",
+        message: map["maintenance.text"] || "Some features may be temporarily unavailable.",
+        priority: "high",
       });
-
-    sb.from("announcements")
-      .select("id,title,message,link,link_label,priority")
-      .eq("is_active", true)
-      .order("priority", { ascending: false })
-      .limit(3)
-      .then(({ data }) => {
-        if (!data?.length) return;
-        const already = new Set(
-          data.map((a) => a.id).filter((id) => {
-            try { return sessionStorage.getItem(`vw_banner_${id}`) === "1"; } catch { return false; }
-          })
-        );
-        setDismissed(already);
-        setAnnouncements((prev) => [...prev, ...data]);
+    }
+    if (map["announcement.enabled"] === true && map["announcement.text"]) {
+      settingsAnnouncements.push({
+        id: "platform-announcement",
+        title: "Important Announcement",
+        message: map["announcement.text"],
+        priority: "normal",
       });
+    }
+    const order = { high: 3, normal: 2, low: 1 };
+    const listed = [...(ANNOUNCEMENTS.announcements || [])]
+      .sort((a, b) => (order[b.priority] || 0) - (order[a.priority] || 0))
+      .slice(0, 3);
+    const already = new Set(
+      listed.map((a) => a.id).filter((id) => {
+        try { return sessionStorage.getItem(`vw_banner_${id}`) === "1"; } catch { return false; }
+      })
+    );
+    setDismissed(already);
+    if (settingsAnnouncements.length || listed.length) setAnnouncements([...settingsAnnouncements, ...listed]);
   }, []);
 
   function dismiss(id) {

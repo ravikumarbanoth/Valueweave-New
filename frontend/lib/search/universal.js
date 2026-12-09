@@ -29,31 +29,32 @@
 // is under a millisecond. Nothing about this adds a query per keystroke — that
 // was the point of the in-memory ranker in the first place.
 
-import { rankEntities, relatedSearches, matchTerm, editDistance } from "@/lib/knowledge-search.js";
-import { resolveQuery, describeResolution, phoneticKey, normalise } from "./multilingual.js";
-import { knowledgeIndex, hrefFor } from "@/lib/knowledge.js";
-import { GROUPS, GROUP_LABEL, groupOf, kindLabel, loadRegisteredDocuments,
-         PLANNED_SOURCES } from "./registry.js";
+import { knowledgeIndex } from "@/lib/knowledge.js";
+import { loadRegisteredDocuments, PLANNED_SOURCES } from "./registry.js";
 import ENTITY_ALIASES from "./vocabulary/entity_aliases.js";
+import {
+  MIN_QUERY, buildIndex, rankIndex, groupResults, searchGroupedIn, suggestIn, didYouMean, guidanceIn,
+  GROUPS, GROUP_LABEL, groupOf, kindLabel,
+} from "./core.js";
 
-export { GROUPS, GROUP_LABEL, groupOf, kindLabel, PLANNED_SOURCES };
+// Phase 3 (static site): the ranking, grouping, suggestion and guidance logic
+// moved to ./core.js unchanged, as pure functions over an index, so the browser
+// runs the same code over /search-index.json. This module keeps the server API:
+// the same exports, building the index from the static knowledge files and the
+// research articles.
 
-//: Two characters, matching searchKnowledge's own floor. Below it the ranker
-//: returns nothing, so anything less is a spinner with no answer behind it.
-export const MIN_QUERY = 2;
+export { MIN_QUERY, groupResults, didYouMean, GROUPS, GROUP_LABEL, groupOf, kindLabel, PLANNED_SOURCES };
 
 let indexPromise = null;
 
-/**
- * Every searchable document, from every live source.
- *
- * Cached for the life of the process and NOT cached when empty — the same rule
- * searchIndex() learned the hard way. A cold start or a paused project would
- * otherwise leave search permanently blank with no error anywhere.
- */
+/** Every searchable document, from every live source. Not cached when empty. */
 export async function universalIndex() {
   if (!indexPromise) {
-    indexPromise = build().then((docs) => {
+    indexPromise = (async () => buildIndex({
+      knowledge: await knowledgeIndex(),
+      aliases: ENTITY_ALIASES,
+      documents: await loadRegisteredDocuments(),
+    }))().then((docs) => {
       if (!docs.length) indexPromise = null;
       return docs;
     });
@@ -61,234 +62,24 @@ export async function universalIndex() {
   return indexPromise;
 }
 
-async function build() {
-  const [entities, registered] = await Promise.all([
-    knowledgeIndex(),
-    loadRegisteredDocuments(),
-  ]);
-
-  const knowledge = (entities || []).map((entity) => {
-    const aliases = ENTITY_ALIASES[entity.global_entity_id];
-    return aliases ? { ...entity, _aliases: aliases, _href: hrefFor(entity) }
-                   : { ...entity, _href: hrefFor(entity) };
-  });
-
-  return [...knowledge, ...registered];
-}
-
 /** Drop the cache. Only for tests — a process should build this once. */
 export function resetUniversalIndex() {
   indexPromise = null;
 }
 
-/**
- * Rank everything against a query.
- *
- * `boost` is passed straight through to rankEntities — the personalisation
- * seam described there. Nothing supplies one today.
- */
 export async function universalSearch(query, { limit = 40, entityType, boost } = {}) {
-  const q = String(query || "").trim();
-  if (q.length < MIN_QUERY) return [];
-  const index = await universalIndex();
-  if (!index.length) return [];
-  return rankEntities(index, q, { limit, entityType, boost });
+  return rankIndex(await universalIndex(), query, { limit, entityType, boost });
 }
 
-/**
- * The same results, arranged the way a reader reads them.
- *
- * A flat list of twenty-four rows mixing districts, skills, schemes and
- * articles asks the reader to do the sorting. Nine labelled sections in a
- * fixed order lets them jump: someone who wanted a scheme reads one heading
- * and stops.
- *
- * Order between groups follows the best result in each, not the fixed list —
- * a search for "Medak" must lead with Places, and a search for "PMEGP" with
- * Government support, and no static ordering can be right for both. The fixed
- * order in registry.js breaks ties, so two groups whose best hit is equally
- * good appear in the same order every time.
- */
-export function groupResults(rows, { perGroup = 6 } = {}) {
-  const buckets = new Map();
-  for (const row of rows || []) {
-    const id = groupOf(row.entity_type);
-    if (!buckets.has(id)) buckets.set(id, []);
-    buckets.get(id).push(row);
-  }
-
-  const rank = Object.fromEntries(GROUPS.map((g, i) => [g.id, i]));
-  return [...buckets.entries()]
-    .map(([id, items]) => ({
-      id,
-      label: GROUP_LABEL[id] || id,
-      total: items.length,
-      items: items.slice(0, perGroup),
-      best: items[0]?._score || 0,
-    }))
-    .sort((a, b) => b.best - a.best || (rank[a.id] ?? 99) - (rank[b.id] ?? 99));
-}
-
-/** Search, then group. What the results page calls. */
 export async function searchGrouped(query, { limit = 60, perGroup = 6, boost } = {}) {
-  const rows = await universalSearch(query, { limit, boost });
-  return { rows, groups: groupResults(rows, { perGroup }) };
+  return searchGroupedIn(await universalIndex(), query, { limit, perGroup, boost });
 }
 
-// ─── Live suggestions ───────────────────────────────────────────────────────
-
-//: A suggestion list is read at a glance while someone is still typing. Eight
-//: rows is about a phone screen; more is a wall that hides the Search button.
-const SUGGEST_LIMIT = 8;
-
-/**
- * What to show under the box after two characters.
- *
- * Deliberately not the same as the results page. A results page answers the
- * question; a suggestion list helps the reader finish asking it, so it is
- * short, it is grouped only enough to be scannable, and it carries the
- * highlight offsets the UI needs rather than making the client re-derive them.
- */
-export async function suggest(query, { limit = SUGGEST_LIMIT, boost } = {}) {
-  const q = String(query || "").trim();
-  const resolution = resolveQuery(q);
-  const ranked = await universalSearch(q, { limit, boost });
-
-  // Ordered by score WITHIN a group, and the groups themselves by their best
-  // hit. Ranking flat and printing a heading whenever the group changes gave
-  // "Business opportunities / Skills / Business opportunities" down one panel
-  // — three headings for two categories, which reads as a rendering fault and
-  // makes the list harder to scan than no headings at all.
-  const rows = groupResults(ranked, { perGroup: limit }).flatMap((g) => g.items);
-
-  return {
-    query: q,
-    // "Showing results for …" when we translated something the reader cannot
-    // see us translating. Null for a plain English query.
-    resolved: describeResolution(resolution),
-    items: rows.map((row) => ({
-      id: row.global_entity_id,
-      name: row.canonical_name,
-      href: row._href || hrefFor(row),
-      group: groupOf(row.entity_type),
-      groupLabel: GROUP_LABEL[groupOf(row.entity_type)] || "",
-      kind: kindLabel(row.entity_type),
-      via: row._via || null,
-      match: row._match,
-    })),
-  };
-}
-
-// ─── When there is nothing ──────────────────────────────────────────────────
-
-//: Close enough to be worth offering as a correction. Three edits on a long
-//: word is generous; on a short one it would suggest a different word
-//: entirely, which is why the budget scales.
-function correctionBudget(term) {
-  if (term.length <= 4) return 0;
-  if (term.length <= 7) return 1;
-  return 2;
-}
-
-/**
- * "Did you mean …" — names from the corpus that are nearly what was typed.
- *
- * Two ways in, because they catch different mistakes. Edit distance catches a
- * slip of the finger; the phonetic key catches somebody spelling by ear, which
- * on this platform is the more common of the two and the one no typo budget
- * can reach.
- *
- * Only names we hold, so following a suggestion can never land on a second
- * empty page — the rule Phase 4 set for every empty state.
- */
-export function didYouMean(index, query, { limit = 4 } = {}) {
-  const q = normalise(query);
-  if (q.length < 3) return [];
-  const key = phoneticKey(q);
-  const scored = [];
-
-  for (const doc of index || []) {
-    const name = doc.canonical_name;
-    if (!name) continue;
-    const words = normalise(name).split(" ");
-    let best = null;
-
-    for (const word of words) {
-      if (word.length < 3) continue;
-      const budget = Math.min(correctionBudget(q), correctionBudget(word));
-      if (budget > 0) {
-        const distance = editDistance(q, word, budget);
-        if (distance <= budget) best = Math.min(best ?? 9, distance);
-      }
-      if (key && phoneticKey(word) === key) best = Math.min(best ?? 9, 0.5);
-    }
-    if (best !== null) scored.push({ doc, distance: best });
-  }
-
-  scored.sort((a, b) => a.distance - b.distance ||
-                        a.doc.canonical_name.length - b.doc.canonical_name.length);
-
-  const seen = new Set();
-  const out = [];
-  for (const { doc } of scored) {
-    const name = doc.canonical_name;
-    if (seen.has(name.toLowerCase())) continue;
-    seen.add(name.toLowerCase());
-    out.push({ id: doc.global_entity_id, name,
-               href: doc._href || hrefFor(doc), kind: kindLabel(doc.entity_type) });
-    if (out.length >= limit) break;
-  }
-  return out;
-}
-
-/**
- * Something to read when the query itself found nothing.
- *
- * The rule this follows is the one from Phase 4, and the question behind it is
- * the one the brief asks: if a mentor were sitting here, what would they say
- * next? Not "no results". They would say "we do not have that — here is what
- * we do have near it, and here is how to ask us for it".
- *
- * Everything offered is checked against the index first. A suggestion that
- * leads to another empty page is a second dead end and worse than silence.
- */
-export async function guidance(query, { perGroup = 3, groups = 4, exclude = [] } = {}) {
+export async function suggest(query, { limit, boost } = {}) {
   const index = await universalIndex();
-  const q = String(query || "").trim();
-  // Whatever the page is already showing. Offering "Cattle Dung and Farm
-  // Waste" as a RELATED result directly under the one result, which was that
-  // same row, is the page arguing with itself.
-  const shown = new Set(exclude);
+  return suggestIn(index, query, limit ? { limit, boost } : { boost });
+}
 
-  // The terms the query expanded into that actually find something. This is
-  // the existing relatedSearches, which was written for exactly this and had
-  // one caller.
-  const terms = relatedSearches(index, q, { limit: 8 });
-
-  // Everything those terms reach, grouped. Not "related to the query" in the
-  // abstract — related through a term we can name, so each section can say
-  // which word it came from.
-  const reached = new Map();
-  for (const term of terms) {
-    for (const doc of index) {
-      if (reached.has(doc.global_entity_id) || shown.has(doc.global_entity_id)) continue;
-      if (!matchTerm(normalise(term), doc.canonical_name)) continue;
-      reached.set(doc.global_entity_id, { ...doc, _via: term, _score: 1 });
-    }
-  }
-
-  const related = groupResults([...reached.values()], { perGroup })
-    .slice(0, groups)
-    .filter((group) => group.items.length > 0);
-
-  return {
-    query: q,
-    resolved: describeResolution(resolveQuery(q)),
-    didYouMean: didYouMean(index, q).filter((hit) => !shown.has(hit.id)),
-    terms,
-    related,
-    // Named so the page can say "mentors are coming" rather than showing a
-    // reader nothing and letting them conclude the platform is empty.
-    planned: PLANNED_SOURCES.map((s) => s.label),
-  };
+export async function guidance(query, options = {}) {
+  return guidanceIn(await universalIndex(), query, options);
 }

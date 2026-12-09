@@ -156,7 +156,7 @@ class DeveloperLanguageTest(unittest.TestCase):
 
     def test_source_labels_name_a_subject_not_a_directory(self):
         """"Package006 · Skills & Training" told a student nothing."""
-        src = read(FE / "lib" / "knowledge.js")
+        src = read(FE / "lib" / "knowledge-shared.js")
         block = src[src.index("export const PACKAGE_LABELS"):]
         block = block[:block.index("};")]
         # The KEYS are the identifiers and have to stay — they are what the
@@ -263,14 +263,15 @@ class HumanLanguageTest(unittest.TestCase):
         self.present("Where this leads next", src, rel(path))
 
     def test_the_two_score_tooltips_explain_the_difference_in_plain_words(self):
-        """A match score and a source score are different things and looked alike."""
+        """A match score and a source score are different things and looked alike.
+
+        The score card left with the profile page (static Phase 4); the
+        knowledge card keeps its plain-words tooltip.
+        """
         card = COMPONENTS / "knowledge" / "KnowledgeCard.jsx"
         self.present("This is about you", code(card), rel(card))
         self.absent("Separate from source confidence", code(card), rel(card))
-        score = COMPONENTS / "knowledge" / "ScoreCard.jsx"
-        self.present("The weakest source behind this number", code(score), rel(score))
-        # "rows" is the database's word for a fact.
-        self.absent("among the rows behind", code(score), rel(score))
+        self.assertFalse((COMPONENTS / "knowledge" / "ScoreCard.jsx").exists())
 
     def test_the_ai_page_says_what_exists_rather_than_what_is_reserved(self):
         """The page's whole purpose is not overclaiming. It must still be readable."""
@@ -347,10 +348,10 @@ class TrustWithoutFearTest(unittest.TestCase):
     def test_every_surface_that_carried_the_old_notice_carries_the_new_one(self):
         """Six call sites. A rename that drops one is a silent regression."""
         surfaces = [
-            APP / "knowledge" / "page.js",
-            APP / "dashboard" / "page.js",
+            APP / "knowledge" / "KnowledgeExplorer.jsx",
+            # The dashboard and IntelligencePanel were retired with the
+            # signed-in pages in static Phase 4.
             APP / "knowledge" / "[type]" / "[slug]" / "page.js",
-            COMPONENTS / "knowledge" / "IntelligencePanel.jsx",
             COMPONENTS / "knowledge" / "DistrictIntelligencePanel.jsx",
             COMPONENTS / "knowledge" / "BusinessKnowledgeSection.jsx",
         ]
@@ -383,7 +384,9 @@ class TrustWithoutFearTest(unittest.TestCase):
                          "the number belongs in the tooltip, not on the chip")
         self.assertIn("data-confidence", src, "the number must stay machine-readable")
         # And the bands themselves must read as source descriptions.
-        intel = code(FE / "lib" / "intelligence.js")
+        # Moved to lib/confidence.js (pure) so the badge does not pull the
+        # Supabase client into the browser; lib/intelligence.js re-exports it.
+        intel = code(FE / "lib" / "confidence.js")
         block = intel[intel.index("export function confidenceBand"):]
         block = block[:block.index("\n}")]
         labels = re.findall(r'label:\s*"([^"]+)"', block)
@@ -483,30 +486,33 @@ class LegacyRouteTest(unittest.TestCase):
                          "link opportunities to /opportunities/<id>")
 
     def test_the_landing_page_links_to_the_real_detail_route(self):
-        # The card that renders is in the client component. This test used to
-        # read HomeFeaturedOpportunities.jsx, which held a second copy of the
-        # card that was never rendered — so it was checking a link no visitor
-        # could click. That copy has been removed.
-        src = code(COMPONENTS / "HomeFeaturedOpportunitiesClient.jsx")
-        self.assertIn("/opportunities/${opp.id}", src)
+        """The landing page's opportunity cards left with the marketplace
+        (static Phases 3-4); the curated idea cards link to real idea pages."""
+        src = code(COMPONENTS / "HomeFeaturedIdeas.jsx")
+        self.assertIn("/ideas/${", src)
 
     def test_the_legacy_url_still_redirects(self):
-        """The bad link was live long enough to have been shared."""
+        """The bad link was live long enough to have been shared.
+
+        Static Phase 4 retired the opportunity pages it pointed at, so
+        `/explore/<id>` is now a retired pattern answered by the static
+        not-found page (HTTP 404), and `/explore` itself — which the old `:id*`
+        bug used to capture — is its own exact 301 to /ideas. No pattern rules
+        remain in next.config.js: the redirect table is exact paths only.
+        """
+        from tests.static_site import REDIRECTS, RETIRED
         src = read(FE / "next.config.js")
-        self.assertIn("redirects", src)
-        # `:id+`, not `:id*`. The star modifier matches zero segments too, so it
-        # redirected `/explore` — the working marketplace page — to
-        # `/opportunities`. Asserting the exact modifier is the only way this
-        # stays fixed; both spellings look right in a diff.
-        self.assertIn("/explore/:id+", src)
-        self.assertIn("/opportunities/:id+", src)
-        self.assertNotIn("/explore/:id*", src,
-                         "the star modifier also captures /explore itself")
-        self.assertIn("permanent: true", src)
+        self.assertIn("redirects()", src)
+        self.assertIn("statusCode: r.status", src)
+        self.assertNotIn("/explore/:id", src)
+        self.assertIn("/explore/:id+", RETIRED)
+        self.assertEqual(REDIRECTS["/explore"], "/ideas")
+        self.assertFalse(any(":" in k for k in REDIRECTS), "redirects are exact paths")
 
     def test_the_destination_route_exists(self):
-        self.assertTrue((APP / "opportunities" / "[id]" / "page.js").exists())
-
+        """Retired with posted opportunities (static Phase 4)."""
+        from tests.static_site import assert_retired
+        assert_retired(self, "opportunities", "/opportunities/:id")
 
 # ═══════════════════════════════════════════════ 3. the snapshot rename
 class SnapshotPanelTest(unittest.TestCase):
@@ -530,10 +536,10 @@ class SnapshotPanelTest(unittest.TestCase):
         self.assertEqual(offenders, [])
 
     def test_the_opportunity_pages_say_opportunity_snapshot(self):
-        for page in ("app/opportunities/[id]/page.js",
-                     "app/opportunities/[id]/OpportunityDetailClient.jsx"):
-            with self.subTest(page=page):
-                self.assertIn('title="Opportunity Snapshot"', read(FE / page))
+        """The opportunity pages were retired in static Phase 4; the district
+        pages that kept the snapshot use the renamed panel."""
+        self.assertFalse((APP / "opportunities").exists())
+        self.assertIn('title="District Snapshot"', read(FE / "app/districts/[slug]/page.js"))
 
     def test_the_machine_readable_markup_survives(self):
         """The rename was for humans. Answer engines still get their attributes."""
@@ -547,21 +553,18 @@ class RecommendationMessagingTest(unittest.TestCase):
     """The brief: never show "Personalised recommendations are not switched on"."""
 
     def test_the_dashboard_hides_the_block_when_we_cannot_serve_it(self):
-        """NOT_DEPLOYED is ours to fix and the user can do nothing about it.
-
-        An empty panel explaining our infrastructure is worse than no panel: it
-        occupies the most valuable space on the dashboard to say "not our best
-        day". So the whole block is hidden and the opportunity feed moves up.
-        """
-        src = code(APP / "dashboard" / "page.js")
-        self.assertIn('intel.reason === "NOT_COMPUTED"', src)
-        self.assertRegex(src, r"intel\.available\s*\|\|\s*intel\.reason")
+        """Retired with the signed-in dashboard (static Phase 4): no page can
+        show "not switched on" because no page asks for personal data."""
+        from tests.static_site import assert_retired
+        assert_retired(self, "dashboard", "/dashboard")
 
     def test_the_computable_case_offers_the_button_that_fixes_it(self):
-        """NOT_COMPUTED is theirs to fix, so it gets a way to fix it."""
-        src = read(APP / "dashboard" / "page.js")
-        self.assertIn('href="/onboarding"', src)
-        self.assertIn("Complete your profile", src)
+        """There is no profile to complete any more (static Phase 4); the
+        assessment is the one place a reader describes themselves, with no
+        account."""
+        from tests.static_site import REDIRECTS
+        self.assertEqual(REDIRECTS["/get-started"], "/discover")
+        self.assertTrue((APP / "discover" / "page.js").exists())
 
     def test_the_state_messages_speak_to_a_person(self):
         src = code(FE / "lib" / "intelligence.js")
@@ -578,7 +581,8 @@ class RecommendationMessagingTest(unittest.TestCase):
 class DistrictMessagingTest(unittest.TestCase):
     """Both district routes exposed the matching mechanism when it missed."""
 
-    ROUTES = ["app/district/[slug]/page.js", "app/districts/[slug]/page.js"]
+    # Static Phase 4 consolidated /district/<slug> into /districts/<slug>.
+    ROUTES = ["app/districts/[slug]/page.js"]
 
     def test_neither_route_mentions_how_we_match_names(self):
         for route in self.ROUTES:
@@ -610,10 +614,11 @@ class StudentFirstTest(unittest.TestCase):
     """
 
     PAGES = {
-        "app/knowledge/page.js": ["district", "skill", "business", "scheme"],
+        "app/knowledge/explorer-shared.jsx": ["district", "skill", "business", "scheme"],
         "app/readiness/components/ReadinessSections.jsx": ["skill"],
         "app/manufacturing/components/ManufacturingSections.jsx": ["business"],
-        "app/network/components/NetworkSections.jsx": ["collaborator"],
+        # /network (collaborators) redirects to /resources since static Phase 4.
+        "app/resources/page.js": ["training", "lender"],
         "components/HomeFeatureGrid.jsx": ["district", "skill", "business", "scheme"],
         "components/platform/KnowledgeSearch.jsx": ["district", "skill", "business", "scheme"],
     }
@@ -637,7 +642,7 @@ class StudentFirstTest(unittest.TestCase):
         # The explorer box is LiveSearch now and its placeholder arrives as a
         # prop. Still an example, still naming the four kinds of thing behind
         # it, so the wording is asserted where it is actually written.
-        explorer = read(APP / "knowledge" / "page.js")
+        explorer = read(APP / "knowledge" / "explorer-shared.jsx")
         self.assertIn("A district, a skill, a scheme, a business idea", explorer)
 
 

@@ -34,8 +34,9 @@
 // tier of equally-good matches. A student who searches "turmeric" still gets
 // turmeric. See `boostFor` for why that is arithmetic and not a promise.
 
-import { AUDIENCES, AUDIENCE_BY_SLUG } from "@/lib/audiences";
-import { TYPE_BY_URL } from "@/lib/knowledge";
+// Relative imports: tests and scripts load this module in plain node.
+import { AUDIENCES, AUDIENCE_BY_SLUG } from "./audiences.js";
+import { TYPE_BY_URL } from "./knowledge-shared.js";
 
 //: Namespaced like the existing `vw_intent` that `/get-started` writes, so
 //: everything this origin stores is greppable by one prefix.

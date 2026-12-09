@@ -1,11 +1,18 @@
-import AppNavbar from "@/components/AppNavbar";
+import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityList from "@/components/kg/PublicEntityList";
-import { getKgEntities } from "@/lib/knowledge-graph";
+import { getKgEntities } from "@/lib/cms-static";
 import { withGraphFallback, rowHref } from "@/lib/kg-fallback";
 import GraphSourceNote from "@/components/knowledge/GraphSourceNote";
 
-export const revalidate = 300;
-export const metadata = { title: "Resources | ValueWeave", description: "Find entrepreneurship resources including land, machinery, mentors, suppliers, investors, and training centers." };
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
+export const metadata = buildBaseMetadata({
+  title: "Resources | ValueWeave",
+  description: "Training centres, institutions, lenders and support programmes that help small businesses and skilled workers in Telangana and Andhra Pradesh.",
+  alternates: { canonical: `${BASE_URL}/resources` },
+});
 
 // Backed by the researched graph, which holds 112 training providers, banks and
 // institutions. Until now this page read only the hand-filled CMS table, which
@@ -18,7 +25,7 @@ export default async function ResourcesPage() {
   const { items, source } = await withGraphFallback("resources", cms);
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <GraphSourceNote source={source} kind="resources" browseHref="/knowledge?type=provider" />
       <PublicEntityList
         title="Resource Directory"

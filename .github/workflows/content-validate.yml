@@ -1,0 +1,67 @@
+# Content validation for every pull request (and pushes to the static branch).
+# Nothing malformed, unlinked, personal or secret can reach main:
+#   - research: front matter, MDX compilation, the article manifest, links
+#     between articles;
+#   - static content, reviewed contact details (any unreviewed email/phone/ID
+#     number fails), secrets (JWTs, service-role, Supabase URLs, private keys);
+#   - admin/public separation (no public page can import Supabase or admin code);
+#   - the full static build with NO Supabase settings and its checks: every page
+#     prerendered, redirects one hop, sitemap + canonical + Open Graph, every
+#     internal link reaches a page, no secret or unreviewed contact in the output;
+#   - the static export, built with deliberately planted Supabase credentials in
+#     the environment, which must appear nowhere in the output, with no admin
+#     code and no Supabase client code.
+name: content-validate
+
+on:
+  pull_request:
+    paths:
+      - frontend/**
+      - governance/vocabulary/**
+      - .github/workflows/content-validate.yml
+  push:
+    branches: [main]
+    paths:
+      - frontend/**
+      - .github/workflows/content-validate.yml
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: content-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Build with no Supabase settings (all validations and checks)
+        working-directory: frontend
+        run: |
+          if env | grep -q SUPABASE; then echo "Supabase variables are set; refusing"; exit 1; fi
+          npm run build
+
+      - name: Static export with planted credentials, and its verification
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://sentinelprojectrefxx.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsInJlZiI6InNlbnRpbmVsIn0.c2VudGluZWwtc2lnbmF0dXJl
+        run: |
+          node scripts/static/export-build.mjs --out /tmp/export
+          node scripts/static/check-export.mjs --out /tmp/export \
+            --sentinel "$NEXT_PUBLIC_SUPABASE_URL" --sentinel "$NEXT_PUBLIC_SUPABASE_ANON_KEY" --sentinel sentinelprojectrefxx

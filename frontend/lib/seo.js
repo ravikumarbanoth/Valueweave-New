@@ -9,7 +9,7 @@ const ORG_JSON_LD = {
   url: BASE_URL,
   logo: `${BASE_URL}/logo.png`,
   description:
-    "ValueWeave is a Bharat-focused collaboration and opportunity discovery platform for research, district intelligence, business ideas, collaborators, and local opportunities.",
+    "ValueWeave is a Bharat-focused research platform for district intelligence, business ideas, MSMEs, skills, government schemes and local opportunities.",
   sameAs: [
     "https://www.youtube.com/@valueweave",
     "https://www.instagram.com/valueweave",
@@ -19,19 +19,42 @@ const ORG_JSON_LD = {
 };
 
 // ── Base metadata ──
+// The default share image (public/og-image.png, 1200×630).
+export const OG_IMAGE = { url: `${BASE_URL}/og-image.png`, width: 1200, height: 630, alt: "ValueWeave — Research. Learn. Build. Grow." };
+const DEFAULT_DESCRIPTION =
+  "Research local business ideas, MSMEs, skills and schemes, and explore district-level opportunities across Telangana and Andhra Pradesh.";
+
+// Page metadata with the site defaults. A page's canonical URL is also its
+// og:url, and its title and description are its Open Graph title and
+// description unless the page gives its own (Next replaces, rather than merges,
+// a parent's openGraph, so each page must carry the full set).
 export function buildBaseMetadata(overrides = {}) {
+  const { openGraph = {}, twitter = {}, ...rest } = overrides;
+  const canonical = rest.alternates?.canonical;
+  const title = typeof rest.title === "string" ? rest.title : undefined;
+  const description = rest.description || DEFAULT_DESCRIPTION;
   return {
     metadataBase: new URL(BASE_URL),
-    description:
-      "Discover local business ideas, find collaborators, and explore district-level opportunities across Telangana and Andhra Pradesh.",
+    description,
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+    ...rest,
     openGraph: {
       siteName: "ValueWeave",
       type: "website",
       locale: "en_IN",
+      ...(title ? { title } : {}),
+      description,
+      ...(canonical ? { url: canonical } : {}),
+      images: [OG_IMAGE],
+      ...openGraph,
     },
-    twitter: { card: "summary_large_image" },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-    ...overrides,
+    twitter: {
+      card: "summary_large_image",
+      ...(title ? { title } : {}),
+      description,
+      images: [OG_IMAGE.url],
+      ...twitter,
+    },
   };
 }
 
@@ -63,14 +86,9 @@ export function buildArticleMetadata(article) {
 // ── District page metadata ──
 export function buildDistrictMetadata(district) {
   const title = `Business Opportunities in ${district.name}, ${district.state}`;
-  const description = `Explore top business ideas, emerging sectors, government schemes, and collaborator opportunities in ${district.name} district.`;
-  const url = `${BASE_URL}/district/${district.slug}`;
-  return buildBaseMetadata({
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { siteName: "ValueWeave", title, description, url, type: "website" },
-  });
+  const description = `Explore top business ideas, emerging sectors, government schemes, skills and research for ${district.name} district.`;
+  const url = `${BASE_URL}/districts/${district.slug}`;
+  return buildBaseMetadata({ title, description, alternates: { canonical: url } });
 }
 
 // ── JSON-LD generators ──
@@ -84,7 +102,8 @@ export function websiteJsonLd() {
     publisher: ORG_JSON_LD,
     potentialAction: {
       "@type": "SearchAction",
-      target: `${BASE_URL}/search?q={search_term_string}`,
+      // Site search is the knowledge explorer (/search never existed).
+      target: `${BASE_URL}/knowledge?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
@@ -98,7 +117,7 @@ export function webApplicationJsonLd() {
     url: BASE_URL,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    description: "Discover business ideas, district intelligence, research, opportunities, and collaborators on ValueWeave.",
+    description: "Research, district intelligence, business ideas, MSMEs, skills and schemes on ValueWeave.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
     publisher: ORG_JSON_LD,
   };
@@ -164,7 +183,7 @@ export function localBusinessJsonLd(district) {
       addressRegion: district.state,
       addressCountry: "IN",
     },
-    url: `${BASE_URL}/district/${district.slug}`,
+    url: `${BASE_URL}/districts/${district.slug}`,
   };
 }
 

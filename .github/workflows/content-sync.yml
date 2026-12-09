@@ -1,0 +1,107 @@
+# Publishing: Supabase admin → Git, by pull request. READ-ONLY against Supabase.
+#
+# Run it from the Actions tab ("Run workflow") after approving content in
+# /admin. It exports what an anonymous visitor may read — research articles
+# with status = 'published' and published CMS overrides — into
+# frontend/content/, validates everything with the full static build (no
+# Supabase settings), and opens a pull request with the changes. Nothing
+# reaches the public site until a person merges that pull request.
+#
+# Tick "dry_run" to only report what would change (no branch, no pull request).
+#
+# Credentials: the public anon key only (repository secrets
+# NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY if set, otherwise
+# the anon key already public in the site's Git history). A service-role key is
+# refused by the export.
+name: content-sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only report what would change"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: content-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Public Supabase config (anon, read-only)
+        working-directory: frontend
+        env:
+          SECRET_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SECRET_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SECRET_URL" ] && [ -n "$SECRET_KEY" ]; then
+            echo "::add-mask::$SECRET_KEY"
+            printf 'NEXT_PUBLIC_SUPABASE_URL=%s\nNEXT_PUBLIC_SUPABASE_ANON_KEY=%s\n' "$SECRET_URL" "$SECRET_KEY" >> "$GITHUB_ENV"
+          else
+            node scripts/research/supabase-public.mjs
+          fi
+
+      - name: Sync (or dry run)
+        id: sync
+        working-directory: frontend
+        run: |
+          mkdir -p ../audit/static_phase5/reports
+          if [ "$DRY_RUN" = "true" ]; then
+            node scripts/content/sync.mjs --check --report ../audit/static_phase5/reports/content-sync-dry-run.json | tee /tmp/sync.txt
+          else
+            node scripts/content/sync.mjs --report /tmp/sync-report.json | tee /tmp/sync.txt
+          fi
+          { echo '```'; cat /tmp/sync.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "changed=$(git status --porcelain -- content | grep -q . && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Full static build of the synced content (no Supabase settings)
+        if: env.DRY_RUN != 'true' && steps.sync.outputs.changed == 'true'
+        working-directory: frontend
+        run: env -u NEXT_PUBLIC_SUPABASE_URL -u NEXT_PUBLIC_SUPABASE_ANON_KEY npm run build
+
+      - name: Open a pull request with the changes
+        if: env.DRY_RUN != 'true' && steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="content-sync/${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add frontend/content
+          git commit -m "content: sync published content from the admin (run ${GITHUB_RUN_ID})"
+          git push origin "$branch"
+          body="$(printf 'Published content exported read-only from the admin (Supabase, anon key) by the content-sync workflow.\n\n```\n%s\n```\n\nThe full static build passed in the workflow. Review the diff before merging; nothing reaches the public site until this is merged.' "$(cat /tmp/sync.txt)")"
+          if ! gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Content sync: published content from the admin" \
+               -f head="$branch" -f base="${GITHUB_REF_NAME}" -f body="$body" --jq .html_url; then
+            echo "Could not open the pull request automatically (Actions may not be allowed to create PRs)."
+            echo "Open it here: https://github.com/${GITHUB_REPOSITORY}/compare/${GITHUB_REF_NAME}...${branch}" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

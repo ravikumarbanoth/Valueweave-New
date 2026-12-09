@@ -8,7 +8,7 @@
 // Deliberately a plain chip and not a link: this is provenance, not a
 // destination. There is no browse-by-research-area page and inventing one would
 // be a duplicate surface.
-import { PACKAGE_LABELS } from "@/lib/knowledge";
+import { PACKAGE_LABELS } from "@/lib/knowledge-shared";
 
 export default function SourceBadge({ sourcePackage, className = "" }) {
   if (!sourcePackage) return null;

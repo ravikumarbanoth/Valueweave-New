@@ -1,9 +1,9 @@
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 
 export default function ModuleShell({ badge, title, description, children }) {
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <main>
         <section className="relative overflow-hidden bg-ink px-4 sm:px-6 py-14">
           <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-500/20 blur-3xl" />

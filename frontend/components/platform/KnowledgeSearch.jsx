@@ -30,7 +30,32 @@ import { Search } from "lucide-react";
 import ConfidenceBadge from "@/components/knowledge/ConfidenceBadge";
 import ProvenanceLine from "@/components/knowledge/ProvenanceLine";
 import KnowledgeEmptyState from "@/components/knowledge/KnowledgeEmptyState";
-import { searchKnowledge, suggestRelatedSearches, hrefFor } from "@/lib/knowledge";
+import { rankEntities, relatedSearches } from "@/lib/knowledge-search";
+import { hrefFor } from "@/lib/knowledge-shared";
+import { loadRawIndex } from "@/lib/search/browser";
+
+// Ranks in the browser over /search-index.json (written at build from the static
+// knowledge files), with the same ranker and the same rows the Supabase-backed
+// version used: entity id, type, name, package and confidence. The file is
+// fetched once, on the first search, and a failed fetch is not cached
+// (lib/search/browser.js, shared with the header search).
+async function loadIndex() {
+  return (await loadRawIndex()).knowledge || [];
+}
+
+async function searchKnowledge(query, { entityType, limit = 20 } = {}) {
+  const q = String(query || "").trim();
+  if (q.length < 2) return [];
+  const index = await loadIndex();
+  if (!index.length) return [];
+  return rankEntities(index, q, { limit, entityType });
+}
+
+async function suggestRelatedSearches(query, { limit = 6 } = {}) {
+  const q = String(query || "").trim();
+  if (q.length < 2) return [];
+  return relatedSearches(await loadIndex(), q, { limit });
+}
 
 //: The filter axis. Entity types, not packages: a user searching for "welding"
 //: wants to narrow to skills, not to Package006.

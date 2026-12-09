@@ -1,0 +1,1826 @@
+{
+  "compared_at": "2026-12-07T07:57:47.225Z",
+  "old": "http://localhost:3001",
+  "new": "http://localhost:3002",
+  "urls": 48,
+  "identical": 48,
+  "different": 0,
+  "results": [
+    {
+      "path": "/research",
+      "kind": "hub",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Research Hub — Business Opportunity Research for Bharat | ValueWeave",
+        "h1": [
+          "Opportunity Research for Bharat's Builders"
+        ],
+        "article_text_chars": null,
+        "jsonld_types": [
+          "Organization"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/ai-for-everyone-telugu-complete-guide-2026",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "AI మీ కోసమే! – ప్రతి రంగం, ప్రతి వ్యక్తి AIని ఎలా ఉపయోగించుకోవాలి? | ValueWeave",
+        "h1": [
+          "AI మీ కోసమే! – ప్రతి రంగం, ప్రతి వ్యక్తి AIని ఎలా ఉపయోగించుకోవచ్చు?",
+          "AI మీ కోసమే! – ప్రతి రంగం, ప్రతి వ్యక్తి AIని ఎలా ఉపయోగించుకోవచ్చు?",
+          "AI అంటే ఎవరి కోసం?",
+          "AI ఎందుకు ఇప్పుడు నేర్చుకోవాలి?",
+          "Sector-wise AI Revolution: ఏ రంగంలో AIని ఎలా ఉపయోగిస్తున్నారు?",
+          "Best AI Tools — Category-wise (August 2026 నాటికి)",
+          "Coding తెలియకపోయినా AI నేర్చుకోవచ్చా?",
+          "Students కోసం AI Roadmap (30-రోజుల ప్రణాళిక)",
+          "Employees కోసం AI Roadmap",
+          "Teachers కోసం AI Roadmap",
+          "Entrepreneurs కోసం AI Roadmap",
+          "AIతో కలిసి పనిచేయడానికి అవసరమైన Skills",
+          "AI Risks — Blind Trust ఎందుకు ప్రమాదకరం?",
+          "AI Jobsను Replace చేస్తుందా? – ఒక సమతౌల్య దృక్పథం",
+          "30-Day AI Learning Challenge – ఎవరైనా చేయదగిన సవాలు",
+          "Practical AI Starter Pack — మీ రంగానికి 5-10 టూల్స్",
+          "ValueWeave Final Message"
+        ],
+        "article_text_chars": 25537,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/ai-ready-india-degree-students-future-skills-ai-courses",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "AI యుగానికి సిద్ధమా? | డిగ్రీ విద్యార్థులకు అవసరమైన భవిష్యత్ నైపుణ్యాలు & AI కోర్సులు",
+        "h1": [
+          "AI యుగానికి సిద్ధమా? Students కు కావాల్సిన కొత్త స్కిల్స్ ఇవే!",
+          "AI యుగానికి సిద్ధమా? 🎓🤖",
+          "డిగ్రీతో పాటు నేర్చుకోవాల్సిన భవిష్యత్ నైపుణ్యాలు",
+          "AI అంటే కేవలం కంప్యూటర్ విద్యార్థులకేనా?",
+          "ఎందుకు AI నేర్చుకోవాలి?",
+          "ప్రతి విద్యార్థి నేర్చుకోవాల్సిన AI కోర్సులు",
+          "2. Generative AI & Prompt Engineering",
+          "3. Data Analytics",
+          "4. Cyber Security",
+          "5. Digital Entrepreneurship",
+          "వివిధ డిగ్రీ కోర్సుల విద్యార్థులకు AI అవకాశాలు",
+          "B.Sc MPCS విద్యార్థులకు",
+          "B.Sc BZC / BBCC విద్యార్థులకు",
+          "BA విద్యార్థులకు AI ఎలా ఉపయోగపడుతుంది?",
+          "కళాశాలలు తీసుకోవాల్సిన చర్యలు",
+          "గ్రామీణ విద్యార్థులకు గొప్ప అవకాశం",
+          "ValueWeave సందేశం",
+          "చివరి మాట"
+        ],
+        "article_text_chars": 6254,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/aif-agriculture-infrastructure-fund-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "వ్యవసాయ నిల్వ కేంద్రాలు, కోల్డ్ స్టోరేజ్‌లు నిర్మించాలనుకుంటున్నారా? AIF పథకం ద్వారా ₹2 కోట్ల వరకు రుణం, 3% వడ్డీ రాయితీ — పూర్తి వివరాలు",
+        "h1": [
+          "Agriculture Infrastructure Fund (AIF): వ్యవసాయ మౌలిక సదుపాయాలకు రుణం, వడ్డీ రాయితీ",
+          "ValueWeave Telugu Research Series",
+          "Agriculture Infrastructure Fund (AIF) — వ్యవసాయ మౌలిక సదుపాయాల నిధి"
+        ],
+        "article_text_chars": 10358,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/andhra-pradesh-rseti-training-centres-district-wise-details-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "AP RSETI కేంద్రాలు జిల్లా వారీగా – చిరునామాలు, ఫోన్ నంబర్లు, ఉచిత కోర్సులు",
+        "h1": [
+          "ఆంధ్రప్రదేశ్‌లో RSETI శిక్షణ కేంద్రాలు: జిల్లా వారీగా చిరునామాలు, ఫోన్ నంబర్లు, ఉచిత శిక్షణ కోర్సుల పూర్తి వివరాలు",
+          "ఆంధ్రప్రదేశ్‌లో RSETI శిక్షణ కేంద్రాలు: జిల్లా వారీగా చిరునామాలు, ఫోన్ నంబర్లు, ఉచిత శిక్షణ కోర్సుల పూర్తి వివరాలు"
+        ],
+        "article_text_chars": 12433,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/battery-recycling-business-india",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Battery Recycling Business India | Investment, Market & How to Start",
+        "h1": [
+          "Battery Recycling Business in India — A Complete Guide"
+        ],
+        "article_text_chars": 7342,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/battery-recycling-collection-center-ev",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Battery Recycling Collection Center: భారత్‌లో EV బూమ్‌తో పెరుగుతున్న గ్రీన్ బిజినెస్ అవకాశం",
+        "h1": [
+          "Battery Recycling Collection Center: భారత్‌లో EV బూమ్‌తో పెరుగుతున్న గ్రీన్ బిజినెస్ అవకాశం",
+          "బ్యాటరీ రీసైక్లింగ్ కలెక్షన్ సెంటర్: భారత EV విప్లవంలో దాగి ఉన్న గ్రీన్ బిజినెస్ అవకాశం",
+          "బిజినెస్ స్నాప్‌షాట్",
+          "బ్యాటరీ రీసైక్లింగ్ ఎందుకు ముఖ్యమైనది?",
+          "Battery Collection Center ఏమి చేస్తుంది?",
+          "ఏ రకాల బ్యాటరీలను సేకరించవచ్చు?",
+          "అవసరమైన పెట్టుబడి",
+          "ఆదాయ మార్గాలు",
+          "ఈ అవకాశానికి ఎందుకు భవిష్యత్తు ఉంది?",
+          "తెలంగాణ మరియు ఆంధ్రప్రదేశ్‌లో అవకాశాలు",
+          "ValueWeave Growth Roadmap",
+          "విద్యార్థులు మరియు గ్రామీణ యువత ఎందుకు ఈ రంగాన్ని గమనించాలి?",
+          "ValueWeave Insight",
+          "ముగింపు",
+          "Battery Recycling పరిశ్రమను అందరూ గుర్తించేలోపు మీరు ఈ రంగంలో అడుగుపెడతారా?",
+          "SEO Title",
+          "Excerpt",
+          "SEO Keywords",
+          "FAQs"
+        ],
+        "article_text_chars": 7181,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/before-choosing-skill-understand-local-economy-valueweave",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Skill Selection Framework: Understand Local Economy Before Choosing a Career | ValueWeave",
+        "h1": [
+          "స్కిల్ ఎంచుకునే ముందు, ప్రజలు ఎలా బతుకుతున్నారో అర్థం చేసుకోండి — ValueWeave లోకల్ ఎకానమీ ఫ్రేమ్వర్క్",
+          "స్కిల్ ఎంచుకునే ముందు, ప్రజలు ఎలా బతుకుతున్నారో అర్థం చేసుకోండి — ValueWeave లోకల్ ఎకానమీ ఫ్రేమ్వర్క్"
+        ],
+        "article_text_chars": 18168,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/blue-collar-jobs-abroad-indian-youth-global-career-guide-2026",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "విదేశాల్లో బ్లూ కాలర్ ఉద్యోగాలు 2026 | ITI యువతకు గ్లోబల్ కెరీర్ గైడ్ – ValueWeave",
+        "h1": [
+          "భారతీయ యువతకు విదేశాల్లో లక్షల జీతాల బ్లూ కాలర్ ఉద్యోగాలు! Electrician నుంచి EV Technician వరకు – ఏ దేశంలో ఏ నైపుణ్యానికి ఎంత డిమాండ్? శిక్షణ, అర్హతలు, జీతాలు, వీసా పూర్తి వివరాలు!",
+          "భారతీయ యువతకు విదేశాల్లో లక్షల జీతాల బ్లూ కాలర్ ఉద్యోగాలు! Electrician నుంచి EV Technician వరకు – ఏ దేశంలో ఏ నైపుణ్యానికి ఎంత డిమాండ్? శిక్షణ, అర్హతలు, జీతాలు, వీసా పూర్తి వివరాలు!"
+        ],
+        "article_text_chars": 30497,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/cgtmse-collateral-free-msme-loan-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "తాకట్టు లేకుండా MSME రుణం కావాలా? CGTMSE పథకం ద్వారా ₹10 కోట్ల వరకు కొలేటరల్-ఫ్రీ లోన్",
+        "h1": [
+          "CGTMSE — క్రెడిట్ గ్యారంటీ ఫండ్ ట్రస్ట్ ఫర్ మైక్రో అండ్ స్మాల్ ఎంటర్‌ప్రైజెస్",
+          "ValueWeave Telugu Research Series"
+        ],
+        "article_text_chars": 9073,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/china-tier-2-tier-3-manufacturing-model-for-telugu-states-students-entrepreneurs",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "చైనా టైర్ 2 & 3 నగరాల మోడల్‌తో తెలుగు రాష్ట్రాల్లో తయారీ అవకాశాలు | Student Manufacturing Guide 2026",
+        "h1": [
+          "చైనా టైర్ 2 & 3 నగరాల మోడల్‌తో తెలుగు రాష్ట్రాల్లో తయారీ అవకాశాలు | Student Manufacturing Guide 2026",
+          "చైనా టైర్ 2 & 3 నగరాల నుండి తెలుగు రాష్ట్రాల టైర్ 2 & 3 నగరాల వరకు: విద్యార్థులు & యువ వ్యవస్థాపకులకు తయారీ రంగంలో కొత్త అవకాశాలు (2026)",
+          "పరిచయం",
+          "చైనా తయారీ విప్లవం – టైర్ 2 & 3 నగరాల ఎదుగుదల",
+          "చైనా విజయం వెనుక ఉన్న ముఖ్య కారణాలు",
+          "తెలుగు రాష్ట్రాల పరిస్థితి",
+          "తెలుగు రాష్ట్రాలకు చైనా మోడల్ ఎందుకు సరిపోతుంది?",
+          "చైనా vs తెలుగు రాష్ట్రాలు",
+          "విద్యార్థులు ప్రారంభించగల Top Manufacturing Opportunities (2026)",
+          "1. Food Processing",
+          "2. Agro Processing",
+          "3. Eco-Friendly Manufacturing",
+          "4. Textile Manufacturing",
+          "5. Electronics Assembly",
+          "6. Healthcare Products",
+          "7. Toy Manufacturing",
+          "8. Fitness Equipment",
+          "9. Pet Industry",
+          "10. Smart Kitchen Products",
+          "2035 వరకు భారీ అవకాశాలు ఉన్న Emerging Manufacturing Sectors",
+          "విద్యార్థులు ఎలా ప్రారంభించాలి?",
+          "అవసరమైన ప్రభుత్వ పథకాలు",
+          "అవసరమైన సర్టిఫికేషన్లు",
+          "జిల్లా వారీగా ప్రత్యేక అవకాశాలు",
+          "చైనా నుండి నేర్చుకోవాల్సిన 7 ముఖ్యమైన పాఠాలు",
+          "ValueWeave విజన్",
+          "ముగింపు",
+          "ముఖ్య గమనిక",
+          "మూలాలు (సూచనాత్మకంగా)"
+        ],
+        "article_text_chars": 8593,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/citd-hyderabad-skill-to-career-business-guide",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "CITD Hyderabad: విద్యార్థి Skill నుంచి Career, Business వరకు పూర్తి గైడ్ (2026)",
+        "h1": [
+          "CITD Hyderabad: విద్యార్థి Skill నుంచి Career, Business వరకు పూర్తి గైడ్ (2026)",
+          "హైదరాబాద్‌లోని CITD: ఒక విద్యార్థి Skill నుంచి Career, Business వరకు ఎలా ప్రయాణించవచ్చు?"
+        ],
+        "article_text_chars": 23978,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/ev-charging-business-telangana",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "EV Charging Station Business Telangana | Cost, Revenue & Best Districts",
+        "h1": [
+          "EV Charging Business in Telangana — Setup Guide & Investment Breakdown"
+        ],
+        "article_text_chars": 6251,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/ev-repair-garage-business-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "EV Service Center Business Telugu | Future Business Idea",
+        "h1": [
+          "EV రిపేర్ గ్యారేజ్ బిజినెస్: 2026–2035లో స్థానిక యువతకు గ్రీన్ ఎకానమీ బంగారు అవకాశం",
+          "EV రిపేర్ గ్యారేజ్ బిజినెస్",
+          "FAQs",
+          "Social Media Meta Title",
+          "Social Media Meta Description",
+          "ValueWeave CTA"
+        ],
+        "article_text_chars": 7472,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/fpo-raithula-samooha-shakthi-vyapara-model",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "FPO అంటే ఏమిటి? రైతులకు ప్రయోజనాలు, ప్రారంభించే విధానం | ValueWeave",
+        "h1": [
+          "FPO — రైతుల సమూహ శక్తి: చిన్న రైతులను పెద్ద మార్కెట్‌తో కలిపే వ్యాపార మోడల్",
+          "FPO — రైతుల సమూహ శక్తి: చిన్న రైతులను పెద్ద మార్కెట్‌తో కలిపే వ్యాపార మోడల్"
+        ],
+        "article_text_chars": 28204,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/from-a-sewing-machine-to-a-global-vision-how-digital-skills-are-transforming-rur",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "From a Sewing Machine to a Global Vision: How Digital Skills Are Transforming Rural Entrepreneurs in India",
+        "h1": [
+          "From a Sewing Machine to a Global Vision: How Digital Skills Are Transforming Rural Entrepreneurs in India",
+          "From a Sewing Machine to a Global Vision: The Rise of India's Digital Micro-Entrepreneurs",
+          "The Micro-Entrepreneur Revolution"
+        ],
+        "article_text_chars": 5650,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/gramina-chinna-tayari-vyaparalu-udyam-msme",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "గ్రామాలు, టైర్-2/3 పట్టణాల్లో చిన్న తయారీ వ్యాపారాలు: పెట్టుబడి, చట్టాలు, లాభదాయకత – ValueWeave 2026",
+        "h1": [
+          "చిన్న స్థాయి స్థానిక తయారీ: చిన్నగా మొదలై అధికారిక వ్యాపార సంస్థలుగా ఎదిగే గ్రామ వ్యాపారాలు",
+          "చిన్న స్థాయి స్థానిక తయారీ: చిన్నగా మొదలై అధికారిక వ్యాపార సంస్థలుగా ఎదిగే గ్రామ వ్యాపారాలు"
+        ],
+        "article_text_chars": 55631,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/green-energy-jobs-india-2030-student-roadmap",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "భారతదేశపు గ్రీన్ విప్లవం: 44 లక్షల ఉద్యోగాలు కొత్త తరం భవిష్యత్తును ఎలా మార్చుతున్నాయి",
+        "h1": [
+          "భారతదేశపు గ్రీన్ విప్లవం: 44 లక్షల ఉద్యోగాలు కొత్త తరం భవిష్యత్తును ఎలా మార్చుతున్నాయి",
+          "భారతదేశపు గ్రీన్ విప్లవం: 44 లక్షల ఉద్యోగాలు కొత్త తరం భవిష్యత్తును ఎలా మార్చుతున్నాయి"
+        ],
+        "article_text_chars": 6582,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/heavy-vehicle-driving-training-telugu-states-hmv-driver-guide",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Heavy Vehicle Driving Training in Telangana & AP | HMV Driver Course & Licence Guide",
+        "h1": [
+          "తెలుగు రాష్ట్రాల్లో హెవీ వెహికల్ డ్రైవింగ్ నేర్చుకోవడం ఎలా? | HMV Driver Training Centres Guide",
+          "తెలుగు రాష్ట్రాల్లో హెవీ వెహికల్ డ్రైవింగ్ నేర్చుకోవాలంటే ఎక్కడికి వెళ్లాలి? | HMV Driver గా కెరీర్ ప్రారంభించడానికి పూర్తి గైడ్",
+          "1. ముందుగా తెలుసుకోవాల్సింది: HMV అంటే ఏమిటి?",
+          "2. ఎవరు Heavy Vehicle Driver Training తీసుకోవచ్చు?",
+          "3. తెలంగాణలో ఎక్కడ Heavy Vehicle Driving నేర్చుకోవాలి?",
+          "4. Sircilla ప్రాంతంలో Driver Training అవకాశాలు",
+          "5. సాధారణ Driving Schoolలో కాకుండా గుర్తింపు పొందిన School ఎందుకు?",
+          "6. Andhra Pradeshలో ఎక్కడ Heavy Vehicle Driving నేర్చుకోవాలి?",
+          "7. APSRTC Training School ఎందుకు పరిశీలించాలి?",
+          "8. Private Heavy Vehicle Driving Schools కూడా ఒక Option",
+          "9. Trainingలో ఏమేమి నేర్చుకోవాలి?",
+          "10. Bus Driver కావాలంటే?",
+          "11. Truck/Lorry Driver కావాలంటే?",
+          "12. Hazardous Goods Transportకు అదనపు Training అవసరం",
+          "13. Driving Licence కోసం ఏం చేయాలి?",
+          "14. Training Centre ఎంచుకునే ValueWeave Formula",
+          "15. Heavy Vehicle Driving నేర్చుకున్న తర్వాత ఎక్కడ ఉద్యోగాలు?",
+          "16. ఇంకా పెద్ద అవకాశమేమిటి?",
+          "17. గ్రామీణ యువతకు ఇది ఎందుకు మంచి Skill?",
+          "18. తెలంగాణ యువత ఎక్కడ మొదలు పెట్టాలి?",
+          "19. Andhra Pradesh యువత ఎక్కడ మొదలు పెట్టాలి?",
+          "20. చివరిగా — Drivingను “చిన్న పని”గా చూడకండి",
+          "ValueWeave Career Formula"
+        ],
+        "article_text_chars": 12396,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/high-demand-blue-collar-careers-ai-proof-skills-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "AI భర్తీ చేయలేని బ్లూ కాలర్ కెరీర్లు – లక్షల్లో సంపాదించే నైపుణ్యాలు | ValueWeave",
+        "h1": [
+          "AI భర్తీ చేయలేని నైపుణ్యాలతో లక్షల్లో సంపాదించే బ్లూ కాలర్ కెరీర్లు – యువతకు ఉద్యోగం మాత్రమే కాదు, సొంత వ్యాపార అవకాశాలు!",
+          "AI భర్తీ చేయలేని నైపుణ్యాలతో లక్షల్లో సంపాదించే బ్లూ కాలర్ కెరీర్లు – యువతకు ఉద్యోగం మాత్రమే కాదు, సొంత వ్యాపార అవకాశాలు!"
+        ],
+        "article_text_chars": 24390,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/home-appliance-care-network-business-opportunity-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Home Appliance Care Network Business in Telugu | తక్కువ పెట్టుబడితో టెక్నీషియన్ బిజినెస్",
+        "h1": [
+          "ఒక్క టెక్నీషియన్ నుంచి 10 మందికి ఉపాధి కల్పించే బిజినెస్ వరకు! Home Appliance Care Network – తక్కువ పెట్టుబడితో స్థానికంగా ప్రారంభించగల వ్యాపార అవకాశం",
+          "ఒక్క టెక్నీషియన్ నుంచి 10 మందికి ఉపాధి కల్పించే బిజినెస్ వరకు! Home Appliance Care Network – తక్కువ పెట్టుబడితో స్థానికంగా ప్రారంభించగల వ్యాపార అవకాశం"
+        ],
+        "article_text_chars": 14434,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/india-s-green-energy-revolution-44-lakh-jobs-by-2030-and-the-student-roadmap-to-",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "44 Lakh Green Jobs by 2030: Student Career Roadmap for India's Green Economy",
+        "h1": [
+          "India's Green Energy Revolution: 44 Lakh Jobs by 2030 and the Student Roadmap to Future Careers",
+          "India's Green Energy Revolution: 44 Lakh Jobs by 2030 and the Student Roadmap to Future Careers",
+          "Student Roadmap (2026–2035)",
+          "Frequently Asked Questions (FAQ)"
+        ],
+        "article_text_chars": 10160,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/last-mile-delivery-franchise-business-in-telangana-and-ap-investment-revenue",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Last-Mile Delivery Franchise Business in Telangana & AP | Investment, Revenue & Growth Potential",
+        "h1": [
+          "Last-Mile Delivery Franchise Business in Telangana & AP | Investment, Revenue & Growth Potential",
+          "Last-Mile Delivery Franchise",
+          "Business Models",
+          "Ideal Locations",
+          "Team Requirements",
+          "Investment Breakdown",
+          "Revenue Opportunities",
+          "Key Risks",
+          "Future Growth Drivers",
+          "Who Should Consider This Business?",
+          "ValueWeave Research Verdict",
+          "Final Thoughts"
+        ],
+        "article_text_chars": 6007,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/lift-technician-telugu-states-opportunities",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Lift Technician Jobs & Business in Telugu States | ValueWeave",
+        "h1": [
+          "లిఫ్ట్ టెక్నీషియన్స్ కొరత! | ITI, Diploma, B.Tech వారికి Golden Career | ValueWeave తెలుగు",
+          "లిఫ్ట్ (ఎలివేటర్) టెక్నీషియన్ – తెలుగు రాష్ట్రాల్లో భారీ అవకాశాలు"
+        ],
+        "article_text_chars": 6359,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/manufacturing-machinery-guide-telugu-entrepreneurs",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Manufacturing Machinery Business Guide Telugu | Food, Home & Personal Care",
+        "h1": [
+          "తెలుగు రాష్ట్రాల్లో కొనుగోలు చేసి ఉపయోగించగల Manufacturing Machines: Food Processing, Home Needs & Personal Care Products కోసం పూర్తి Entrepreneur Guide",
+          "తెలుగు రాష్ట్రాల్లో కొనుగోలు చేసి ఉపయోగించగల Manufacturing Machines: Food Processing, Home Needs & Personal Care Products కోసం పూర్తి Entrepreneur Guide"
+        ],
+        "article_text_chars": 20216,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/msme-loans-india-2026-schemes-eligibility-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "MSME Loans India 2026: Eligibility, MUDRA, CGTMSE & PMEGP Schemes in Telugu",
+        "h1": [
+          "MSME Loans in India 2026: Eligibility, Schemes, Procedure & Details in Telugu",
+          "MSME రుణాలు - భారతదేశం 2026: అర్హతలు, ప్రక్రియ, రుణ పరిమితి, బ్యాంకులు మరియు ప్రభుత్వ సహాయ పథకాలు"
+        ],
+        "article_text_chars": 12362,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/organic-food-processing-startups-and-manufacturing-business-ideas-in-india",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Organic Food Processing Business Ideas in India – చిన్న స్థాయి నుంచి బ్రాండ్‌గా ఎదగండి",
+        "h1": [
+          "Organic Food Processing Startups & Manufacturing Business Ideas in India – చిన్న స్థాయి నుంచి పెద్ద బ్రాండ్‌గా ఎలా ఎదగాలి?",
+          "Organic Food Processing Startups & Manufacturing Business Ideas in India – చిన్న స్థాయి నుంచి పెద్ద బ్రాండ్‌గా ఎలా ఎదగాలి?"
+        ],
+        "article_text_chars": 33780,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/plastic-alternative-non-plastic-manufacturing-business-opportunities-telangana-a",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "తెలంగాణ & APలో Plastic Alternative Manufacturing Business Ideas | జిల్లా వారీగా అవకాశాలు 2026–2035",
+        "h1": [
+          "ప్లాస్టిక్‌కు బదులు ఇవి తయారు చేయండి! | తెలుగు రాష్ట్రాల్లో Non-Plastic Manufacturing Business OpportunitiesDistrict of Telangana and Andhra Pradesh",
+          "వాల్యూవీవ్ ఇండస్ట్రియల్ రీసెర్చ్ రిపోర్ట్ (2026–2035)"
+        ],
+        "article_text_chars": 63441,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/pm-svanidhi-50-000-7",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "రోడ్డు వ్యాపారులకు తాకట్టు లేని రుణం కావాలా? PM SVANidhi పథకం ద్వారా ₹50,000 వరకు రుణం, 7% వడ్డీ రాయితీ",
+        "h1": [
+          "రోడ్డు వ్యాపారులకు తాకట్టు లేని రుణం కావాలా? PM SVANidhi పథకం ద్వారా ₹50,000 వరకు రుణం, 7% వడ్డీ రాయితీ",
+          "PM SVANidhi — ప్రధాన మంత్రి స్ట్రీట్ వెండర్స్ ఆత్మనిర్భర్ నిధి"
+        ],
+        "article_text_chars": 9818,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/pmegp-employment-generation-programme-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "నిరుద్యోగ యువకులకు స్వయం ఉపాధి కావాలా? PMEGP పథకం ద్వారా ₹50 లక్షల వరకు ప్రాజెక్ట్, 35% వరకు సబ్సిడీ — అర్హతలు, దరఖాస్తు విధానం",
+        "h1": [
+          "Prime Minister's Employment Generation Programme (PMEGP) — ప్రధాన మంత్రి ఉపాధి సృష్టి కార్యక్రమం",
+          "ValueWeave Telugu Research Series",
+          "Prime Minister's Employment Generation Programme (PMEGP) — ప్రధాన మంత్రి ఉపాధి సృష్టి కార్యక్రమం"
+        ],
+        "article_text_chars": 12865,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/pmfme-micro-food-processing-subsidy-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "ఇంటి వంటకాలు, స్నాక్స్ వ్యాపారం చేస్తున్నారా? PMFME పథకం ద్వారా 35% సబ్సిడీ, ₹10 లక్షల వరకు రుణం",
+        "h1": [
+          "PMFME — ప్రధాన మంత్రి సూక్ష్మ ఆహార ప్రాసెసింగ్ యూనిట్ల అధికారికీకరణ పథకం",
+          "ValueWeave Telugu Research Series",
+          "PMFME — ప్రధాన మంత్రి సూక్ష్మ ఆహార ప్రాసెసింగ్ యూనిట్ల అధికారికీకరణ పథకం"
+        ],
+        "article_text_chars": 10546,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/pmmy-mudra-loan-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "చిన్న వ్యాపారం ప్రారంభించాలనుకుంటున్నారా? PMMY ముద్రా లోన్ ద్వారా ₹20 లక్షల వరకు తాకట్టు లేని రుణం — Shishu, Kishore, Tarun, Tarun Plus పూర్తి వివరాలు",
+        "h1": [
+          "PMMY ముద్రా లోన్: చిన్న వ్యాపారాలకు ₹20 లక్షల వరకు రుణం",
+          "ValueWeave Telugu Research Series"
+        ],
+        "article_text_chars": 8822,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/psb-loans-in-59-minutes-msme-loan-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "MSME రుణం 59 నిమిషాల్లో కావాలా? PSB Loans in 59 Minutes ప్లాట్‌ఫారమ్ ద్వారా ₹5 కోట్ల వరకు ఇన్-ప్రిన్సిపల్ ఆమోదం",
+        "h1": [
+          "MSME రుణం 59 నిమిషాల్లో కావాలా? PSB Loans in 59 Minutes ప్లాట్‌ఫారమ్ ద్వారా ₹5 కోట్ల వరకు ఇన్-ప్రిన్సిపల్ ఆమోదం",
+          "PSB Loans in 59 Minutes — 59 నిమిషాల్లో MSME రుణం"
+        ],
+        "article_text_chars": 7386,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/rural-diagnostic-centers-india",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Rural Diagnostic Centre Business India | Investment, Licences & Revenue",
+        "h1": [
+          "Rural Diagnostic Centres in India — How to Start & Scale"
+        ],
+        "article_text_chars": 6983,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/small-manufacturing-machinery-guide-telugu-food-home-personal-care",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "చిన్న పెట్టుబడితో తయారీ వ్యాపారం మెషినరీ గైడ్ 2026 | Food Processing, Home & Personal Care Machines in Telugu",
+        "h1": [
+          "మెషినరీ గైడ్: చిన్న పెట్టుబడితో తయారీ వ్యాపారం ప్రారంభించేందుకు : Food Processing, Home Needs & Personal Care Products",
+          "చిన్న పెట్టుబడితో తయారీ వ్యాపారం ప్రారంభించేందుకు అవసరమైన మెషినరీ గైడ్",
+          "Part 1: Food Processing Machinery",
+          "Part 2: Home Needs Manufacturing Machinery",
+          "Part 3: Personal Care Manufacturing Machinery",
+          "Telangana Machine Suppliers",
+          "Andhra Pradesh Machine Suppliers",
+          "Investment-wise Machine Guide",
+          "10 Practical Plant Setup Examples",
+          "Machine కొనుగోలు చేసే ముందు 20-Point Checklist",
+          "Government Schemes & Finance",
+          "Licences & Registrations",
+          "Rural Entrepreneurship Opportunities",
+          "Students కోసం Step-by-Step Roadmap",
+          "Common Mistakes",
+          "Risk Management",
+          "How to Start with ₹1 Lakh / ₹3 Lakh / ₹5 Lakh / ₹10 Lakh",
+          "ValueWeave Entrepreneur Formula",
+          "FAQs"
+        ],
+        "article_text_chars": 46548,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/stand-up-india-scheme-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "ఎస్సీ/ఎస్టీ లేదా మహిళా వ్యవస్థాపకురాలా? Stand-Up India పథకం ద్వారా ₹1 కోటి వరకు తాకట్టు లేని రుణం",
+        "h1": [
+          "ఎస్సీ/ఎస్టీ లేదా మహిళా వ్యవస్థాపకురాలా? Stand-Up India పథకం ద్వారా ₹1 కోటి వరకు తాకట్టు లేని రుణం",
+          "Stand-Up India — ఎస్సీ/ఎస్టీ & మహిళా వ్యవస్థాపకులకు గ్రీన్‌ఫీల్డ్ రుణం"
+        ],
+        "article_text_chars": 10047,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/telangana-andhra-pradesh-green-organic-entrepreneurship-training-centres-expos",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Green & Organic Entrepreneurship Training Centres in Telangana & Andhra Pradesh | ValueWeave",
+        "h1": [
+          "తెలంగాణ & ఆంధ్రప్రదేశ్ Training కేంద్రాలు, గ్రీన్/ఆర్గానిక్ ఎంటర్‌ప్రెన్యూర్ ఎక్స్‌పోలు — Deep Research Report",
+          "తెలంగాణ & ఆంధ్రప్రదేశ్ Training కేంద్రాలు, గ్రీన్/ఆర్గానిక్ ఎంటర్‌ప్రెన్యూర్ ఎక్స్‌పోలు — Deep Research Report"
+        ],
+        "article_text_chars": 22987,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/telangana-andhra-pradesh-internships-2026-telugu-guide",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "తెలంగాణ & ఆంధ్రప్రదేశ్‌లో ఇంటర్న్‌షిప్‌లు 2026 | స్టూడెంట్ కంప్లీట్ గైడ్",
+        "h1": [
+          "తెలంగాణ & ఆంధ్రప్రదేశ్‌లో ఇంటర్న్‌షిప్‌లు 2026: విద్యార్థుల సంపూర్ణ గైడ్",
+          "తెలంగాణ & ఆంధ్రప్రదేశ్‌లో ఇంటర్న్‌షిప్‌లు: సంపూర్ణ విద్యార్థి గైడ్ 2026"
+        ],
+        "article_text_chars": 45368,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/telangana-district-msme-manufacturing-daily-essentials-business-guide",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "తెలంగాణ MSME తయారీ గైడ్ | నిత్యావసర వస్తువుల వ్యాపారం | ValueWeave",
+        "h1": [
+          "తెలంగాణ జిల్లాల్లో MSME తయారీ పరిశ్రమ: నిత్యావసర వస్తువులతో స్థిర వ్యాపారం ఎలా నిర్మించుకోవాలి?\"",
+          "తెలంగాణ జిల్లాల్లో MSME తయారీ పరిశ్రమ: నిత్యావసర వస్తువులతో స్థిర వ్యాపారం ఎలా నిర్మించుకోవాలి?"
+        ],
+        "article_text_chars": 30445,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/telangana-rseti-training-centres-district-wise-addresses-phone-numbers-free-cour",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "తెలంగాణ RSETI కేంద్రాలు: జిల్లా వారీగా చిరునామాలు, ఫోన్ నంబర్లు, ఉచిత కోర్సులు",
+        "h1": [
+          "తెలంగాణలో RSETI శిక్షణ కేంద్రాలు: జిల్లా వారీగా చిరునామాలు, ఫోన్ నంబర్లు, ఉచిత శిక్షణ కోర్సుల పూర్తి వివరాలు",
+          "తెలంగాణలో RSETI శిక్షణ కేంద్రాలు: జిల్లా వారీగా చిరునామాలు, ఫోన్ నంబర్లు, ఉచిత శిక్షణ కోర్సుల పూర్తి వివరాలు"
+        ],
+        "article_text_chars": 14016,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/telugu-states-construction-skilled-workers-shortage-golden-future",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "తెలుగు రాష్ట్రాల్లో నిర్మాణ రంగంలో బంగారు భవిష్యత్తు | Skilled Worker Shortage 2026 | ValueWeave",
+        "h1": [
+          "తెలుగు రాష్ట్రాల్లో నిర్మాణ రంగంలో నైపుణ్య కార్మికుల కొరత – విద్యార్థులకు బంగారు భవిష్యత్తు",
+          "తెలుగు రాష్ట్రాల్లో నిర్మాణ రంగంలో నైపుణ్య కార్మికుల కొరత – విద్యార్థులకు బంగారు భవిష్యత్తు"
+        ],
+        "article_text_chars": 33373,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/valueweave-agri-processing-opportunity-intelligence-report-telugu",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "ValueWeave Agri-Processing Opportunity Intelligence Report (Telugu) | Crop to Product Framework",
+        "h1": [
+          "ValueWeave Agri-Processing Opportunity Intelligence Report",
+          "ValueWeave Agri-Processing Opportunity Intelligence Report"
+        ],
+        "article_text_chars": 30848,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/valueweave-global-agri-processing-revolution-report",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "ValueWeave గ్లోబల్ అగ్రి-ప్రాసెసింగ్ విప్లవం: పంట నుండి ప్రపంచానికి",
+        "h1": [
+          "గ్లోబల్ అగ్రి-ప్రాసెసింగ్ విప్లవ నివేదిక: పంట నుండి ప్రపంచానికి"
+        ],
+        "article_text_chars": 15639,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/valueweave-india-district-focused-entrepreneurship-operating-system",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "ValueWeave.in అంటే ఏమిటి? | AI యుగంలో జిల్లా స్థాయి Entrepreneurship Operating System",
+        "h1": [
+          "ValueWeave.in: ఇది ఎలా పనిచేస్తుంది: AI యుగంలో భారత యువతకు కొత్త దారి – జిల్లా స్థాయి వ్యాపార అవకాశాల విప్లవం",
+          "భారత యువతకు కొత్త దారి: ValueWeave.in ఎందుకు అవసరం?",
+          "FAQs"
+        ],
+        "article_text_chars": 8682,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/water-purifier-service-team-business-telangana",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "Water Purifier Service Team Business in Telangana | Low Investment, High Demand Opportunity | ValueWeave",
+        "h1": [
+          "వాటర్ ప్యూరిఫైయర్ సర్వీస్ టీమ్: తెలంగాణ యువతకు తక్కువ పెట్టుబడితో స్థిరమైన వ్యాపార అవకాశం"
+        ],
+        "article_text_chars": 7049,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList",
+          "FAQPage"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/why-india-imports-everything-and-why-district-businesses-must-emerge",
+      "kind": "article",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "head",
+        "jsonld",
+        "h1",
+        "article_html_sha256",
+        "article_text",
+        "article_links",
+        "article_images",
+        "page_links",
+        "page_text_sha256",
+        "research_links_in_order"
+      ],
+      "differs": {},
+      "facts": {
+        "title": "అన్నీ చైనా నుంచే ఎందుకు వస్తున్నాయి? | మన జిల్లాల్లో దాగి ఉన్న వ్యాపార అవకాశాలు",
+        "h1": [
+          "ఇప్పుడు కాకపోతే, ఇంకెప్పుడు?",
+          "అన్నీ చైనా నుంచే ఎందుకు వస్తున్నాయి? మన జిల్లాల నుంచే ఎందుకు తయారు కావడం లేదు?"
+        ],
+        "article_text_chars": 4555,
+        "jsonld_types": [
+          "Organization",
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "path": "/research/this-article-does-not-exist-404-check",
+      "kind": "unknown",
+      "status": {
+        "old": 404,
+        "new": 404
+      },
+      "same": [
+        "status"
+      ],
+      "differs": {},
+      "ok": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "kind": "sitemap",
+      "status": {
+        "old": 200,
+        "new": 200
+      },
+      "same": [
+        "status",
+        "research_urls(46)"
+      ],
+      "differs": {},
+      "ok": true
+    }
+  ]
+}

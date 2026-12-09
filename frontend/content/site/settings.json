@@ -1,0 +1,83 @@
+{
+  "note": "Public site settings (static). Exported read-only from Supabase platform_settings on 2026-12-07 (40 keys, last edited 2026-06-20), with the code default for footer.links and social.whatsapp, and the homepage hero and buttons updated per the Phase 2 decisions; tagline, description, footer text and navigation flags updated in Phase 3. The admin editor no longer changes the public site; edit this file by pull request.",
+  "settings": {
+    "announcement.enabled": false,
+    "announcement.text": "",
+    "contact.email": "valueweave.team@gmail.com",
+    "footer.contact_email": "valueweave.team@gmail.com",
+    "footer.links": [
+      {
+        "href": "/about",
+        "label": "About"
+      },
+      {
+        "href": "/opportunity-radar",
+        "label": "Opportunity Radar"
+      },
+      {
+        "href": "/resources",
+        "label": "Support resources"
+      },
+      {
+        "href": "/discover",
+        "label": "Assessment"
+      },
+      {
+        "href": "/manufacturing",
+        "label": "Manufacturing"
+      },
+      {
+        "href": "/ai",
+        "label": "AI"
+      },
+      {
+        "href": "/privacy",
+        "label": "Privacy"
+      },
+      {
+        "href": "/terms",
+        "label": "Terms"
+      }
+    ],
+    "footer.text": "Research. Learn. Build. Grow. Practical research on district opportunities, MSMEs, skills, schemes and emerging industries across Telangana and Andhra Pradesh.",
+    "homepage.cta.primary.href": "/research",
+    "homepage.cta.primary.label": "Explore Research",
+    "homepage.cta.secondary.href": "/districts",
+    "homepage.cta.secondary.label": "Explore Districts",
+    "homepage.cta.tertiary.href": "/discover",
+    "homepage.cta.tertiary.label": "Take the Assessment",
+    "homepage.hero.heading": "Research. Learn. Build. Grow.",
+    "homepage.hero.subheading": "Research intelligence, district opportunities, MSME guidance, skills and emerging industries for every district in Telangana and Andhra Pradesh.",
+    "homepage.sections.resources.enabled": true,
+    "homepage.sections.schemes.enabled": true,
+    "homepage.sections.skills.enabled": true,
+    "homepage.video.url": "https://youtu.be/hRhhYQLPJ7Q?si=ZPAl8q878ZuNFZkY",
+    "maintenance.enabled": false,
+    "maintenance.text": "ValueWeave is undergoing maintenance. Some features may be temporarily unavailable.",
+    "modules.opportunity_index.enabled": true,
+    "modules.resources.enabled": true,
+    "modules.roadmaps.enabled": true,
+    "modules.schemes.enabled": true,
+    "modules.skills.enabled": true,
+    "navigation.collaborators.enabled": false,
+    "navigation.discover.enabled": true,
+    "navigation.districts.enabled": true,
+    "navigation.questions.enabled": false,
+    "navigation.radar.enabled": true,
+    "navigation.research.enabled": true,
+    "navigation.resources.enabled": true,
+    "navigation.roadmaps.enabled": true,
+    "navigation.schemes.enabled": true,
+    "navigation.skills.enabled": true,
+    "site.description": "Research intelligence, district opportunities, MSME guidance, skills and emerging industries for every district in Telangana and Andhra Pradesh.",
+    "site.tagline": "Research. Learn. Build. Grow.",
+    "site.title": "ValueWeave",
+    "social.instagram": "",
+    "social.whatsapp": "",
+    "social.x": "",
+    "social.youtube": "",
+    "theme.accent_color": "#facc15",
+    "theme.primary_color": "#f59e0b",
+    "theme.secondary_color": "#14b8a6"
+  }
+}

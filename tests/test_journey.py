@@ -361,26 +361,29 @@ class SurfaceWiringTest(unittest.TestCase):
         self.assertIn("forget()", hero)
 
     def test_the_audience_travels_in_the_url_so_the_cache_stays_correct(self):
-        """The suggest route is a shared public cache. A header or a cookie
-        would have made a student and a farmer cache-identical, and served
-        whichever arrived second the other one's ordering."""
-        route = (FE / "app" / "api" / "search" / "suggest" / "route.js").read_text(encoding="utf-8")
-        self.assertIn('searchParams.get("as")', route)
-        self.assertIn("public, s-maxage", route)
+        """The suggest route was a shared public cache, so the audience had to
+        travel in its URL. Static Phase 3 moved ranking into the browser and
+        Phase 4 retired the route: there is no shared cache to poison, and the
+        audience goes straight to the ranker as the same validated boost."""
+        self.assertFalse((FE / "app" / "api" / "search" / "suggest" / "route.js").exists())
         client = (FE / "components" / "search" / "LiveSearch.jsx").read_text(encoding="utf-8")
-        self.assertIn("&as=", client)
+        self.assertIn("isAudience(as) ? boostFor(as) : undefined", client)
 
     def test_an_unknown_audience_in_the_url_is_ignored(self):
-        """`as` arrives from a URL anybody can type. It is validated against
-        the six before it can reweight anything."""
-        route = (FE / "app" / "api" / "search" / "suggest" / "route.js").read_text(encoding="utf-8")
-        self.assertIn("isAudience(as)", route)
+        """The audience comes from browser storage anybody can edit. It is
+        validated against the six before it can reweight anything.
+
+        Static Phase 4 retired the suggest route; the box ranks in the browser.
+        """
+        client = (FE / "components" / "search" / "LiveSearch.jsx").read_text(encoding="utf-8")
+        self.assertIn("isAudience(as)", client)
+        self.assertFalse((FE / "app" / "api" / "search" / "suggest" / "route.js").exists())
 
     def test_the_anonymous_path_is_untouched(self):
         """Nothing about this phase may change what a visitor who never
         answered sees. `boost` stays undefined and the ranker skips it."""
-        route = (FE / "app" / "api" / "search" / "suggest" / "route.js").read_text(encoding="utf-8")
-        self.assertRegex(route, r"isAudience\(as\)\s*\?\s*boostFor\(as\)\s*:\s*undefined")
+        client = (FE / "components" / "search" / "LiveSearch.jsx").read_text(encoding="utf-8")
+        self.assertRegex(client, r"isAudience\(as\)\s*\?\s*boostFor\(as\)\s*:\s*undefined")
 
     def test_the_boost_reaches_the_ranker(self):
         """The chain the HTTP route delegates to, asserted link by link.
@@ -392,13 +395,19 @@ class SurfaceWiringTest(unittest.TestCase):
         actually DOES to real rows is covered against the real graph in
         PersonalisedRankingTest; this is the wiring between the two.
         """
-        route = (FE / "app" / "api" / "search" / "suggest" / "route.js").read_text(encoding="utf-8")
-        self.assertRegex(route, r"suggest\(q,\s*\{\s*boost\s*\}\)")
+        # Static site: the box calls the core directly (Phase 3); the HTTP
+        # route that used to sit in front of it was retired in Phase 4.
+        client = (FE / "components" / "search" / "LiveSearch.jsx").read_text(encoding="utf-8")
+        self.assertRegex(client, r"suggestIn\(index,\s*q,\s*\{\s*boost:")
 
         universal = (FE / "lib" / "search" / "universal.js").read_text(encoding="utf-8")
         self.assertRegex(universal, r"export async function suggest\([^)]*boost[^)]*\)")
-        self.assertRegex(universal, r"universalSearch\(q,\s*\{[^}]*boost[^}]*\}\)")
-        self.assertRegex(universal, r"rankEntities\(index,\s*q,\s*\{[^}]*boost[^}]*\}\)")
+        # Static site (Phase 3): the logic moved to lib/search/core.js, which the
+        # server wrappers and the browser box both call.
+        self.assertRegex(universal, r"suggestIn\([^)]*boost[^)]*\)")
+        core = (FE / "lib" / "search" / "core.js").read_text(encoding="utf-8")
+        self.assertRegex(core, r"rankIndex\(index,\s*q,\s*\{[^}]*boost[^}]*\}\)")
+        self.assertRegex(core, r"rankEntities\(index,\s*q,\s*\{[^}]*boost[^}]*\}\)")
 
 
 @unittest.skipUnless(NODE, NODE_REASON)
@@ -488,28 +497,25 @@ class PopularGoalsTest(unittest.TestCase):
 
 class ExploreWithoutAnAccountTest(unittest.TestCase):
     """Phase 9 says "after one click, personalize" — not "after one click,
-    authenticate". Every path off /get-started used to end at Google."""
+    authenticate". Every path off /get-started used to end at Google.
 
-    def page(self):
-        return (FE / "app" / "get-started" / "page.js").read_text(encoding="utf-8")
+    Static Phase 4 finished the job: there are no accounts. /get-started is a
+    permanent redirect to the assessment, and the knowledge needs no door."""
 
-    def test_the_knowledge_is_reachable_without_signing_in(self):
-        page = self.page()
-        self.assertIn("getstarted-explore-free", page)
-        self.assertIn('href="/knowledge"', page)
+    def test_get_started_goes_to_the_assessment(self):
+        from tests.static_site import REDIRECTS
+        self.assertFalse((FE / "app" / "get-started").exists())
+        self.assertEqual(REDIRECTS["/get-started"], "/discover")
 
-    def test_it_no_longer_calls_itself_step_one_of_three(self):
-        """A three-step funnel in front of a student who only wanted to know
-        whether we hold anything about welding."""
-        self.assertNotIn("STEP 1 OF 3", self.page())
-
-    def test_signing_in_still_works(self):
-        """The refinement removes the WALL, not the door. This page is still
-        the signup path and people who want an account still get one."""
-        page = self.page()
-        self.assertIn("signInWithOAuth", page)
-        self.assertIn("getstarted-signin-link", page)
-
+    def test_nothing_public_signs_anyone_in(self):
+        offenders = []
+        for root in (FE / "app", FE / "components"):
+            for path in list(root.rglob("*.js")) + list(root.rglob("*.jsx")):
+                if "admin" in path.parts or path.name in ("AppNavbar.jsx", "NotificationBell.jsx"):
+                    continue
+                if "signInWithOAuth" in path.read_text(encoding="utf-8"):
+                    offenders.append(str(path.relative_to(FE)))
+        self.assertEqual(offenders, [])
 
 class TransparentPersonalisationTest(unittest.TestCase):
     """Lightweight, explained, and easy to leave."""

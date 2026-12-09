@@ -1,0 +1,2347 @@
+{
+  "site": "http://localhost:3003",
+  "redirects": [
+    {
+      "from": "/collaborators",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/collaborators/agri",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/collaborators/ai-tech",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/collaborators/education",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/collaborators/healthcare",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/collaborators/manufacturing",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/district",
+      "to": "/districts",
+      "status": 301,
+      "location": "/districts",
+      "target_status": 200
+    },
+    {
+      "from": "/district-opportunity-index",
+      "to": "/districts",
+      "status": 301,
+      "location": "/districts",
+      "target_status": 200
+    },
+    {
+      "from": "/district/guntur",
+      "to": "/districts/guntur",
+      "status": 301,
+      "location": "/districts/guntur",
+      "target_status": 200
+    },
+    {
+      "from": "/district/hyderabad",
+      "to": "/districts/hyderabad",
+      "status": 301,
+      "location": "/districts/hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/district/karimnagar",
+      "to": "/districts/karimnagar",
+      "status": 301,
+      "location": "/districts/karimnagar",
+      "target_status": 200
+    },
+    {
+      "from": "/district/khammam",
+      "to": "/districts/khammam",
+      "status": 301,
+      "location": "/districts/khammam",
+      "target_status": 200
+    },
+    {
+      "from": "/district/kurnool",
+      "to": "/districts/kurnool",
+      "status": 301,
+      "location": "/districts/kurnool",
+      "target_status": 200
+    },
+    {
+      "from": "/district/medak",
+      "to": "/districts/medak",
+      "status": 301,
+      "location": "/districts/medak",
+      "target_status": 200
+    },
+    {
+      "from": "/district/nellore",
+      "to": "/districts/nellore",
+      "status": 301,
+      "location": "/districts/nellore",
+      "target_status": 200
+    },
+    {
+      "from": "/district/nizamabad",
+      "to": "/districts/nizamabad",
+      "status": 301,
+      "location": "/districts/nizamabad",
+      "target_status": 200
+    },
+    {
+      "from": "/district/sangareddy",
+      "to": "/districts/sangareddy",
+      "status": 301,
+      "location": "/districts/sangareddy",
+      "target_status": 200
+    },
+    {
+      "from": "/district/siddipet",
+      "to": "/districts/siddipet",
+      "status": 301,
+      "location": "/districts/siddipet",
+      "target_status": 200
+    },
+    {
+      "from": "/district/tirupati",
+      "to": "/districts/tirupati",
+      "status": 301,
+      "location": "/districts/tirupati",
+      "target_status": 200
+    },
+    {
+      "from": "/district/vijayawada",
+      "to": "/districts/vijayawada",
+      "status": 301,
+      "location": "/districts/vijayawada",
+      "target_status": 200
+    },
+    {
+      "from": "/district/visakhapatnam",
+      "to": "/districts/visakhapatnam",
+      "status": 301,
+      "location": "/districts/visakhapatnam",
+      "target_status": 200
+    },
+    {
+      "from": "/district/warangal",
+      "to": "/districts/warangal",
+      "status": 301,
+      "location": "/districts/warangal",
+      "target_status": 200
+    },
+    {
+      "from": "/explore",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/get-started",
+      "to": "/discover",
+      "status": 301,
+      "location": "/discover",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/districts/medak",
+      "to": "/knowledge/district/medak",
+      "status": 301,
+      "location": "/knowledge/district/medak",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/industries/agriculture-equipment",
+      "to": "/knowledge?type=industry",
+      "status": 301,
+      "location": "/knowledge?type=industry",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/industries/electronics",
+      "to": "/knowledge/industry/electronics",
+      "status": 301,
+      "location": "/knowledge/industry/electronics",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/industries/ev",
+      "to": "/knowledge/industry/electric-vehicles",
+      "status": 301,
+      "location": "/knowledge/industry/electric-vehicles",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/industries/food-processing",
+      "to": "/knowledge/industry/food-processing",
+      "status": 301,
+      "location": "/knowledge/industry/food-processing",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/industries/packaging",
+      "to": "/knowledge/msme/packaging-materials-unit",
+      "status": 301,
+      "location": "/knowledge/msme/packaging-materials-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/industries/pharma",
+      "to": "/knowledge?type=industry",
+      "status": 301,
+      "location": "/knowledge?type=industry",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/industries/renewable-energy",
+      "to": "/knowledge/industry/renewable-energy",
+      "status": 301,
+      "location": "/knowledge/industry/renewable-energy",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/industries/textiles",
+      "to": "/knowledge/industry/textiles-and-apparel",
+      "status": 301,
+      "location": "/knowledge/industry/textiles-and-apparel",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/agri-tools-fabrication",
+      "to": "/knowledge?type=business",
+      "status": 301,
+      "location": "/knowledge?type=business",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/cleanroom-consumables-supply",
+      "to": "/knowledge?type=business",
+      "status": 301,
+      "location": "/knowledge?type=business",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/corrugated-packaging-unit",
+      "to": "/knowledge/msme/packaging-materials-unit",
+      "status": 301,
+      "location": "/knowledge/msme/packaging-materials-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/dairy-value-added-products",
+      "to": "/knowledge?type=business",
+      "status": 301,
+      "location": "/knowledge?type=business",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/label-printing-unit",
+      "to": "/knowledge?type=business",
+      "status": 301,
+      "location": "/knowledge?type=business",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/led-light-assembly",
+      "to": "/knowledge?type=business",
+      "status": 301,
+      "location": "/knowledge?type=business",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/local-cold-storage-service",
+      "to": "/knowledge/msme/cold-storage-facility",
+      "status": 301,
+      "location": "/knowledge/msme/cold-storage-facility",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/millet-processing-unit",
+      "to": "/knowledge/msme/millet-processing-unit",
+      "status": 301,
+      "location": "/knowledge/msme/millet-processing-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/msme-machine-maintenance",
+      "to": "/knowledge?type=business",
+      "status": 301,
+      "location": "/knowledge?type=business",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/solar-installation-service",
+      "to": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "status": 301,
+      "location": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/solar-mount-fabrication",
+      "to": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "status": 301,
+      "location": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/spice-grinding-packing",
+      "to": "/knowledge/msme/spice-grinding-and-packing-unit",
+      "status": 301,
+      "location": "/knowledge/msme/spice-grinding-and-packing-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/sprayer-assembly-service",
+      "to": "/knowledge?type=business",
+      "status": 301,
+      "location": "/knowledge?type=business",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/wire-harness-assembly",
+      "to": "/knowledge?type=business",
+      "status": 301,
+      "location": "/knowledge?type=business",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/manufacturing/workwear-uniform-unit",
+      "to": "/knowledge/msme/garment-manufacturing-unit",
+      "status": 301,
+      "location": "/knowledge/msme/garment-manufacturing-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/products/corrugated-boxes",
+      "to": "/knowledge/msme/packaging-materials-unit",
+      "status": 301,
+      "location": "/knowledge/msme/packaging-materials-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/products/led-light-assembly",
+      "to": "/knowledge?type=msme",
+      "status": 301,
+      "location": "/knowledge?type=msme",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/products/millet-snacks",
+      "to": "/knowledge/msme/millet-processing-unit",
+      "status": 301,
+      "location": "/knowledge/msme/millet-processing-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/products/solar-mounting-structures",
+      "to": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "status": 301,
+      "location": "/knowledge/msme/solar-rooftop-epc-contractor",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/products/spice-powders",
+      "to": "/knowledge/msme/spice-grinding-and-packing-unit",
+      "status": 301,
+      "location": "/knowledge/msme/spice-grinding-and-packing-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/products/workwear-uniforms",
+      "to": "/knowledge/msme/garment-manufacturing-unit",
+      "status": 301,
+      "location": "/knowledge/msme/garment-manufacturing-unit",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/schemes/cgtmse",
+      "to": "/knowledge/scheme/credit-guarantee-fund-trust-for-micro-and-small-enterprises",
+      "status": 301,
+      "location": "/knowledge/scheme/credit-guarantee-fund-trust-for-micro-and-small-enterprises",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/schemes/msme-registration",
+      "to": "/knowledge?type=scheme",
+      "status": 301,
+      "location": "/knowledge?type=scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/schemes/mudra",
+      "to": "/knowledge/scheme/pradhan-mantri-mudra-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-mudra-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/schemes/pmegp",
+      "to": "/knowledge/scheme/prime-minister-s-employment-generation-programme",
+      "status": 301,
+      "location": "/knowledge/scheme/prime-minister-s-employment-generation-programme",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/schemes/stand-up-india",
+      "to": "/knowledge/scheme/stand-up-india-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/stand-up-india-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/schemes/startup-india",
+      "to": "/knowledge/scheme/startup-india-seed-fund-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/startup-india-seed-fund-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/accounting",
+      "to": "/knowledge?type=skill",
+      "status": 301,
+      "location": "/knowledge?type=skill",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/b2b-sales",
+      "to": "/knowledge?type=skill",
+      "status": 301,
+      "location": "/knowledge?type=skill",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/electronics-assembly",
+      "to": "/knowledge/skill/pcb-assembly-and-soldering",
+      "status": 301,
+      "location": "/knowledge/skill/pcb-assembly-and-soldering",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/fabrication",
+      "to": "/knowledge/skill/welding-mig-tig-arc",
+      "status": 301,
+      "location": "/knowledge/skill/welding-mig-tig-arc",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/food-safety",
+      "to": "/knowledge/skill/food-processing-and-preservation",
+      "status": 301,
+      "location": "/knowledge/skill/food-processing-and-preservation",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/logistics",
+      "to": "/knowledge/skill/supply-chain-logistics",
+      "status": 301,
+      "location": "/knowledge/skill/supply-chain-logistics",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/packaging",
+      "to": "/schemes/iip-indian-institute-of-package",
+      "status": 301,
+      "location": "/schemes/iip-indian-institute-of-package",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/quality-control",
+      "to": "/knowledge?type=skill",
+      "status": 301,
+      "location": "/knowledge?type=skill",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/retail-operations",
+      "to": "/knowledge?type=skill",
+      "status": 301,
+      "location": "/knowledge?type=skill",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/skills/solar-installation",
+      "to": "/knowledge/skill/solar-panel-installation-and-maintenance",
+      "status": 301,
+      "location": "/knowledge/skill/solar-panel-installation-and-maintenance",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/agri-equipment-fabricator",
+      "to": "/knowledge/skill/welding-mig-tig-arc",
+      "status": 301,
+      "location": "/knowledge/skill/welding-mig-tig-arc",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/b2b-sales-for-manufacturers",
+      "to": "/knowledge?type=provider",
+      "status": 301,
+      "location": "/knowledge?type=provider",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/electronics-assembly-operator",
+      "to": "/knowledge/skill/pcb-assembly-and-soldering",
+      "status": 301,
+      "location": "/knowledge/skill/pcb-assembly-and-soldering",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/food-processing-entrepreneur",
+      "to": "/knowledge/skill/food-processing-and-preservation",
+      "status": 301,
+      "location": "/knowledge/skill/food-processing-and-preservation",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/local-logistics-coordinator",
+      "to": "/knowledge/skill/supply-chain-logistics",
+      "status": 301,
+      "location": "/knowledge/skill/supply-chain-logistics",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/msme-accounting-basics",
+      "to": "/knowledge?type=provider",
+      "status": 301,
+      "location": "/knowledge?type=provider",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/packaging-unit-operator",
+      "to": "/schemes/iip-indian-institute-of-package",
+      "status": 301,
+      "location": "/schemes/iip-indian-institute-of-package",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/quality-control-assistant",
+      "to": "/knowledge?type=provider",
+      "status": 301,
+      "location": "/knowledge?type=provider",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/solar-installation-technician",
+      "to": "/knowledge/skill/solar-panel-installation-and-maintenance",
+      "status": 301,
+      "location": "/knowledge/skill/solar-panel-installation-and-maintenance",
+      "target_status": 200
+    },
+    {
+      "from": "/knowledge/training/textile-micro-unit-owner",
+      "to": "/knowledge/skill/garment-manufacturing-stitching",
+      "status": 301,
+      "location": "/knowledge/skill/garment-manufacturing-stitching",
+      "target_status": 200
+    },
+    {
+      "from": "/network",
+      "to": "/resources",
+      "status": 301,
+      "location": "/resources",
+      "target_status": 200
+    },
+    {
+      "from": "/network/collaborators",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh",
+      "to": "/districts",
+      "status": 301,
+      "location": "/districts",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/anantapur",
+      "to": "/business-ideas/anantapur",
+      "status": 301,
+      "location": "/business-ideas/anantapur",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/guntur",
+      "to": "/business-ideas/guntur",
+      "status": 301,
+      "location": "/business-ideas/guntur",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/kadapa",
+      "to": "/business-ideas/kadapa",
+      "status": 301,
+      "location": "/business-ideas/kadapa",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/kakinada",
+      "to": "/business-ideas/kakinada",
+      "status": 301,
+      "location": "/business-ideas/kakinada",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/kurnool",
+      "to": "/business-ideas/kurnool",
+      "status": 301,
+      "location": "/business-ideas/kurnool",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/nellore",
+      "to": "/business-ideas/nellore",
+      "status": 301,
+      "location": "/business-ideas/nellore",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/rajahmundry",
+      "to": "/business-ideas/rajahmundry",
+      "status": 301,
+      "location": "/business-ideas/rajahmundry",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/tirupati",
+      "to": "/business-ideas/tirupati",
+      "status": 301,
+      "location": "/business-ideas/tirupati",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/vijayawada",
+      "to": "/business-ideas/vijayawada",
+      "status": 301,
+      "location": "/business-ideas/vijayawada",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/andhra-pradesh/visakhapatnam",
+      "to": "/business-ideas/visakhapatnam",
+      "status": 301,
+      "location": "/business-ideas/visakhapatnam",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap",
+      "to": "/districts",
+      "status": 301,
+      "location": "/districts",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/anantapur",
+      "to": "/business-ideas/anantapur",
+      "status": 301,
+      "location": "/business-ideas/anantapur",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/guntur",
+      "to": "/business-ideas/guntur",
+      "status": 301,
+      "location": "/business-ideas/guntur",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/kadapa",
+      "to": "/business-ideas/kadapa",
+      "status": 301,
+      "location": "/business-ideas/kadapa",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/kakinada",
+      "to": "/business-ideas/kakinada",
+      "status": 301,
+      "location": "/business-ideas/kakinada",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/kurnool",
+      "to": "/business-ideas/kurnool",
+      "status": 301,
+      "location": "/business-ideas/kurnool",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/nellore",
+      "to": "/business-ideas/nellore",
+      "status": 301,
+      "location": "/business-ideas/nellore",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/rajahmundry",
+      "to": "/business-ideas/rajahmundry",
+      "status": 301,
+      "location": "/business-ideas/rajahmundry",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/tirupati",
+      "to": "/business-ideas/tirupati",
+      "status": 301,
+      "location": "/business-ideas/tirupati",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/vijayawada",
+      "to": "/business-ideas/vijayawada",
+      "status": 301,
+      "location": "/business-ideas/vijayawada",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/ap/visakhapatnam",
+      "to": "/business-ideas/visakhapatnam",
+      "status": 301,
+      "location": "/business-ideas/visakhapatnam",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana",
+      "to": "/districts",
+      "status": 301,
+      "location": "/districts",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/hyderabad",
+      "to": "/business-ideas/hyderabad",
+      "status": 301,
+      "location": "/business-ideas/hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/karimnagar",
+      "to": "/business-ideas/karimnagar",
+      "status": 301,
+      "location": "/business-ideas/karimnagar",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/khammam",
+      "to": "/business-ideas/khammam",
+      "status": 301,
+      "location": "/business-ideas/khammam",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/mahabubnagar",
+      "to": "/business-ideas/mahabubnagar",
+      "status": 301,
+      "location": "/business-ideas/mahabubnagar",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/medak",
+      "to": "/business-ideas/medak",
+      "status": 301,
+      "location": "/business-ideas/medak",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/medchal",
+      "to": "/business-ideas/medchal",
+      "status": 301,
+      "location": "/business-ideas/medchal",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/nalgonda",
+      "to": "/business-ideas/nalgonda",
+      "status": 301,
+      "location": "/business-ideas/nalgonda",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/nizamabad",
+      "to": "/business-ideas/nizamabad",
+      "status": 301,
+      "location": "/business-ideas/nizamabad",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/rangareddy",
+      "to": "/business-ideas/rangareddy",
+      "status": 301,
+      "location": "/business-ideas/rangareddy",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/sangareddy",
+      "to": "/business-ideas/sangareddy",
+      "status": 301,
+      "location": "/business-ideas/sangareddy",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/siddipet",
+      "to": "/business-ideas/siddipet",
+      "status": 301,
+      "location": "/business-ideas/siddipet",
+      "target_status": 200
+    },
+    {
+      "from": "/opportunities/telangana/warangal",
+      "to": "/business-ideas/warangal",
+      "status": 301,
+      "location": "/business-ideas/warangal",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/acharya-n-g-ranga-agricultural-university",
+      "to": "/knowledge/institution/acharya-n-g-ranga-agricultural-university",
+      "status": 301,
+      "location": "/knowledge/institution/acharya-n-g-ranga-agricultural-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/acharya-nagarjuna-university",
+      "to": "/knowledge/institution/acharya-nagarjuna-university",
+      "status": 301,
+      "location": "/knowledge/institution/acharya-nagarjuna-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/adikavi-nannaya-university",
+      "to": "/knowledge/institution/adikavi-nannaya-university",
+      "status": 301,
+      "location": "/knowledge/institution/adikavi-nannaya-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/andhra-university",
+      "to": "/knowledge/institution/andhra-university",
+      "status": 301,
+      "location": "/knowledge/institution/andhra-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/angel-investors-and-angel-networks",
+      "to": "/knowledge/bank/angel-investors-and-angel-networks",
+      "status": 301,
+      "location": "/knowledge/bank/angel-investors-and-angel-networks",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/anurag-university",
+      "to": "/knowledge/institution/anurag-university",
+      "status": 301,
+      "location": "/knowledge/institution/anurag-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/apssdc-andhra-pradesh-state-skill-development-corporation",
+      "to": "/knowledge/provider/apssdc-andhra-pradesh-state-skill-development-corporation",
+      "status": 301,
+      "location": "/knowledge/provider/apssdc-andhra-pradesh-state-skill-development-corporation",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/bank-of-baroda",
+      "to": "/knowledge/bank/bank-of-baroda",
+      "status": 301,
+      "location": "/knowledge/bank/bank-of-baroda",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/bits-pilani-hyderabad-campus",
+      "to": "/knowledge/institution/bits-pilani-hyderabad-campus",
+      "status": 301,
+      "location": "/knowledge/institution/bits-pilani-hyderabad-campus",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/cadd-centre-training-services",
+      "to": "/knowledge/provider/cadd-centre-training-services",
+      "status": 301,
+      "location": "/knowledge/provider/cadd-centre-training-services",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/canara-bank",
+      "to": "/knowledge/bank/canara-bank",
+      "status": 301,
+      "location": "/knowledge/bank/canara-bank",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/central-tribal-university-of-andhra-pradesh",
+      "to": "/knowledge/institution/central-tribal-university-of-andhra-pradesh",
+      "status": 301,
+      "location": "/knowledge/institution/central-tribal-university-of-andhra-pradesh",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/central-university-of-andhra-pradesh",
+      "to": "/knowledge/institution/central-university-of-andhra-pradesh",
+      "status": 301,
+      "location": "/knowledge/institution/central-university-of-andhra-pradesh",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/cgtmse-guarantee-cover",
+      "to": "/knowledge/bank/cgtmse-guarantee-cover",
+      "status": 301,
+      "location": "/knowledge/bank/cgtmse-guarantee-cover",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/damodaram-sanjivayya-national-law-university",
+      "to": "/knowledge/institution/damodaram-sanjivayya-national-law-university",
+      "status": 301,
+      "location": "/knowledge/institution/damodaram-sanjivayya-national-law-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/dgt-directorate-general-of-training",
+      "to": "/knowledge/provider/dgt-directorate-general-of-training",
+      "status": 301,
+      "location": "/knowledge/provider/dgt-directorate-general-of-training",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/district-central-cooperative-banks",
+      "to": "/knowledge/bank/district-central-cooperative-banks",
+      "status": 301,
+      "location": "/knowledge/bank/district-central-cooperative-banks",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/dr-b-r-ambedkar-open-university",
+      "to": "/knowledge/institution/dr-b-r-ambedkar-open-university",
+      "status": 301,
+      "location": "/knowledge/institution/dr-b-r-ambedkar-open-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/dr-b-r-ambedkar-university-srikakulam",
+      "to": "/knowledge/institution/dr-b-r-ambedkar-university-srikakulam",
+      "status": 301,
+      "location": "/knowledge/institution/dr-b-r-ambedkar-university-srikakulam",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/dr-ntr-university-of-health-sciences",
+      "to": "/knowledge/institution/dr-ntr-university-of-health-sciences",
+      "status": 301,
+      "location": "/knowledge/institution/dr-ntr-university-of-health-sciences",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/dr-y-s-r-horticultural-university",
+      "to": "/knowledge/institution/dr-y-s-r-horticultural-university",
+      "status": 301,
+      "location": "/knowledge/institution/dr-y-s-r-horticultural-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/dravidian-university",
+      "to": "/knowledge/institution/dravidian-university",
+      "status": 301,
+      "location": "/knowledge/institution/dravidian-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/engineering-colleges-aicte-community-college-scheme-vocational-add-on-programmes",
+      "to": "/knowledge/provider/engineering-colleges-aicte-community-college-scheme-vocational-add-on-programmes",
+      "status": 301,
+      "location": "/knowledge/provider/engineering-colleges-aicte-community-college-scheme-vocational-add-on-programmes",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/english-and-foreign-languages-university",
+      "to": "/knowledge/institution/english-and-foreign-languages-university",
+      "status": 301,
+      "location": "/knowledge/institution/english-and-foreign-languages-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/futureskills-prime-meity-nasscom",
+      "to": "/knowledge/provider/futureskills-prime-meity-nasscom",
+      "status": 301,
+      "location": "/knowledge/provider/futureskills-prime-meity-nasscom",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/gitam-deemed-to-be-university",
+      "to": "/knowledge/institution/gitam-deemed-to-be-university",
+      "status": 301,
+      "location": "/knowledge/institution/gitam-deemed-to-be-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/government-polytechnic-masab-tank-hyderabad",
+      "to": "/knowledge/provider/government-polytechnic-masab-tank-hyderabad",
+      "status": 301,
+      "location": "/knowledge/provider/government-polytechnic-masab-tank-hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/icfai-foundation-for-higher-education",
+      "to": "/knowledge/institution/icfai-foundation-for-higher-education",
+      "status": 301,
+      "location": "/knowledge/institution/icfai-foundation-for-higher-education",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/indian-institute-of-science-education-and-research-tirupati",
+      "to": "/knowledge/institution/indian-institute-of-science-education-and-research-tirupati",
+      "status": 301,
+      "location": "/knowledge/institution/indian-institute-of-science-education-and-research-tirupati",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/indian-institute-of-technology-hyderabad",
+      "to": "/knowledge/institution/indian-institute-of-technology-hyderabad",
+      "status": 301,
+      "location": "/knowledge/institution/indian-institute-of-technology-hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/indian-institute-of-technology-tirupati",
+      "to": "/knowledge/institution/indian-institute-of-technology-tirupati",
+      "status": 301,
+      "location": "/knowledge/institution/indian-institute-of-technology-tirupati",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/industrial-training-institutes-iti-andhra-pradesh",
+      "to": "/knowledge/provider/industrial-training-institutes-iti-andhra-pradesh",
+      "status": 301,
+      "location": "/knowledge/provider/industrial-training-institutes-iti-andhra-pradesh",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/industrial-training-institutes-iti-telangana",
+      "to": "/knowledge/provider/industrial-training-institutes-iti-telangana",
+      "status": 301,
+      "location": "/knowledge/provider/industrial-training-institutes-iti-telangana",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/international-institute-of-information-technology-hyderabad",
+      "to": "/knowledge/institution/international-institute-of-information-technology-hyderabad",
+      "status": 301,
+      "location": "/knowledge/institution/international-institute-of-information-technology-hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/jawaharlal-nehru-architecture-and-fine-arts-university",
+      "to": "/knowledge/institution/jawaharlal-nehru-architecture-and-fine-arts-university",
+      "status": 301,
+      "location": "/knowledge/institution/jawaharlal-nehru-architecture-and-fine-arts-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/jawaharlal-nehru-technological-university-anantapur",
+      "to": "/knowledge/institution/jawaharlal-nehru-technological-university-anantapur",
+      "status": 301,
+      "location": "/knowledge/institution/jawaharlal-nehru-technological-university-anantapur",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/jawaharlal-nehru-technological-university-gurajada-vizianagaram",
+      "to": "/knowledge/institution/jawaharlal-nehru-technological-university-gurajada-vizianagaram",
+      "status": 301,
+      "location": "/knowledge/institution/jawaharlal-nehru-technological-university-gurajada-vizianagaram",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/jawaharlal-nehru-technological-university-hyderabad",
+      "to": "/knowledge/institution/jawaharlal-nehru-technological-university-hyderabad",
+      "status": 301,
+      "location": "/knowledge/institution/jawaharlal-nehru-technological-university-hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/jawaharlal-nehru-technological-university-kakinada",
+      "to": "/knowledge/institution/jawaharlal-nehru-technological-university-kakinada",
+      "status": 301,
+      "location": "/knowledge/institution/jawaharlal-nehru-technological-university-kakinada",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/kakatiya-university",
+      "to": "/knowledge/institution/kakatiya-university",
+      "status": 301,
+      "location": "/knowledge/institution/kakatiya-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/kaloji-narayana-rao-university-of-health-sciences",
+      "to": "/knowledge/institution/kaloji-narayana-rao-university-of-health-sciences",
+      "status": 301,
+      "location": "/knowledge/institution/kaloji-narayana-rao-university-of-health-sciences",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/koneru-lakshmaiah-education-foundation-kl-university",
+      "to": "/knowledge/institution/koneru-lakshmaiah-education-foundation-kl-university",
+      "status": 301,
+      "location": "/knowledge/institution/koneru-lakshmaiah-education-foundation-kl-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/krishna-university",
+      "to": "/knowledge/institution/krishna-university",
+      "status": 301,
+      "location": "/knowledge/institution/krishna-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/mahatma-gandhi-university-telangana",
+      "to": "/knowledge/institution/mahatma-gandhi-university-telangana",
+      "status": 301,
+      "location": "/knowledge/institution/mahatma-gandhi-university-telangana",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/mahindra-university",
+      "to": "/knowledge/institution/mahindra-university",
+      "status": 301,
+      "location": "/knowledge/institution/mahindra-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/malla-reddy-university",
+      "to": "/knowledge/institution/malla-reddy-university",
+      "status": 301,
+      "location": "/knowledge/institution/malla-reddy-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/maruti-suzuki-automobile-skill-enhancement-centres-asec",
+      "to": "/knowledge/provider/maruti-suzuki-automobile-skill-enhancement-centres-asec",
+      "status": 301,
+      "location": "/knowledge/provider/maruti-suzuki-automobile-skill-enhancement-centres-asec",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/maruti-suzuki-training-academy-msta-nsdc-training-partner",
+      "to": "/knowledge/provider/maruti-suzuki-training-academy-msta-nsdc-training-partner",
+      "status": 301,
+      "location": "/knowledge/provider/maruti-suzuki-training-academy-msta-nsdc-training-partner",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/maulana-azad-national-urdu-university",
+      "to": "/knowledge/institution/maulana-azad-national-urdu-university",
+      "status": 301,
+      "location": "/knowledge/institution/maulana-azad-national-urdu-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/nabard",
+      "to": "/knowledge/bank/nabard",
+      "status": 301,
+      "location": "/knowledge/bank/nabard",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/nalsar-university-of-law",
+      "to": "/knowledge/institution/nalsar-university-of-law",
+      "status": 301,
+      "location": "/knowledge/institution/nalsar-university-of-law",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/national-academy-of-construction-nac-hyderabad",
+      "to": "/knowledge/provider/national-academy-of-construction-nac-hyderabad",
+      "status": 301,
+      "location": "/knowledge/provider/national-academy-of-construction-nac-hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/national-institute-of-technology-andhra-pradesh",
+      "to": "/knowledge/institution/national-institute-of-technology-andhra-pradesh",
+      "status": 301,
+      "location": "/knowledge/institution/national-institute-of-technology-andhra-pradesh",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/national-institute-of-technology-warangal",
+      "to": "/knowledge/institution/national-institute-of-technology-warangal",
+      "status": 301,
+      "location": "/knowledge/institution/national-institute-of-technology-warangal",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/national-sanskrit-university-tirupati",
+      "to": "/knowledge/institution/national-sanskrit-university-tirupati",
+      "status": 301,
+      "location": "/knowledge/institution/national-sanskrit-university-tirupati",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/national-skill-training-institutes-nsti-and-nsti-women-network-dgt",
+      "to": "/knowledge/provider/national-skill-training-institutes-nsti-and-nsti-women-network-dgt",
+      "status": 301,
+      "location": "/knowledge/provider/national-skill-training-institutes-nsti-and-nsti-women-network-dgt",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/nielit-hyderabad-centre",
+      "to": "/knowledge/provider/nielit-hyderabad-centre",
+      "status": 301,
+      "location": "/knowledge/provider/nielit-hyderabad-centre",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/niit",
+      "to": "/knowledge/provider/niit",
+      "status": 301,
+      "location": "/knowledge/provider/niit",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/nptel-national-programme-on-technology-enhanced-learning",
+      "to": "/knowledge/provider/nptel-national-programme-on-technology-enhanced-learning",
+      "status": 301,
+      "location": "/knowledge/provider/nptel-national-programme-on-technology-enhanced-learning",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/nsdc-national-skill-development-corporation",
+      "to": "/knowledge/provider/nsdc-national-skill-development-corporation",
+      "status": 301,
+      "location": "/knowledge/provider/nsdc-national-skill-development-corporation",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/nsic-national-small-industries-corporation",
+      "to": "/knowledge/bank/nsic-national-small-industries-corporation",
+      "status": 301,
+      "location": "/knowledge/bank/nsic-national-small-industries-corporation",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/nsic-support-schemes",
+      "to": "/knowledge/bank/nsic-support-schemes",
+      "status": 301,
+      "location": "/knowledge/bank/nsic-support-schemes",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/osmania-university",
+      "to": "/knowledge/institution/osmania-university",
+      "status": 301,
+      "location": "/knowledge/institution/osmania-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/p-v-narsimha-rao-telangana-veterinary-university",
+      "to": "/knowledge/institution/p-v-narsimha-rao-telangana-veterinary-university",
+      "status": 301,
+      "location": "/knowledge/institution/p-v-narsimha-rao-telangana-veterinary-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/palamuru-university",
+      "to": "/knowledge/institution/palamuru-university",
+      "status": 301,
+      "location": "/knowledge/institution/palamuru-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/pmegp-margin-money-subsidy",
+      "to": "/knowledge/bank/pmegp-margin-money-subsidy",
+      "status": 301,
+      "location": "/knowledge/bank/pmegp-margin-money-subsidy",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/polytechnic-colleges-sbtet-andhra-pradesh",
+      "to": "/knowledge/provider/polytechnic-colleges-sbtet-andhra-pradesh",
+      "status": 301,
+      "location": "/knowledge/provider/polytechnic-colleges-sbtet-andhra-pradesh",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/polytechnic-colleges-sbtet-telangana",
+      "to": "/knowledge/provider/polytechnic-colleges-sbtet-telangana",
+      "status": 301,
+      "location": "/knowledge/provider/polytechnic-colleges-sbtet-telangana",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/potti-sreeramulu-telugu-university",
+      "to": "/knowledge/institution/potti-sreeramulu-telugu-university",
+      "status": 301,
+      "location": "/knowledge/institution/potti-sreeramulu-telugu-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/pradhan-mantri-kaushal-kendra-pmkk-network",
+      "to": "/knowledge/provider/pradhan-mantri-kaushal-kendra-pmkk-network",
+      "status": 301,
+      "location": "/knowledge/provider/pradhan-mantri-kaushal-kendra-pmkk-network",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/pradhan-mantri-mudra-yojana",
+      "to": "/knowledge/bank/pradhan-mantri-mudra-yojana",
+      "status": 301,
+      "location": "/knowledge/bank/pradhan-mantri-mudra-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/primary-agricultural-credit-societies-pacs",
+      "to": "/knowledge/bank/primary-agricultural-credit-societies-pacs",
+      "status": 301,
+      "location": "/knowledge/bank/primary-agricultural-credit-societies-pacs",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/professor-jayashankar-telangana-state-agricultural-university",
+      "to": "/knowledge/institution/professor-jayashankar-telangana-state-agricultural-university",
+      "status": 301,
+      "location": "/knowledge/institution/professor-jayashankar-telangana-state-agricultural-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/punjab-national-bank",
+      "to": "/knowledge/bank/punjab-national-bank",
+      "status": 301,
+      "location": "/knowledge/bank/punjab-national-bank",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/rajiv-gandhi-university-of-knowledge-technologies-basar",
+      "to": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-basar",
+      "status": 301,
+      "location": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-basar",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/rajiv-gandhi-university-of-knowledge-technologies-dr-apj-abdul-kalam-iiit-ongole",
+      "to": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-dr-apj-abdul-kalam-iiit-ongole",
+      "status": 301,
+      "location": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-dr-apj-abdul-kalam-iiit-ongole",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/rajiv-gandhi-university-of-knowledge-technologies-nuzvid",
+      "to": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-nuzvid",
+      "status": 301,
+      "location": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-nuzvid",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/rajiv-gandhi-university-of-knowledge-technologies-rk-valley",
+      "to": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-rk-valley",
+      "status": 301,
+      "location": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-rk-valley",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/rajiv-gandhi-university-of-knowledge-technologies-srikakulam",
+      "to": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-srikakulam",
+      "status": 301,
+      "location": "/knowledge/institution/rajiv-gandhi-university-of-knowledge-technologies-srikakulam",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/rayalaseema-university",
+      "to": "/knowledge/institution/rayalaseema-university",
+      "status": 301,
+      "location": "/knowledge/institution/rayalaseema-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/regional-rural-banks",
+      "to": "/knowledge/bank/regional-rural-banks",
+      "status": 301,
+      "location": "/knowledge/bank/regional-rural-banks",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/satavahana-university",
+      "to": "/knowledge/institution/satavahana-university",
+      "status": 301,
+      "location": "/knowledge/institution/satavahana-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/scheduled-commercial-banks",
+      "to": "/knowledge/bank/scheduled-commercial-banks",
+      "status": 301,
+      "location": "/knowledge/bank/scheduled-commercial-banks",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sidbi",
+      "to": "/knowledge/bank/sidbi",
+      "status": 301,
+      "location": "/knowledge/bank/sidbi",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/siemens-centres-of-excellence-coe-andhra-pradesh-apssdc-partnership",
+      "to": "/knowledge/provider/siemens-centres-of-excellence-coe-andhra-pradesh-apssdc-partnership",
+      "status": 301,
+      "location": "/knowledge/provider/siemens-centres-of-excellence-coe-andhra-pradesh-apssdc-partnership",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/skill-india-digital-hub-sidh",
+      "to": "/knowledge/provider/skill-india-digital-hub-sidh",
+      "status": 301,
+      "location": "/knowledge/provider/skill-india-digital-hub-sidh",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/small-finance-banks",
+      "to": "/knowledge/bank/small-finance-banks",
+      "status": 301,
+      "location": "/knowledge/bank/small-finance-banks",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sr-university",
+      "to": "/knowledge/institution/sr-university",
+      "status": 301,
+      "location": "/knowledge/institution/sr-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sreenidhi-university",
+      "to": "/knowledge/institution/sreenidhi-university",
+      "status": 301,
+      "location": "/knowledge/institution/sreenidhi-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sri-krishnadevaraya-university",
+      "to": "/knowledge/institution/sri-krishnadevaraya-university",
+      "status": 301,
+      "location": "/knowledge/institution/sri-krishnadevaraya-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sri-padmavati-mahila-visvavidyalayam-women-s-university",
+      "to": "/knowledge/institution/sri-padmavati-mahila-visvavidyalayam-women-s-university",
+      "status": 301,
+      "location": "/knowledge/institution/sri-padmavati-mahila-visvavidyalayam-women-s-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sri-sathya-sai-institute-of-higher-learning",
+      "to": "/knowledge/institution/sri-sathya-sai-institute-of-higher-learning",
+      "status": 301,
+      "location": "/knowledge/institution/sri-sathya-sai-institute-of-higher-learning",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sri-venkateswara-institute-of-medical-sciences-svims",
+      "to": "/knowledge/institution/sri-venkateswara-institute-of-medical-sciences-svims",
+      "status": 301,
+      "location": "/knowledge/institution/sri-venkateswara-institute-of-medical-sciences-svims",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sri-venkateswara-university",
+      "to": "/knowledge/institution/sri-venkateswara-university",
+      "status": 301,
+      "location": "/knowledge/institution/sri-venkateswara-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/sri-venkateswara-veterinary-university",
+      "to": "/knowledge/institution/sri-venkateswara-veterinary-university",
+      "status": 301,
+      "location": "/knowledge/institution/sri-venkateswara-veterinary-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/srm-university-ap",
+      "to": "/knowledge/institution/srm-university-ap",
+      "status": 301,
+      "location": "/knowledge/institution/srm-university-ap",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/stand-up-india",
+      "to": "/knowledge/bank/stand-up-india",
+      "status": 301,
+      "location": "/knowledge/bank/stand-up-india",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/state-bank-of-india",
+      "to": "/knowledge/bank/state-bank-of-india",
+      "status": 301,
+      "location": "/knowledge/bank/state-bank-of-india",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/state-finance-corporations",
+      "to": "/knowledge/bank/state-finance-corporations",
+      "status": 301,
+      "location": "/knowledge/bank/state-finance-corporations",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/swayam-study-webs-of-active-learning-for-young-aspiring-minds",
+      "to": "/knowledge/provider/swayam-study-webs-of-active-learning-for-young-aspiring-minds",
+      "status": 301,
+      "location": "/knowledge/provider/swayam-study-webs-of-active-learning-for-young-aspiring-minds",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/task-telangana-academy-for-skill-and-knowledge",
+      "to": "/knowledge/provider/task-telangana-academy-for-skill-and-knowledge",
+      "status": 301,
+      "location": "/knowledge/provider/task-telangana-academy-for-skill-and-knowledge",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/telangana-university",
+      "to": "/knowledge/institution/telangana-university",
+      "status": 301,
+      "location": "/knowledge/institution/telangana-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/union-bank-of-india",
+      "to": "/knowledge/bank/union-bank-of-india",
+      "status": 301,
+      "location": "/knowledge/bank/union-bank-of-india",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/university-of-hyderabad",
+      "to": "/knowledge/institution/university-of-hyderabad",
+      "status": 301,
+      "location": "/knowledge/institution/university-of-hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/upgrad",
+      "to": "/knowledge/provider/upgrad",
+      "status": 301,
+      "location": "/knowledge/provider/upgrad",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/venture-capital-and-sidbi-fund-of-funds",
+      "to": "/knowledge/bank/venture-capital-and-sidbi-fund-of-funds",
+      "status": 301,
+      "location": "/knowledge/bank/venture-capital-and-sidbi-fund-of-funds",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/vignan-s-foundation-for-science-technology-and-research-vfstr",
+      "to": "/knowledge/institution/vignan-s-foundation-for-science-technology-and-research-vfstr",
+      "status": 301,
+      "location": "/knowledge/institution/vignan-s-foundation-for-science-technology-and-research-vfstr",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/vikrama-simhapuri-university",
+      "to": "/knowledge/institution/vikrama-simhapuri-university",
+      "status": 301,
+      "location": "/knowledge/institution/vikrama-simhapuri-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/vit-ap-university",
+      "to": "/knowledge/institution/vit-ap-university",
+      "status": 301,
+      "location": "/knowledge/institution/vit-ap-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/woxsen-university",
+      "to": "/knowledge/institution/woxsen-university",
+      "status": 301,
+      "location": "/knowledge/institution/woxsen-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/yogi-vemana-university",
+      "to": "/knowledge/institution/yogi-vemana-university",
+      "status": 301,
+      "location": "/knowledge/institution/yogi-vemana-university",
+      "target_status": 200
+    },
+    {
+      "from": "/resources/young-india-skills-university-yisu-hyderabad",
+      "to": "/knowledge/provider/young-india-skills-university-yisu-hyderabad",
+      "status": 301,
+      "location": "/knowledge/provider/young-india-skills-university-yisu-hyderabad",
+      "target_status": 200
+    },
+    {
+      "from": "/roadmaps",
+      "to": "/ideas",
+      "status": 301,
+      "location": "/ideas",
+      "target_status": 200
+    },
+    {
+      "from": "/scale",
+      "to": "/manufacturing",
+      "status": 301,
+      "location": "/manufacturing",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/agriculture-infrastructure-fund",
+      "to": "/knowledge/scheme/agriculture-infrastructure-fund",
+      "status": 301,
+      "location": "/knowledge/scheme/agriculture-infrastructure-fund",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/atal-pension-yojana",
+      "to": "/knowledge/scheme/atal-pension-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/atal-pension-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/ayushman-bharat-health-and-wellness-centres",
+      "to": "/knowledge/scheme/ayushman-bharat-health-and-wellness-centres",
+      "status": 301,
+      "location": "/knowledge/scheme/ayushman-bharat-health-and-wellness-centres",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/ayushman-bharat-pradhan-mantri-jan-arogya-yojana",
+      "to": "/knowledge/scheme/ayushman-bharat-pradhan-mantri-jan-arogya-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/ayushman-bharat-pradhan-mantri-jan-arogya-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/central-sector-scheme-of-scholarships-for-college-and-university-students",
+      "to": "/knowledge/scheme/central-sector-scheme-of-scholarships-for-college-and-university-students",
+      "status": 301,
+      "location": "/knowledge/scheme/central-sector-scheme-of-scholarships-for-college-and-university-students",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/credit-guarantee-fund-trust-for-micro-and-small-enterprises",
+      "to": "/knowledge/scheme/credit-guarantee-fund-trust-for-micro-and-small-enterprises",
+      "status": 301,
+      "location": "/knowledge/scheme/credit-guarantee-fund-trust-for-micro-and-small-enterprises",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/deen-dayal-upadhyaya-grameen-kaushalya-yojana",
+      "to": "/knowledge/scheme/deen-dayal-upadhyaya-grameen-kaushalya-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/deen-dayal-upadhyaya-grameen-kaushalya-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/deendayal-antyodaya-yojana-national-rural-livelihoods-mission",
+      "to": "/knowledge/scheme/deendayal-antyodaya-yojana-national-rural-livelihoods-mission",
+      "status": 301,
+      "location": "/knowledge/scheme/deendayal-antyodaya-yojana-national-rural-livelihoods-mission",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/kisan-credit-card",
+      "to": "/knowledge/scheme/kisan-credit-card",
+      "status": 301,
+      "location": "/knowledge/scheme/kisan-credit-card",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/mahatma-gandhi-national-rural-employment-guarantee-scheme",
+      "to": "/knowledge/scheme/mahatma-gandhi-national-rural-employment-guarantee-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/mahatma-gandhi-national-rural-employment-guarantee-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/national-food-security-act-entitlements-public-distribution-system",
+      "to": "/knowledge/scheme/national-food-security-act-entitlements-public-distribution-system",
+      "status": 301,
+      "location": "/knowledge/scheme/national-food-security-act-entitlements-public-distribution-system",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/national-means-cum-merit-scholarship-scheme",
+      "to": "/knowledge/scheme/national-means-cum-merit-scholarship-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/national-means-cum-merit-scholarship-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/national-social-assistance-programme",
+      "to": "/knowledge/scheme/national-social-assistance-programme",
+      "status": 301,
+      "location": "/knowledge/scheme/national-social-assistance-programme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/paramparagat-krishi-vikas-yojana",
+      "to": "/knowledge/scheme/paramparagat-krishi-vikas-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/paramparagat-krishi-vikas-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pm-formalisation-of-micro-food-processing-enterprises",
+      "to": "/knowledge/scheme/pm-formalisation-of-micro-food-processing-enterprises",
+      "status": 301,
+      "location": "/knowledge/scheme/pm-formalisation-of-micro-food-processing-enterprises",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pm-poshan-shakti-nirman",
+      "to": "/knowledge/scheme/pm-poshan-shakti-nirman",
+      "status": 301,
+      "location": "/knowledge/scheme/pm-poshan-shakti-nirman",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pm-surya-ghar-muft-bijli-yojana",
+      "to": "/knowledge/scheme/pm-surya-ghar-muft-bijli-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/pm-surya-ghar-muft-bijli-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pm-vishwakarma",
+      "to": "/knowledge/scheme/pm-vishwakarma",
+      "status": 301,
+      "location": "/knowledge/scheme/pm-vishwakarma",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pm-young-achievers-scholarship-award-scheme-for-vibrant-india",
+      "to": "/knowledge/scheme/pm-young-achievers-scholarship-award-scheme-for-vibrant-india",
+      "status": 301,
+      "location": "/knowledge/scheme/pm-young-achievers-scholarship-award-scheme-for-vibrant-india",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/post-matric-scholarship-for-scheduled-caste-students",
+      "to": "/knowledge/scheme/post-matric-scholarship-for-scheduled-caste-students",
+      "status": 301,
+      "location": "/knowledge/scheme/post-matric-scholarship-for-scheduled-caste-students",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-awas-yojana-gramin",
+      "to": "/knowledge/scheme/pradhan-mantri-awas-yojana-gramin",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-awas-yojana-gramin",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-awas-yojana-urban",
+      "to": "/knowledge/scheme/pradhan-mantri-awas-yojana-urban",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-awas-yojana-urban",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-fasal-bima-yojana",
+      "to": "/knowledge/scheme/pradhan-mantri-fasal-bima-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-fasal-bima-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-jan-dhan-yojana",
+      "to": "/knowledge/scheme/pradhan-mantri-jan-dhan-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-jan-dhan-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-jeevan-jyoti-bima-yojana",
+      "to": "/knowledge/scheme/pradhan-mantri-jeevan-jyoti-bima-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-jeevan-jyoti-bima-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-kaushal-vikas-yojana-4-0",
+      "to": "/knowledge/scheme/pradhan-mantri-kaushal-vikas-yojana-4-0",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-kaushal-vikas-yojana-4-0",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-kisan-samman-nidhi",
+      "to": "/knowledge/scheme/pradhan-mantri-kisan-samman-nidhi",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-kisan-samman-nidhi",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyan",
+      "to": "/knowledge/scheme/pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyan",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-kisan-urja-suraksha-evam-utthaan-mahabhiyan",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-krishi-sinchayee-yojana",
+      "to": "/knowledge/scheme/pradhan-mantri-krishi-sinchayee-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-krishi-sinchayee-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-matru-vandana-yojana",
+      "to": "/knowledge/scheme/pradhan-mantri-matru-vandana-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-matru-vandana-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-national-apprenticeship-promotion-scheme",
+      "to": "/knowledge/scheme/pradhan-mantri-national-apprenticeship-promotion-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-national-apprenticeship-promotion-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/pradhan-mantri-suraksha-bima-yojana",
+      "to": "/knowledge/scheme/pradhan-mantri-suraksha-bima-yojana",
+      "status": 301,
+      "location": "/knowledge/scheme/pradhan-mantri-suraksha-bima-yojana",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/prime-minister-s-employment-generation-programme",
+      "to": "/knowledge/scheme/prime-minister-s-employment-generation-programme",
+      "status": 301,
+      "location": "/knowledge/scheme/prime-minister-s-employment-generation-programme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/samagra-shiksha",
+      "to": "/knowledge/scheme/samagra-shiksha",
+      "status": 301,
+      "location": "/knowledge/scheme/samagra-shiksha",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/skill-loan-scheme",
+      "to": "/knowledge/scheme/skill-loan-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/skill-loan-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/soil-health-card-scheme",
+      "to": "/knowledge/scheme/soil-health-card-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/soil-health-card-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/stand-up-india-scheme",
+      "to": "/knowledge/scheme/stand-up-india-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/stand-up-india-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/startup-india-seed-fund-scheme",
+      "to": "/knowledge/scheme/startup-india-seed-fund-scheme",
+      "status": 301,
+      "location": "/knowledge/scheme/startup-india-seed-fund-scheme",
+      "target_status": 200
+    },
+    {
+      "from": "/schemes/sub-mission-on-agricultural-mechanization",
+      "to": "/knowledge/scheme/sub-mission-on-agricultural-mechanization",
+      "status": 301,
+      "location": "/knowledge/scheme/sub-mission-on-agricultural-mechanization",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/ai-model-training",
+      "to": "/knowledge/skill/ai-model-training",
+      "status": 301,
+      "location": "/knowledge/skill/ai-model-training",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/automobile-mechanic-diesel-petrol",
+      "to": "/knowledge/skill/automobile-mechanic-diesel-petrol",
+      "status": 301,
+      "location": "/knowledge/skill/automobile-mechanic-diesel-petrol",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/aws-azure-cloud-administration",
+      "to": "/knowledge/skill/aws-azure-cloud-administration",
+      "status": 301,
+      "location": "/knowledge/skill/aws-azure-cloud-administration",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/bakery-production",
+      "to": "/knowledge/skill/bakery-production",
+      "status": 301,
+      "location": "/knowledge/skill/bakery-production",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/big-data-analysis",
+      "to": "/knowledge/skill/big-data-analysis",
+      "status": 301,
+      "location": "/knowledge/skill/big-data-analysis",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/cad-cam-design",
+      "to": "/knowledge/skill/cad-cam-design",
+      "status": 301,
+      "location": "/knowledge/skill/cad-cam-design",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/carpentry",
+      "to": "/knowledge/skill/carpentry",
+      "status": 301,
+      "location": "/knowledge/skill/carpentry",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/cnc-machine-operator",
+      "to": "/knowledge/skill/cnc-machine-operator",
+      "status": 301,
+      "location": "/knowledge/skill/cnc-machine-operator",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/data-scientist",
+      "to": "/knowledge/skill/data-scientist",
+      "status": 301,
+      "location": "/knowledge/skill/data-scientist",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/database-administration-sql-nosql",
+      "to": "/knowledge/skill/database-administration-sql-nosql",
+      "status": 301,
+      "location": "/knowledge/skill/database-administration-sql-nosql",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/drone-piloting-and-operations",
+      "to": "/knowledge/skill/drone-piloting-and-operations",
+      "status": 301,
+      "location": "/knowledge/skill/drone-piloting-and-operations",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/electrician-domestic-wiring",
+      "to": "/knowledge/skill/electrician-domestic-wiring",
+      "status": 301,
+      "location": "/knowledge/skill/electrician-domestic-wiring",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/electronics-repair-and-maintenance",
+      "to": "/knowledge/skill/electronics-repair-and-maintenance",
+      "status": 301,
+      "location": "/knowledge/skill/electronics-repair-and-maintenance",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/ethical-hacking-and-penetration-testing",
+      "to": "/knowledge/skill/ethical-hacking-and-penetration-testing",
+      "status": 301,
+      "location": "/knowledge/skill/ethical-hacking-and-penetration-testing",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/ev-technician",
+      "to": "/knowledge/skill/ev-technician",
+      "status": 301,
+      "location": "/knowledge/skill/ev-technician",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/food-processing-and-preservation",
+      "to": "/knowledge/skill/food-processing-and-preservation",
+      "status": 301,
+      "location": "/knowledge/skill/food-processing-and-preservation",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/food-service-and-culinary-arts",
+      "to": "/knowledge/skill/food-service-and-culinary-arts",
+      "status": 301,
+      "location": "/knowledge/skill/food-service-and-culinary-arts",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/full-stack-web-development",
+      "to": "/knowledge/skill/full-stack-web-development",
+      "status": 301,
+      "location": "/knowledge/skill/full-stack-web-development",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/garment-manufacturing-stitching",
+      "to": "/knowledge/skill/garment-manufacturing-stitching",
+      "status": 301,
+      "location": "/knowledge/skill/garment-manufacturing-stitching",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/hotel-management-and-front-office",
+      "to": "/knowledge/skill/hotel-management-and-front-office",
+      "status": 301,
+      "location": "/knowledge/skill/hotel-management-and-front-office",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/hvac-technician",
+      "to": "/knowledge/skill/hvac-technician",
+      "status": 301,
+      "location": "/knowledge/skill/hvac-technician",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/industrial-electrician",
+      "to": "/knowledge/skill/industrial-electrician",
+      "status": 301,
+      "location": "/knowledge/skill/industrial-electrician",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/industrial-robotics",
+      "to": "/knowledge/skill/industrial-robotics",
+      "status": 301,
+      "location": "/knowledge/skill/industrial-robotics",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/iot-systems-development",
+      "to": "/knowledge/skill/iot-systems-development",
+      "status": 301,
+      "location": "/knowledge/skill/iot-systems-development",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/lathe-operation",
+      "to": "/knowledge/skill/lathe-operation",
+      "status": 301,
+      "location": "/knowledge/skill/lathe-operation",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/machine-learning-engineer",
+      "to": "/knowledge/skill/machine-learning-engineer",
+      "status": 301,
+      "location": "/knowledge/skill/machine-learning-engineer",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/masonry-and-brickwork",
+      "to": "/knowledge/skill/masonry-and-brickwork",
+      "status": 301,
+      "location": "/knowledge/skill/masonry-and-brickwork",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/microcontroller-programming",
+      "to": "/knowledge/skill/microcontroller-programming",
+      "status": 301,
+      "location": "/knowledge/skill/microcontroller-programming",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/mobile-app-development-android-ios",
+      "to": "/knowledge/skill/mobile-app-development-android-ios",
+      "status": 301,
+      "location": "/knowledge/skill/mobile-app-development-android-ios",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/modern-farming-techniques",
+      "to": "/knowledge/skill/modern-farming-techniques",
+      "status": 301,
+      "location": "/knowledge/skill/modern-farming-techniques",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/nursing-assistant-multipurpose-health-worker",
+      "to": "/knowledge/skill/nursing-assistant-multipurpose-health-worker",
+      "status": 301,
+      "location": "/knowledge/skill/nursing-assistant-multipurpose-health-worker",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/organic-farming",
+      "to": "/knowledge/skill/organic-farming",
+      "status": 301,
+      "location": "/knowledge/skill/organic-farming",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/pcb-assembly-and-soldering",
+      "to": "/knowledge/skill/pcb-assembly-and-soldering",
+      "status": 301,
+      "location": "/knowledge/skill/pcb-assembly-and-soldering",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/plc-programming-and-control-systems",
+      "to": "/knowledge/skill/plc-programming-and-control-systems",
+      "status": 301,
+      "location": "/knowledge/skill/plc-programming-and-control-systems",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/plumbing",
+      "to": "/knowledge/skill/plumbing",
+      "status": 301,
+      "location": "/knowledge/skill/plumbing",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/power-distribution-technician",
+      "to": "/knowledge/skill/power-distribution-technician",
+      "status": 301,
+      "location": "/knowledge/skill/power-distribution-technician",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/precision-agriculture-and-iot",
+      "to": "/knowledge/skill/precision-agriculture-and-iot",
+      "status": 301,
+      "location": "/knowledge/skill/precision-agriculture-and-iot",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/python-programming",
+      "to": "/knowledge/skill/python-programming",
+      "status": 301,
+      "location": "/knowledge/skill/python-programming",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/solar-panel-installation-and-maintenance",
+      "to": "/knowledge/skill/solar-panel-installation-and-maintenance",
+      "status": 301,
+      "location": "/knowledge/skill/solar-panel-installation-and-maintenance",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/supply-chain-logistics",
+      "to": "/knowledge/skill/supply-chain-logistics",
+      "status": 301,
+      "location": "/knowledge/skill/supply-chain-logistics",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/two-wheeler-mechanic",
+      "to": "/knowledge/skill/two-wheeler-mechanic",
+      "status": 301,
+      "location": "/knowledge/skill/two-wheeler-mechanic",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/video-editing-and-content-creation",
+      "to": "/knowledge/skill/video-editing-and-content-creation",
+      "status": 301,
+      "location": "/knowledge/skill/video-editing-and-content-creation",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/warehouse-management",
+      "to": "/knowledge/skill/warehouse-management",
+      "status": 301,
+      "location": "/knowledge/skill/warehouse-management",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/welding-mig-tig-arc",
+      "to": "/knowledge/skill/welding-mig-tig-arc",
+      "status": 301,
+      "location": "/knowledge/skill/welding-mig-tig-arc",
+      "target_status": 200
+    },
+    {
+      "from": "/skills/wind-energy-technician",
+      "to": "/knowledge/skill/wind-energy-technician",
+      "status": 301,
+      "location": "/knowledge/skill/wind-energy-technician",
+      "target_status": 200
+    }
+  ],
+  "retired": [
+    {
+      "pattern": "/signin",
+      "url": "/signin",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/auth/callback",
+      "url": "/auth/callback",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/dashboard",
+      "url": "/dashboard",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/onboarding",
+      "url": "/onboarding",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/profile",
+      "url": "/profile",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/profile/:id",
+      "url": "/profile/example-123",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/connections",
+      "url": "/connections",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/notifications",
+      "url": "/notifications",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/opportunities/new",
+      "url": "/opportunities/new",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/opportunities/:id",
+      "url": "/opportunities/example-123",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/explore/:id+",
+      "url": "/explore/abc/def",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/questions",
+      "url": "/questions",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/questions/:id",
+      "url": "/questions/example-123",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/roadmaps/:slug",
+      "url": "/roadmaps/example-123",
+      "status": 404,
+      "explains_retirement": true
+    },
+    {
+      "pattern": "/api/search/suggest",
+      "url": "/api/search/suggest",
+      "status": 404,
+      "explains_retirement": true
+    }
+  ],
+  "sitemap": {
+    "checked": 935,
+    "failures": []
+  },
+  "admin": [
+    {
+      "url": "/admin",
+      "status": 404,
+      "location": null
+    },
+    {
+      "url": "/admin/research",
+      "status": 404,
+      "location": null
+    },
+    {
+      "url": "/admin/knowledge-graph",
+      "status": 404,
+      "location": null
+    },
+    {
+      "url": "/admin/seo",
+      "status": 404,
+      "location": null
+    },
+    {
+      "url": "/admin/sign-in",
+      "status": 404
+    },
+    {
+      "url": "/admin/auth/callback",
+      "status": 404
+    }
+  ],
+  "summary": {
+    "redirects": 315,
+    "redirects_ok": 315,
+    "retired": 15,
+    "retired_ok": 15,
+    "sitemap_urls": 935,
+    "sitemap_failures": 0,
+    "admin_mode": "404",
+    "admin_urls": 6,
+    "admin_ok": 6
+  }
+}

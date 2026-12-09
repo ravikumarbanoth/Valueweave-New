@@ -1,24 +1,22 @@
+import { districtHref } from "@/lib/districts-data";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { marked } from "marked";
-import { getAllArticleSlugs } from "@/lib/mdx";
 import { getCombinedArticles, getCombinedArticleBySlug } from "@/lib/research";
 import { buildArticleMetadata, articleJsonLd, faqJsonLd, breadcrumbJsonLd, BASE_URL } from "@/lib/seo";
 import { getArticleRelatedLinks } from "@/lib/internal-links";
 import { ArticleTemplate } from "@/components/research/ArticleTemplate";
 import { mdxComponents } from "@/components/research/MDXContent";
-import AppNavbar from "@/components/AppNavbar";
-import PageTracker from "@/components/PageTracker";
-import RequestContentWidget from "@/components/RequestContentWidget";
+import SiteNavbar from "@/components/SiteNavbar";
 
-// MDX file articles are prerendered; database article slugs are not known
-// at build time, so dynamicParams (default true) renders them on demand
-// and ISR caches them. Updates from the admin editor appear within 5 min.
-export const revalidate = 300;
+// Every published article is a file in content/research, so every article page
+// is built ahead of time. A slug that is not a published file is a 404, never
+// a render on request.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return getAllArticleSlugs().map((slug) => ({ slug }));
+  return (await getCombinedArticles()).map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({ params }) {
@@ -27,21 +25,22 @@ export async function generateMetadata({ params }) {
   return buildArticleMetadata(article);
 }
 
-// Render markdown/MDX defensively: admin-typed content may contain
-// characters that are invalid MDX (e.g. a stray "{"). Try the rich MDX
-// pipeline first (Callouts, themed tables); fall back to plain markdown.
+// Each article declares how it renders. Articles migrated from the database
+// whose text is not valid MDX (e.g. "<₹" or a stray "{") were shown as plain
+// Markdown by the old try/catch; the migration recorded that per article as
+// render: "markdown", so they look exactly as before. Everything else is MDX,
+// and an MDX error now fails the build instead of silently degrading a page.
 async function renderBody(article) {
-  try {
-    const { content } = await compileMDX({
-      source: article.content,
-      components: mdxComponents,
-      options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
-    });
-    return content;
-  } catch {
+  if (article.render === "markdown") {
     const html = marked.parse(article.content || "");
     return <div className="md-preview" dangerouslySetInnerHTML={{ __html: html }} />;
   }
+  const { content } = await compileMDX({
+    source: article.content,
+    components: mdxComponents,
+    options: { mdxOptions: { remarkPlugins: [remarkGfm] } },
+  });
+  return content;
 }
 
 export default async function ResearchArticlePage({ params }) {
@@ -62,21 +61,22 @@ export default async function ResearchArticlePage({ params }) {
   ];
 
   const mdx = await renderBody(article);
-  const { content, ...articleMeta } = article;
+  const { content, ...meta } = article;
+  // Mostly Telugu text (by letters) is marked lang="te"; English-with-a-few-
+  // Telugu-words stays English.
+  const telugu = (content.match(/[\u0C00-\u0C7F]/g) || []).length;
+  const latin = (content.match(/[A-Za-z]/g) || []).length;
+  // District chips link only to district pages that exist ("general" or a
+  // state name stays plain text).
+  const districtLinks = (meta.districtTags || []).map((d) => ({ label: d, href: districtHref(d) }));
+  const articleMeta = { ...meta, districtLinks, bodyLanguage: telugu > 0.3 * (telugu + latin) ? "te" : "en" };
 
   const jsonLd = [articleJsonLd(article), breadcrumbJsonLd(breadcrumbs)];
   if (article.faq.length > 0) jsonLd.push(faqJsonLd(article.faq));
 
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
-      <PageTracker
-        pageType="research"
-        slug={article.slug}
-        title={article.title}
-        district={article.district || null}
-        sector={article.category || null}
-      />
+      <SiteNavbar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -87,19 +87,6 @@ export default async function ResearchArticlePage({ params }) {
         relatedArticles={relatedArticles}
         mdx={mdx}
       />
-      <div className="max-w-3xl mx-auto px-4 pb-10">
-        <div className="flex items-center justify-between pt-6 border-t border-stone-200 mt-6">
-          <p className="text-[13px] text-stone-400">Can&apos;t find what you need?</p>
-          <RequestContentWidget
-            defaultType="research"
-            district={article.district || null}
-            sector={article.category || null}
-            prefillTitle={article.title}
-            buttonLabel="Request Related Article"
-            compact
-          />
-        </div>
-      </div>
     </div>
   );
 }

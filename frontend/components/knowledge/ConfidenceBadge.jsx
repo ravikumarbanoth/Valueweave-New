@@ -16,7 +16,7 @@
 //
 // The zero case keeps its own label, because editorial content genuinely has no
 // source score and showing "0" would read as "we are certain this is wrong".
-import { confidenceBand } from "@/lib/intelligence";
+import { confidenceBand } from "@/lib/confidence";
 
 export default function ConfidenceBadge({ confidence, className = "" }) {
   const n = Number(confidence) || 0;

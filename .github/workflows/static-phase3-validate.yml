@@ -1,0 +1,124 @@
+# Phase 3 validation for the static site. READ-ONLY against Supabase.
+#
+# Runs only on the static-phase3-layout branch:
+#   1. this branch is built and served with NO Supabase configuration at all
+#      (build validations, prerender checks and the public-output secret/PII
+#      scan run inside `npm run build`);
+#   2. main is built and served beside it with the public anon config, as
+#      production is today;
+#   3. search parity: main's /api/search/suggest vs the browser search core over
+#      this branch's /search-index.json (typos, Telugu, Tanglish, audiences);
+#   4. browser checks in Chromium: public pages load with zero requests to
+#      Supabase or /api/ and no page errors, the header search works, and the
+#      static /knowledge explorer (?type, ?page, ?q) renders the same result
+#      links, in the same order, as main's server-rendered explorer.
+# Reports are committed back to this branch. Nothing is written to Supabase,
+# Vercel or DNS; nothing is deployed.
+name: static-phase3-validate
+
+on:
+  push:
+    branches: [static-phase3-layout]
+    paths:
+      - frontend/**
+      - .github/workflows/static-phase3-validate.yml
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash  # -eo pipefail: a failing check is never hidden by a pipe
+
+concurrency:
+  group: static-phase3-validate
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: static-phase3-layout
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+
+      - name: Build new (this branch) with no Supabase configuration
+        working-directory: frontend
+        run: |
+          if env | grep -q SUPABASE; then echo "Supabase variables are set; refusing"; exit 1; fi
+          for i in 1 2 3; do npm run build && break; echo "retry $i"; sleep 10; done
+          test -f .next/BUILD_ID
+
+      - name: Serve new with no Supabase configuration
+        working-directory: frontend
+        run: |
+          (nohup npx next start -p 3002 > /tmp/new.log 2>&1 &)
+          for i in $(seq 1 60); do curl -s -o /dev/null "http://localhost:3002/" && break; sleep 1; done
+
+      - name: Public Supabase config for main (anon, read-only)
+        working-directory: frontend
+        run: node scripts/research/supabase-public.mjs
+
+      - name: Build and serve old (main)
+        run: |
+          git worktree add ../old origin/main
+          cd ../old/frontend
+          npm ci --no-audit --no-fund
+          for i in 1 2 3; do npx next build && break; echo "retry $i"; sleep 10; done
+          test -f .next/BUILD_ID
+          (nohup npx next start -p 3001 > /tmp/old.log 2>&1 &)
+          for i in $(seq 1 60); do curl -s -o /dev/null "http://localhost:3001/" && break; sleep 1; done
+
+      - name: Search parity (server API on main vs browser core on this branch)
+        id: search
+        continue-on-error: true
+        working-directory: frontend
+        run: |
+          mkdir -p ../audit/static_phase3/reports
+          node scripts/static/search-parity.mjs --old http://localhost:3001 --new http://localhost:3002 \
+            --out ../audit/static_phase3/reports/search-parity.json | tail -n 70 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Install Playwright (CI only, not a site dependency)
+        working-directory: frontend
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+
+      - name: Browser checks (zero runtime Supabase/API, explorer parity)
+        id: browser
+        continue-on-error: true
+        working-directory: frontend
+        run: |
+          node scripts/static/browser-checks.mjs --site http://localhost:3002 --old http://localhost:3001 \
+            --out ../audit/static_phase3/reports/browser-checks.json | tee /tmp/browser.txt
+          tail -n 120 /tmp/browser.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Server logs
+        if: always()
+        run: |
+          echo "--- old"; tail -n 30 /tmp/old.log || true
+          echo "--- new"; tail -n 30 /tmp/new.log || true
+
+      - name: Commit reports to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit/static_phase3/reports 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data(phase3): validation reports"
+          git pull --rebase origin static-phase3-layout
+          git push origin HEAD:static-phase3-layout
+
+      - name: Fail on parity differences or runtime violations
+        if: steps.search.outcome != 'success' || steps.browser.outcome != 'success'
+        run: exit 1

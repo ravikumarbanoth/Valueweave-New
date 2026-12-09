@@ -498,14 +498,15 @@ class BacklogTest(unittest.TestCase):
             payload = json.loads(path.read_text(encoding="utf-8"))
         self.assertIn("Gaps, not knowledge", payload["note"])
 
-    def test_the_frontend_now_records_the_signal_this_reads(self):
-        """`trackSearch` shipped with migration 004 and had ZERO callers. Every
-        no-result search since launch was discarded at the moment it happened,
-        and the admin page said so in its own copy."""
+    def test_the_static_site_records_no_searches(self):
+        """Static site (Phase 3, decision 6: no visitor tracking, no public
+        database writes). The search box no longer calls `trackSearch`, so
+        `search_events` stops receiving rows; the admin keeps the history it
+        has. The backlog's search-gap signal ends with this decision."""
         source = (ROOT / "frontend" / "components" / "search" / "LiveSearch.jsx"
                   ).read_text(encoding="utf-8")
-        self.assertIn("trackSearch", source)
-        self.assertIn("resultsCount", source)
+        self.assertNotIn("trackSearch(", source)
+        self.assertNotIn("search-tracking", source)
 
 
 # ═══════════════════════════════ 8. monitoring

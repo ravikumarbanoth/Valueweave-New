@@ -47,12 +47,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FE = ROOT / "frontend"
-ROUTE = FE / "app" / "knowledge" / "page.js"
+# Static site (Phase 3): the explorer's search runs in the browser
+# (KnowledgeExplorer.jsx); the page prerenders the category index and the
+# search bar lives in explorer-shared.jsx.
+ROUTE = FE / "app" / "knowledge" / "KnowledgeExplorer.jsx"
+SHARED = FE / "app" / "knowledge" / "explorer-shared.jsx"
 LIB = FE / "lib" / "knowledge.js"
-#: The route calls searchGrouped, which calls rankEntities. Both links of that
-#: chain are asserted below — an import that reaches a module which does NOT
-#: reach the ranker is the same outage in a longer coat.
-UNIVERSAL = FE / "lib" / "search" / "universal.js"
+#: The explorer calls searchGroupedIn (lib/search/core.js), which calls
+#: rankEntities. Both links of that chain are asserted below — an import that
+#: reaches a module which does NOT reach the ranker is the same outage in a
+#: longer coat.
+UNIVERSAL = FE / "lib" / "search" / "core.js"
 
 
 def read(path):
@@ -80,12 +85,12 @@ class RouteCallsTheSearchEngineTest(unittest.TestCase):
         """
         self.assertIn("searchGrouped", self.src,
                       "/knowledge does not import the search engine")
-        self.assertIn("lib/search/universal", self.src)
+        self.assertIn("lib/search/core", self.src)
         self.assertIn("rankEntities", code(UNIVERSAL),
                       "universal.js must rank with the shared ladder, not its own")
 
     def test_a_query_reaches_the_engine(self):
-        self.assertRegex(self.src, r"searchGrouped\(\s*q\b",
+        self.assertRegex(self.src, r"searchGroupedIn\(\s*index,\s*q\b",
                          "the engine is imported but the query never reaches it")
 
     def test_a_query_is_answered_before_any_browse_or_index_branch(self):
@@ -138,8 +143,8 @@ class RouteCallsTheSearchEngineTest(unittest.TestCase):
         say "there are eleven of these if you drop the filter". So the thing
         to assert is that the search itself is unconditional.
         """
-        block = self.src[self.src.index("async function SearchResults"):]
-        block = block[:block.index("async function BrowseType")]
+        block = self.src[self.src.index("function SearchResults"):]
+        block = block[:block.index("function BrowseType")]
         self.assertNotIn("if (entityType)", block.split("searchGrouped")[0],
                          "search must run with or without a category filter")
         self.assertRegex(block, r"rows\.filter\(\(r\) => r\.entity_type === entityType\)")
@@ -151,7 +156,7 @@ class RouteCallsTheSearchEngineTest(unittest.TestCase):
         that exist, the terms that work, and a request form. The rule is
         unchanged — a no-match page must point somewhere.
         """
-        self.assertIn("guidance(q)", self.src)
+        self.assertIn("guidanceIn(index, q)", self.src)
         self.assertIn("relatedSearches", code(UNIVERSAL))
 
     def test_a_thin_result_set_is_guided_too(self):
@@ -211,7 +216,7 @@ class EntryPointsTest(unittest.TestCase):
         """The explorer box is LiveSearch now — the same component the hero
         uses — so the assertion follows it there: it must be seeded with the
         current query and it must submit back to the search route."""
-        form = code(ROUTE)[code(ROUTE).index("function SearchBar"):]
+        form = code(SHARED)[code(SHARED).index("function SearchBar"):]
         form = form[:form.index("\n}")]
         self.assertIn("<LiveSearch", form)
         self.assertIn("initialQuery={q}", form)

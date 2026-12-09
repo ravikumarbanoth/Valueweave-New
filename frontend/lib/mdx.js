@@ -1,8 +1,7 @@
-// ValueWeave — MDX / CMS-lite content loader.
-// Admin publishing workflow (Option A): drop an .mdx file into
-// content/research/ and it appears on /research automatically at the next
-// build (instantly in dev). Set `published: false` in frontmatter to
-// unpublish without deleting the file.
+// ValueWeave — loader for native MDX research articles (YAML front matter).
+// Publishing: add an .mdx file to content/research/ (see its README.md); it
+// appears on /research with the next build. Set `published: false` in front
+// matter to unpublish without deleting the file.
 
 import fs from "fs";
 import path from "path";
@@ -11,11 +10,30 @@ import { getYouTubeEmbedUrl, isValidYouTubeUrl } from "@/lib/youtube";
 
 const CONTENT_DIR = path.join(process.cwd(), "content/research");
 
+// Articles migrated from the Supabase table carry JSON front matter with
+// `source: "supabase"` and are read by lib/research.js through the same
+// normaliser the database rows used, so they render exactly as before. This
+// loader keeps its original meaning, native MDX articles only, so every
+// existing caller (district pages, the admin editor's slug check) behaves as
+// it did.
+export function isMigratedArticleFile(raw) {
+  return raw.startsWith("---json\n") && matter(raw).data?.source === "supabase";
+}
+
+/** Every research file slug, native and migrated (drafts included). */
+export function getAllResearchFileSlugs() {
+  if (!fs.existsSync(CONTENT_DIR)) return [];
+  return fs.readdirSync(CONTENT_DIR)
+    .filter((f) => f.endsWith(".mdx") && !f.startsWith("_"))
+    .map((f) => f.replace(/\.mdx$/, ""));
+}
+
 export function getAllArticleSlugs({ includeDrafts = false } = {}) {
   if (!fs.existsSync(CONTENT_DIR)) return [];
   return fs
     .readdirSync(CONTENT_DIR)
-    .filter((f) => f.endsWith(".mdx"))
+    .filter((f) => f.endsWith(".mdx") && !f.startsWith("_"))
+    .filter((f) => !isMigratedArticleFile(fs.readFileSync(path.join(CONTENT_DIR, f), "utf-8")))
     .map((f) => f.replace(/\.mdx$/, ""))
     .filter((slug) => {
       if (includeDrafts) return true;
@@ -31,6 +49,7 @@ export function getArticleBySlug(slug, { includeDrafts = false } = {}) {
   if (!fs.existsSync(filePath)) return null;
 
   const raw = fs.readFileSync(filePath, "utf-8");
+  if (isMigratedArticleFile(raw)) return null; // read by lib/research.js instead
   const { data, content } = matter(raw);
   const published = data.published !== false;
   if (!published && !includeDrafts) return null;

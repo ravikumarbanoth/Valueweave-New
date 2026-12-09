@@ -1,9 +1,13 @@
+import { districtHref } from "@/lib/districts-data";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import { getRadarBySegment, getAllSegments, SEGMENT_LABELS } from "@/lib/radar-data";
 import { ScoreBadge } from "@/components/ui/index";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
+
+// Every page is prerendered; any other slug is a 404 (static export ready).
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return getAllSegments().map((segment) => ({ segment }));
@@ -28,7 +32,7 @@ export default function RadarSegmentPage({ params }) {
 
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <main className="pb-16">
         {/* Hero */}
         <section className="relative overflow-hidden bg-ink px-4 sm:px-6 py-12">
@@ -145,7 +149,7 @@ export default function RadarSegmentPage({ params }) {
                         {item.districtSuitability.map((d) => (
                           <Link
                             key={d}
-                            href={`/district/${d}`}
+                            href={districtHref(d) || "/districts"}
                             className="text-xs bg-teal-50 text-teal-700 border border-teal-200 px-2 py-0.5 rounded-full capitalize hover:bg-teal-600 hover:text-white hover:border-teal-600 transition-colors"
                           >
                             {d.replace(/-/g, " ")}

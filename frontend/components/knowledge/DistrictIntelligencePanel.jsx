@@ -13,7 +13,7 @@ import KnowledgeCard from "./KnowledgeCard";
 import KnowledgeCardGrid from "./KnowledgeCardGrid";
 import TrustPanel from "./TrustPanel";
 import Link from "next/link";
-import { hrefFor } from "@/lib/knowledge";
+import { hrefFor } from "@/lib/knowledge-shared";
 
 const SECTIONS = [
   { type: "Industry", label: "Industries" },
@@ -64,7 +64,7 @@ export default function DistrictIntelligencePanel({ districtName, grouped = {}, 
               {total === 1 ? "thing" : "things"} to explore in {districtName}, across{" "}
               {populated.length} {populated.length === 1 ? "category" : "categories"}
             </span>
-            <Link href="/district-opportunity-index" className="underline hover:text-ink">
+            <Link href="/districts" className="underline hover:text-ink">
               Compare districts →
             </Link>
           </div>

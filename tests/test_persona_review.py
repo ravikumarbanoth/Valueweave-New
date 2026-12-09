@@ -71,7 +71,10 @@ def code(path):
 class SearchResultHeadingTest(unittest.TestCase):
 
     def setUp(self):
-        self.src = code(APP / "knowledge" / "page.js")
+        # Static site (Phase 3): the explorer is the page, its shared pieces and
+        # the browser explorer.
+        self.src = "".join(code(APP / "knowledge" / f)
+                           for f in ("page.js", "explorer-shared.jsx", "KnowledgeExplorer.jsx"))
 
     def test_the_heading_shows_the_query(self):
         self.assertIn('searching ? "Search results" : "Explore"', self.src)
@@ -166,11 +169,13 @@ class JourneyReachabilityTest(unittest.TestCase):
     JOURNEYS = {
         "17-year-old student": ["/", "/start/student", "/knowledge"],
         "ITI student": ["/knowledge", "/start/skilled-worker"],
-        "graduate": ["/start/job-seeker", "/explore"],
+        # Static Phase 4: /explore and /collaborators were retired (301 to
+        # /ideas); the journeys end where those redirects land.
+        "graduate": ["/start/job-seeker", "/ideas"],
         "degree student": ["/start/student", "/discover"],
         "woman entrepreneur": ["/start/entrepreneur", "/opportunity-radar", "/ideas"],
         "farmer": ["/start/farmer", "/districts"],
-        "working professional": ["/knowledge", "/collaborators"],
+        "working professional": ["/knowledge", "/resources"],
     }
 
     def route_exists(self, path):

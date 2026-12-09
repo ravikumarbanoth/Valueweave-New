@@ -1,0 +1,347 @@
+{
+  "queries": 64,
+  "identical": 63,
+  "order_only": 1,
+  "different": 0,
+  "results": [
+    {
+      "q": "electrician",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "elec",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "PMEGP",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "mudra",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "dairy",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "medak",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "warangal",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "AI",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "solar",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "weldng",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "food processing",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "pickle",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "tailoring",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "drone",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "loan",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "subsidy",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "cold storage",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "millet",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "spices",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "textile",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "EV",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "battery",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "cctv",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "bakery",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "organic",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "nizamabad",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "hyderabad",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "guntur",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "tirupati",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "startup",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "msme",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "udyam",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "iti",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "nsdc",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "export",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "nepal",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "red soil",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "rice",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "banana",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "chilli",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "turmeric",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "agri",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "healthcare",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "diagnostic",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "lift technician",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "mobile repair",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "ac repair",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "plumber",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "తెలంగాణ",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "ఎలక్ట్రీషియన్",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "వ్యవసాయం",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "vyavasayam",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "karimnagar",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "kurnool",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "fpo",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "seed",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "machinery",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "packaging",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "garment",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "zz",
+      "as": null,
+      "same": true
+    },
+    {
+      "q": "electrician",
+      "as": "student",
+      "same": true
+    },
+    {
+      "q": "loan",
+      "as": "entrepreneur",
+      "same": true
+    },
+    {
+      "q": "seed",
+      "as": "farmer",
+      "same": true
+    },
+    {
+      "q": "welding",
+      "as": "skilled-worker",
+      "same": false,
+      "same_set": true,
+      "old": [
+        "Welding (MIG/TIG/Arc)",
+        "Welding & Metal Fabrication",
+        "Aluminium Fabrication",
+        "Sheet Metal Fabrication Unit",
+        "Welding Equipment (MIG/TIG)",
+        "AgriTech: Farm Robotics (Weeding and Harvest)"
+      ],
+      "new": [
+        "Welding (MIG/TIG/Arc)",
+        "Welding & Metal Fabrication",
+        "Sheet Metal Fabrication Unit",
+        "Aluminium Fabrication",
+        "Welding Equipment (MIG/TIG)",
+        "AgriTech: Farm Robotics (Weeding and Harvest)"
+      ],
+      "old_resolved": null,
+      "new_resolved": null
+    }
+  ]
+}

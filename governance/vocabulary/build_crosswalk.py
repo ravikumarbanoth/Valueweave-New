@@ -93,12 +93,14 @@ def read_csv(path):
 
 # --------------------------------------------------------------- term sources
 def onboarding_skills():
-    """The 57 suggestions in the onboarding form — what users are nudged to claim."""
-    src = (FRONTEND / "app" / "onboarding" / "page.js").read_text(encoding="utf-8")
-    m = re.search(r"const SKILL_SUGGESTIONS = \[(.*?)\];", src, re.S)
-    if not m:
-        raise SystemExit("onboarding SKILL_SUGGESTIONS not found — the form changed shape")
-    return re.findall(r'"([^"]+)"', m.group(1))
+    """The 57 suggestions in the onboarding form — what users were nudged to claim.
+
+    The form was retired with accounts (static Phase 4); its list is preserved
+    verbatim in onboarding_skills.json next to this file, so the crosswalk keeps
+    the terms and stays byte-for-byte reproducible.
+    """
+    data = json.loads((Path(__file__).resolve().parent / "onboarding_skills.json").read_text(encoding="utf-8"))
+    return data["skills"]
 
 
 def idea_library():

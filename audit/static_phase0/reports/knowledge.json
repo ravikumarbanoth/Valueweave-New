@@ -1,0 +1,1605 @@
+{
+  "tables": {
+    "kg_entities": {
+      "git_rows": 647,
+      "columns": [
+        "global_entity_id",
+        "entity_type",
+        "canonical_name",
+        "source_package",
+        "package_local_id",
+        "status",
+        "lifecycle_state",
+        "created_at",
+        "updated_at",
+        "confidence_score",
+        "verification_status"
+      ],
+      "supabase_rows_total": 647,
+      "supabase_rows_active": 647,
+      "supabase_rows_soft_deleted": 0,
+      "only_in_git": 0,
+      "only_in_git_keys": [],
+      "only_in_supabase": 0,
+      "only_in_supabase_keys": [],
+      "hash_mismatches": 647,
+      "hash_mismatch_column_sets": {
+        "created_at,updated_at": 647
+      },
+      "hash_mismatches_explained_by_date_stamps_only": 647,
+      "hash_mismatch_detail": [
+        {
+          "key": "vw:businessopportunity:agricultural-seed-cleaning-grading-and-processing-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:aluminium-fabrication",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:andhra-style-pickle-avakaya-mixed-making-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:borewell-drilling-services",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:bridal-wear-and-traditional-telugu-dress-rental",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:carpentry",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:chilli-processing-grading-and-powder-making-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:cloud-services-consulting",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:cold-pressed-coconut-oil-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:cold-pressed-groundnut-sesame-oil-kachi-ghani-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:common-service-centres-csc-one-district-one-product-odop-rural-digital-commerce-",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:cybersecurity-consulting",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:data-analytics-services",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:digital-marketing-agency",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:electrical-contracting-licensed-supervisor-contractor",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:electrical-services-domestic-wiring-and-wireman-work",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:farmer-producer-organisations-fpos-enam-ondc-whatsapp-farmer-groups",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:fpo-level-primary-millet-processing-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:freelance-software-it-services-consultant",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:freelance-web-development",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:general-telangana-style-pickle-making-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:instagram-live-selling-youtube-live-shopping-meesho-live",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:instagram-shopping-whatsapp-business-meesho-flipkart-amazon-seller-social-and-ma",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:instagram-youtube-creator-commerce-and-affiliate-selling",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:masala-powder-manufacturing-unit-medium-scale",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:masala-powder-manufacturing-unit-small-scale",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:mobile-app-development",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:painting-services",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:plumbing-services",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:pop-works-false-ceiling-installation",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:rural-it-enabled-service-center-bpo-kpo-operator",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:seo-and-content-marketing-consulting",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:small-it-services-firm-software-development-startup",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:small-scale-flour-atta-milling-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:small-scale-millet-processing-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:small-scale-multi-product-food-processing-unit",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:social-media-management",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:submersible-pump-installation-and-repair",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:telangana-homestays-andhra-pradesh-heritage-and-coastal-homestays",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vw:businessopportunity:tiles-fixing-tile-mason",
+          "columns": [
+            "created_at",
+            "updated_at"
+          ],
+          "examples": {
+            "created_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            },
+            "updated_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        }
+      ],
+      "supabase_extra_columns": [],
+      "supabase_sync_versions": {
+        "20260907T074302Z-d72a84": 647
+      },
+      "supabase_synced_at_range": [
+        "2026-09-07T07:43:02",
+        "2026-09-07T07:43:02"
+      ]
+    },
+    "kg_relationships": {
+      "git_rows": 865,
+      "columns": [
+        "relationship_id",
+        "from_entity",
+        "relationship_type",
+        "to_entity",
+        "confidence",
+        "provenance_package",
+        "provenance_dataset",
+        "provenance_row_id",
+        "derived_at",
+        "notes"
+      ],
+      "supabase_rows_total": 865,
+      "supabase_rows_active": 865,
+      "supabase_rows_soft_deleted": 0,
+      "only_in_git": 0,
+      "only_in_git_keys": [],
+      "only_in_supabase": 0,
+      "only_in_supabase_keys": [],
+      "hash_mismatches": 865,
+      "hash_mismatch_column_sets": {
+        "derived_at": 865
+      },
+      "hash_mismatches_explained_by_date_stamps_only": 865,
+      "hash_mismatch_detail": [
+        {
+          "key": "vwr:000001",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000002",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000003",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000004",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000005",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000006",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000007",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000008",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000009",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000010",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000011",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000012",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000013",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000014",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000015",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000016",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000017",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000018",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000019",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000020",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000021",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000022",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000023",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000024",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000025",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000026",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000027",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000028",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000029",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000030",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000031",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000032",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000033",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000034",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000035",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000036",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000037",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000038",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000039",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        },
+        {
+          "key": "vwr:000040",
+          "columns": [
+            "derived_at"
+          ],
+          "examples": {
+            "derived_at": {
+              "git": "2026-08-28",
+              "supabase": "2026-09-07"
+            }
+          }
+        }
+      ],
+      "supabase_extra_columns": [],
+      "supabase_sync_versions": {
+        "20260907T074302Z-d72a84": 865
+      },
+      "supabase_synced_at_range": [
+        "2026-09-07T07:43:02",
+        "2026-09-07T07:43:02"
+      ]
+    },
+    "kg_districts": {
+      "git_rows": 61,
+      "columns": [
+        "dist_id",
+        "district_name",
+        "st_id",
+        "district_headquarters",
+        "area_sq_km",
+        "population",
+        "mandal_count",
+        "density_per_sq_km",
+        "urban_pct",
+        "literacy_rate_pct",
+        "sex_ratio",
+        "latitude",
+        "longitude",
+        "govt_district_code",
+        "lgd_district_code",
+        "data_source",
+        "source_url",
+        "collection_date",
+        "confidence_score",
+        "verification_status",
+        "notes"
+      ],
+      "supabase_rows_total": 61,
+      "supabase_rows_active": 61,
+      "supabase_rows_soft_deleted": 0,
+      "only_in_git": 0,
+      "only_in_git_keys": [],
+      "only_in_supabase": 0,
+      "only_in_supabase_keys": [],
+      "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
+      "hash_mismatch_detail": [],
+      "supabase_extra_columns": [],
+      "supabase_sync_versions": {
+        "20260907T074302Z-d72a84": 61
+      },
+      "supabase_synced_at_range": [
+        "2026-09-07T07:43:02",
+        "2026-09-07T07:43:02"
+      ]
+    },
+    "kg_skills": {
+      "git_rows": 45,
+      "columns": [
+        "skill_id",
+        "skill_name",
+        "category_id",
+        "category_name",
+        "description",
+        "difficulty_level",
+        "nsqf_level",
+        "learning_duration",
+        "demand_level",
+        "automation_risk",
+        "ai_augmentation_level",
+        "future_demand",
+        "self_employment_score",
+        "startup_opportunity",
+        "data_source",
+        "source_url",
+        "collection_date",
+        "confidence_score",
+        "verification_status",
+        "notes"
+      ],
+      "supabase_rows_total": 45,
+      "supabase_rows_active": 45,
+      "supabase_rows_soft_deleted": 0,
+      "only_in_git": 0,
+      "only_in_git_keys": [],
+      "only_in_supabase": 0,
+      "only_in_supabase_keys": [],
+      "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
+      "hash_mismatch_detail": [],
+      "supabase_extra_columns": [],
+      "supabase_sync_versions": {
+        "20260907T074302Z-d72a84": 45
+      },
+      "supabase_synced_at_range": [
+        "2026-09-07T07:43:02",
+        "2026-09-07T07:43:02"
+      ]
+    },
+    "kg_schemes": {
+      "git_rows": 40,
+      "columns": [
+        "scheme_id",
+        "scheme_name",
+        "short_name",
+        "category_id",
+        "category_name",
+        "ministry",
+        "department",
+        "government_level",
+        "launch_year",
+        "objective",
+        "benefit_summary",
+        "financial_assistance",
+        "subsidy_component",
+        "loan_support",
+        "coverage",
+        "application_mode",
+        "official_portal",
+        "status",
+        "also_in_package",
+        "data_source",
+        "source_url",
+        "collection_date",
+        "confidence_score",
+        "verification_status",
+        "notes"
+      ],
+      "supabase_rows_total": 40,
+      "supabase_rows_active": 40,
+      "supabase_rows_soft_deleted": 0,
+      "only_in_git": 0,
+      "only_in_git_keys": [],
+      "only_in_supabase": 0,
+      "only_in_supabase_keys": [],
+      "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
+      "hash_mismatch_detail": [],
+      "supabase_extra_columns": [],
+      "supabase_sync_versions": {
+        "20260907T074302Z-d72a84": 40
+      },
+      "supabase_synced_at_range": [
+        "2026-09-07T07:43:02",
+        "2026-09-07T07:43:02"
+      ]
+    },
+    "kg_businesses": {
+      "git_rows": 85,
+      "columns": [
+        "business_id",
+        "id",
+        "business_kind",
+        "business_name",
+        "name",
+        "category_id",
+        "category_name",
+        "description",
+        "udyam_classification",
+        "investment_range",
+        "minimum_investment",
+        "working_capital_need",
+        "employment_generation",
+        "difficulty",
+        "risk_level",
+        "technology_level",
+        "automation_level",
+        "ai_readiness",
+        "profitability_outlook",
+        "ideal_target_audience",
+        "data_source",
+        "source_url",
+        "collection_date",
+        "confidence_score",
+        "verification_status",
+        "notes"
+      ],
+      "supabase_rows_total": 85,
+      "supabase_rows_active": 85,
+      "supabase_rows_soft_deleted": 0,
+      "only_in_git": 0,
+      "only_in_git_keys": [],
+      "only_in_supabase": 0,
+      "only_in_supabase_keys": [],
+      "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
+      "hash_mismatch_detail": [],
+      "supabase_extra_columns": [],
+      "supabase_sync_versions": {
+        "20260907T074302Z-d72a84": 85
+      },
+      "supabase_synced_at_range": [
+        "2026-09-07T07:43:02",
+        "2026-09-07T07:43:02"
+      ]
+    },
+    "kg_industries": {
+      "git_rows": 24,
+      "columns": [
+        "category_id",
+        "category_name",
+        "category_group",
+        "description",
+        "nic_section_hint",
+        "capital_intensity",
+        "skill_intensity",
+        "typical_udyam_class",
+        "data_source",
+        "source_url",
+        "collection_date",
+        "confidence_score",
+        "verification_status",
+        "notes"
+      ],
+      "supabase_rows_total": 24,
+      "supabase_rows_active": 24,
+      "supabase_rows_soft_deleted": 0,
+      "only_in_git": 0,
+      "only_in_git_keys": [],
+      "only_in_supabase": 0,
+      "only_in_supabase_keys": [],
+      "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
+      "hash_mismatch_detail": [],
+      "supabase_extra_columns": [],
+      "supabase_sync_versions": {
+        "20260907T074302Z-d72a84": 24
+      },
+      "supabase_synced_at_range": [
+        "2026-09-07T07:43:02",
+        "2026-09-07T07:43:02"
+      ]
+    },
+    "kg_agriculture": {
+      "git_rows": 45,
+      "columns": [
+        "crop_id",
+        "crop_name",
+        "scientific_name",
+        "category_id",
+        "category_name",
+        "season",
+        "duration_days",
+        "water_requirement_mm",
+        "soil_type_preferred",
+        "rainfall_mm",
+        "temperature_min_c",
+        "temperature_max_c",
+        "avg_yield_tons_per_ha",
+        "major_states",
+        "major_districts",
+        "data_source",
+        "source_url",
+        "collection_date",
+        "confidence_score",
+        "verification_status",
+        "notes"
+      ],
+      "supabase_rows_total": 45,
+      "supabase_rows_active": 45,
+      "supabase_rows_soft_deleted": 0,
+      "only_in_git": 0,
+      "only_in_git_keys": [],
+      "only_in_supabase": 0,
+      "only_in_supabase_keys": [],
+      "hash_mismatches": 0,
+      "hash_mismatch_column_sets": {},
+      "hash_mismatches_explained_by_date_stamps_only": 0,
+      "hash_mismatch_detail": [],
+      "supabase_extra_columns": [],
+      "supabase_sync_versions": {
+        "20260907T074302Z-d72a84": 45
+      },
+      "supabase_synced_at_range": [
+        "2026-09-07T07:43:02",
+        "2026-09-07T07:43:02"
+      ]
+    }
+  },
+  "git_transform_errors": 0,
+  "integrity": {
+    "git": {
+      "entities": 647,
+      "relationships": 865,
+      "dangling_relationships": 0,
+      "dangling_examples": [],
+      "entities_by_type": {
+        "BusinessOpportunity": 45,
+        "Certification": 30,
+        "ClimateZone": 8,
+        "Country": 1,
+        "Crop": 45,
+        "District": 61,
+        "ExportCountry": 29,
+        "FinancialInstitution": 21,
+        "GovernmentScheme": 40,
+        "Industry": 78,
+        "Institution": 66,
+        "MSME": 40,
+        "Machinery": 69,
+        "Market": 11,
+        "RawMaterial": 21,
+        "Skill": 45,
+        "Soil": 10,
+        "State": 2,
+        "TrainingProvider": 25
+      }
+    },
+    "supabase": {
+      "entities": 647,
+      "relationships": 865,
+      "dangling_relationships": 0,
+      "dangling_examples": [],
+      "entities_by_type": {
+        "BusinessOpportunity": 45,
+        "Certification": 30,
+        "ClimateZone": 8,
+        "Country": 1,
+        "Crop": 45,
+        "District": 61,
+        "ExportCountry": 29,
+        "FinancialInstitution": 21,
+        "GovernmentScheme": 40,
+        "Industry": 78,
+        "Institution": 66,
+        "MSME": 40,
+        "Machinery": 69,
+        "Market": 11,
+        "RawMaterial": 21,
+        "Skill": 45,
+        "Soil": 10,
+        "State": 2,
+        "TrainingProvider": 25
+      }
+    }
+  },
+  "personal_data_scan_git": {
+    "kg_entities": {
+      "value_matches": {},
+      "sensitive_column_names": []
+    },
+    "kg_relationships": {
+      "value_matches": {},
+      "sensitive_column_names": []
+    },
+    "kg_districts": {
+      "value_matches": {},
+      "sensitive_column_names": []
+    },
+    "kg_skills": {
+      "value_matches": {},
+      "sensitive_column_names": []
+    },
+    "kg_schemes": {
+      "value_matches": {},
+      "sensitive_column_names": []
+    },
+    "kg_businesses": {
+      "value_matches": {},
+      "sensitive_column_names": []
+    },
+    "kg_industries": {
+      "value_matches": {},
+      "sensitive_column_names": []
+    },
+    "kg_agriculture": {
+      "value_matches": {},
+      "sensitive_column_names": []
+    }
+  },
+  "totals": {
+    "git_rows": 1812,
+    "supabase_active_rows": 1812
+  }
+}

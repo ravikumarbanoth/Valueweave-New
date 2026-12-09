@@ -1,0 +1,41 @@
+{
+  "files": {
+    "kg_agriculture.json": {
+      "rows": 45,
+      "sha256": "647bcdda11aa56c6f345723a473be9219b39948673748a5aa01aabe71d96756d"
+    },
+    "kg_businesses.json": {
+      "rows": 85,
+      "sha256": "6ab843c6887adb9f2c07b391fe21c189b6d8cc6c656bfb92f3f9d44609194b7c"
+    },
+    "kg_districts.json": {
+      "rows": 61,
+      "sha256": "7de2cabbf04a268e00a4e649add1dea623a4741fba18512dc55eea4d4df550da"
+    },
+    "kg_entities.json": {
+      "rows": 647,
+      "sha256": "50bc504c6fd31f10625283f2f198d764231cf6ffeb2c213023e7138640bf9f13"
+    },
+    "kg_industries.json": {
+      "rows": 24,
+      "sha256": "26f4a8388721ff5e4ea4d31420b49df7fdc800ebc3c992ef3420e278377aaddd"
+    },
+    "kg_relationships.json": {
+      "rows": 865,
+      "sha256": "4d700ad9234f7c3d00a82794978fb886ae0f9620e097306b26e7def019d0d406"
+    },
+    "kg_schemes.json": {
+      "rows": 40,
+      "sha256": "f45ce96b782bee4a37060d09a662efd115b573b50d13406e65ad5ec34bf76a75"
+    },
+    "kg_skills.json": {
+      "rows": 45,
+      "sha256": "fe8f88f5420440d0b374d5b4367920cb02d7edc440e988150226433e1a11d201"
+    },
+    "kg_vocabulary_map.json": {
+      "rows": 202,
+      "sha256": "f1b53b71fbc77027bacb03f58247d2dbfc4a1e290a6f262f86ff00d14832229c"
+    }
+  },
+  "note": "Static export of the researched knowledge from committed Git files (scripts/static/export_knowledge.py). Do not edit by hand; edit the package CSVs and re-run the export."
+}

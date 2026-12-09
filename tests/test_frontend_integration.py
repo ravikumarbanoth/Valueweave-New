@@ -39,6 +39,9 @@ from user_intelligence.config import (OUTPUT_TABLES,                 # noqa: E40
 from knowledge_sync.config import TABLE_SPECS, TARGET_SCHEMA         # noqa: E402
 
 
+from tests.static_site import REDIRECTS, assert_removed, assert_retired  # noqa: E402
+
+
 def read(path):
     return Path(path).read_text(encoding="utf-8")
 
@@ -62,10 +65,14 @@ NEW_COMPONENTS = [
     # `UnverifiedNotice.jsx` became `TrustPanel.jsx` in PX Phase 3 — see the
     # component header for why the name went with the wording.
     "ConfidenceBadge.jsx", "ProvenanceLine.jsx", "TrustPanel.jsx",
-    "KnowledgeCard.jsx", "KnowledgeCardGrid.jsx", "RecommendationRail.jsx",
-    "ScoreCard.jsx", "SkillGapPanel.jsx", "DistrictIntelligencePanel.jsx",
-    "IntelligencePanel.jsx", "BusinessKnowledgeSection.jsx",
+    "KnowledgeCard.jsx", "KnowledgeCardGrid.jsx", "DistrictIntelligencePanel.jsx",
+    "BusinessKnowledgeSection.jsx",
 ]
+# Retired in static Phase 4 with the signed-in pages that used them (dashboard,
+# profile): per-user rails, scores and skill gaps have no place on a static site.
+RETIRED_COMPONENTS = ["RecommendationRail.jsx", "ScoreCard.jsx", "SkillGapPanel.jsx",
+                      "IntelligencePanel.jsx", "IntelligenceSummaryCard.jsx",
+                      "LatestKnowledgeCard.jsx"]
 
 
 # ═══════════════════════════════════════════ 1. the JS ↔ Python contract
@@ -123,9 +130,17 @@ class ContractTest(unittest.TestCase):
                 self.assertIn(f"{spec.key}:", self.intel_js)
 
     def test_soft_delete_filter_is_applied_to_knowledge_reads(self):
-        """The projection soft-deletes. Reads that ignore it show removed rows."""
-        self.assertIn('const LIVE = "sync_deleted_at"', self.knowledge_js)
-        self.assertGreaterEqual(self.knowledge_js.count(".is(LIVE, null)"), 4)
+        """The projection soft-deletes; the static export must hold live rows only.
+
+        Static site (Phase 2): lib/knowledge.js reads frontend/content/knowledge/,
+        which scripts/static/export_knowledge.py writes from the Git sources the
+        sync reads, so no row there can be soft-deleted. Checked on the files."""
+        export = read(ROOT / "scripts" / "static" / "export_knowledge.py")
+        self.assertIn('"sync_deleted_at"', export.split("DROP = ")[1].split("\n")[0])
+        for path in sorted((FE / "content" / "knowledge").glob("kg_*.json")):
+            rows = json.loads(read(path))
+            with self.subTest(file=path.name):
+                self.assertFalse(any(r.get("sync_deleted_at") for r in rows))
 
     def test_javascript_normalisation_matches_python(self):
         """
@@ -175,32 +190,18 @@ class WiringTest(unittest.TestCase):
             with self.subTest(component=name):
                 self.assertTrue((FE / "components" / "knowledge" / name).exists())
 
-    def test_dashboard_renders_the_four_rails(self):
-        """Phase 2."""
-        src = read(FE / "app" / "dashboard" / "page.js")
-        self.assertIn("RecommendationRail", src)
-        self.assertIn("intelligenceState", src)
-        for category in ("business_ideas", "government_schemes", "msmes", "courses"):
-            with self.subTest(rail=category):
-                self.assertIn(f'category: "{category}"', src)
+    def test_the_signed_in_pages_and_their_components_are_retired(self):
+        """Phases 2, 3 and 7 (dashboard rails, profile scores, connections).
 
-    def test_dashboard_distinguishes_not_deployed_from_not_computed(self):
-        """The two look identical on screen unless the page says otherwise."""
-        src = read(FE / "app" / "dashboard" / "page.js")
-        self.assertIn("NOT_DEPLOYED", src)
-        self.assertIn("intelligence-unavailable", src)
-
-    def test_profile_renders_the_five_scores_and_the_roadmap(self):
-        """Phase 3."""
-        page = read(FE / "app" / "profile" / "page.js")
-        panel = read(FE / "components" / "knowledge" / "IntelligencePanel.jsx")
-        self.assertIn("IntelligencePanel", page)
-        for key in ("startup_readiness", "business_readiness", "funding_readiness",
-                    "ai_readiness", "district_opportunity"):
-            with self.subTest(score=key):
-                self.assertIn(key, panel)
-        self.assertIn("learning-roadmap", panel)
-        self.assertIn("SkillGapPanel", panel)
+        Static Phase 4 retired the account features: these routes are retired
+        patterns served by the static not-found page, and the components only
+        they used are gone so they cannot pull Supabase back into the bundle.
+        """
+        for route, url in (("dashboard", "/dashboard"), ("profile", "/profile"),
+                           ("connections", "/connections"), ("onboarding", "/onboarding")):
+            with self.subTest(route=route):
+                assert_retired(self, route, url)
+        assert_removed(self, *(f"components/knowledge/{c}" for c in RETIRED_COMPONENTS))
 
     def test_search_reads_only_the_projection(self):
         """Phase 4, superseded by Step 4.
@@ -224,11 +225,14 @@ class WiringTest(unittest.TestCase):
                          "search must not read the unsourced editorial layer")
 
     def test_district_page_renders_the_intelligence_panel(self):
-        """Phase 5."""
-        src = read(FE / "app" / "district" / "[slug]" / "page.js")
+        """Phase 5. Static Phase 4 consolidated /district/<slug> into
+        /districts/<slug>, which renders the editorial profile and the panel."""
+        src = read(FE / "app" / "districts" / "[slug]" / "page.js")
         self.assertIn("DistrictIntelligencePanel", src)
         self.assertIn("getDistrictKnowledge", src)
-        self.assertIn("export default async function DistrictPage", src)
+        self.assertIn("DistrictProfile", src)
+        self.assertIn("export default async function DistrictDetailPage", src)
+        self.assertEqual(REDIRECTS["/district/medak"], "/districts/medak")
 
     def test_district_panel_covers_the_five_required_sections(self):
         src = read(FE / "components" / "knowledge" / "DistrictIntelligencePanel.jsx")
@@ -239,26 +243,16 @@ class WiringTest(unittest.TestCase):
 
     def test_business_detail_spans_the_four_packages(self):
         """Phase 6."""
-        page = read(FE / "app" / "ideas" / "[slug]" / "page.js")
-        section = read(FE / "components" / "knowledge" / "BusinessKnowledgeSection.jsx")
+        # Static site (Phase 2): the page computes the section's data at build
+        # time (lib/business-knowledge.js) and the client UI renders it.
+        page = read(FE / "app" / "ideas" / "[slug]" / "IdeaDetailClient.jsx")
+        section = read(FE / "lib" / "business-knowledge.js")
         self.assertIn("BusinessKnowledgeSection", page)
+        self.assertIn("computeBusinessKnowledge", read(FE / "app" / "ideas" / "[slug]" / "page.js"))
         for relationship in ("PART_OF", "SUPPORTED_BY_SCHEME"):
             with self.subTest(relationship=relationship):
                 self.assertIn(relationship, section)
         self.assertIn("resolveTerms", section)
-
-    def test_connections_uses_the_engine_not_static_matching(self):
-        """Phase 7."""
-        src = read(FE / "app" / "connections" / "page.js")
-        self.assertIn("getRecommendations", src)
-        self.assertIn('category: "collaborators"', src)
-        self.assertIn("skillOverlap", src)
-
-    def test_connections_only_compares_skills_once_accepted(self):
-        """Before acceptance the pair is not a working group; the comparison
-        would be speculation about people who have not agreed to work together."""
-        src = read(FE / "app" / "connections" / "page.js")
-        self.assertIn("accepted ? skillOverlap", src)
 
     def test_every_knowledge_surface_shows_provenance_and_confidence(self):
         """
@@ -270,7 +264,7 @@ class WiringTest(unittest.TestCase):
         """
         carriers = ("ConfidenceBadge", "KnowledgeCard")
         for name in ("KnowledgeCard.jsx", "DistrictIntelligencePanel.jsx",
-                     "BusinessKnowledgeSection.jsx", "RecommendationRail.jsx"):
+                     "BusinessKnowledgeSection.jsx"):
             src = read(FE / "components" / "knowledge" / name)
             with self.subTest(component=name):
                 self.assertTrue(any(c in src for c in carriers),
@@ -330,9 +324,11 @@ class WiringTest(unittest.TestCase):
         self.assertEqual(offenders, [], "\n  ".join(offenders))
 
     def test_score_card_never_renders_unavailable_as_zero(self):
-        """The single most misleading thing this UI could do."""
-        src = read(FE / "components" / "knowledge" / "ScoreCard.jsx")
-        self.assertIn("scoreLabel", src)
+        """The single most misleading thing this UI could do.
+
+        The score card left with the profile page (static Phase 4); the label
+        helper it used still never turns "unavailable" into zero.
+        """
         intel = read(FE / "lib" / "intelligence.js")
         self.assertIn('return "—"', intel)
 
@@ -433,28 +429,29 @@ class AdditiveTest(unittest.TestCase):
                               capture_output=True, text=True).stdout
 
     def test_existing_default_exports_survive(self):
+        # Static Phase 4 retired /dashboard, /profile and /connections and moved
+        # /district/<slug> into /districts/<slug>; TOUCHED stays as Step 2's
+        # historical list for the numstat test above.
+        retired = {"frontend/app/dashboard/page.js", "frontend/app/profile/page.js",
+                   "frontend/app/connections/page.js", "frontend/app/district/[slug]/page.js"}
         for rel in self.TOUCHED:
+            if rel in retired:
+                self.assertFalse((ROOT / rel).exists(), f"{rel} should be retired")
+                continue
             src = read(ROOT / rel)
             with self.subTest(file=rel):
                 self.assertRegex(src, r"export default (async )?function",
                                  "the page lost its default export")
 
     def test_existing_test_ids_survive(self):
-        """data-testid attributes are a contract with whatever tests the app has."""
-        expected = {
-            "frontend/app/dashboard/page.js": ["dashboard-greeting", "feed-list",
-                                               "dashboard-search"],
-            "frontend/app/profile/page.js": [],
-            # `tab-${k}` is a template literal, so the rendered id is dynamic and
-            # the literal string never appears in the source.
-            "frontend/app/connections/page.js": ["tab-${k}", "connections-empty",
-                                                 "conn-status-${c.id}"],
-        }
-        for rel, ids in expected.items():
-            src = read(ROOT / rel)
-            for tid in ids:
-                with self.subTest(file=rel, testid=tid):
-                    self.assertIn(tid, src)
+        """data-testid attributes are a contract with whatever tests the app has.
+
+        The pages that carried the ids this pinned (dashboard, profile,
+        connections) were retired in static Phase 4; the retired-page heading
+        is the contract that replaces them.
+        """
+        self.assertIn('data-testid="not-found-heading"', read(FE / "components" / "RetiredNotice.jsx"))
+        self.assertIn('data-testid="not-found"', read(FE / "app" / "not-found.js"))
 
     def test_no_new_runtime_dependency(self):
         """The brief: no new backend architecture. Nor a new client library."""
@@ -495,15 +492,20 @@ class AdditiveTest(unittest.TestCase):
     def test_the_api_surface_is_one_handler(self):
         """A frontend with an API surface can grow a backend by accident.
 
-        `/api/search/suggest` is the only one, and it exists for a measured
-        reason — the search index has to stay in server memory, see the file.
-        `/auth/callback` is Supabase's OAuth return and predates all of this.
-        A third appearing without a conversation is the drift this guards.
+        Static Phase 4: there is no API at all. `/api/search/suggest` and
+        `/auth/callback` were retired (search ranks in the browser; there is no
+        sign-in). What remains are build-time files served as static content:
+        the search index, the sitemap and robots.txt (`force-static`).
         """
         routes = sorted(str(p.relative_to(FE)) for p in (FE / "app").rglob("route.js"))
-        self.assertEqual(routes, ["app/api/search/suggest/route.js",
-                                  "app/auth/callback/route.js"])
-
+        public = [r for r in routes if not r.startswith("app/admin/")]
+        self.assertEqual(public, ["app/search-index.json/route.js"])
+        # Static Phase 5: the private admin's own OAuth return (Supabase sign-in
+        # for editors), left out of the public export with the rest of app/admin.
+        self.assertEqual([r for r in routes if r.startswith("app/admin/")], ["app/admin/auth/callback/route.js"])
+        for f in ("app/sitemap.js", "app/robots.js", "app/search-index.json/route.js"):
+            with self.subTest(file=f):
+                self.assertIn('"force-static"', read(FE / f))
 
 # ═══════════════════════════════════════════════════ 4. Phase 8 migration
 class MissingFeaturesMigrationTest(unittest.TestCase):
@@ -593,16 +595,21 @@ class KnowledgeUiTest(unittest.TestCase):
     STEP3_COMPONENTS = [
         "SourceBadge.jsx", "AttributeGrid.jsx", "RelatedEntities.jsx",
         "EntityHeader.jsx", "KnowledgePagination.jsx", "KnowledgeEmptyState.jsx",
-        "IntelligenceSummaryCard.jsx", "LatestKnowledgeCard.jsx",
+        # IntelligenceSummaryCard and LatestKnowledgeCard left with the
+        # dashboard (static Phase 4; see RETIRED_COMPONENTS).
         "GraphSourceNote.jsx",
     ]
 
     @classmethod
     def setUpClass(cls):
-        cls.klib = read(FE / "lib" / "knowledge.js")
+        # The pure helpers moved to lib/knowledge-shared.js (safe in the browser);
+        # lib/knowledge.js re-exports them. Both are the knowledge library.
+        cls.klib = read(FE / "lib" / "knowledge.js") + read(FE / "lib" / "knowledge-shared.js")
         cls.detail = read(FE / "app" / "knowledge" / "[type]" / "[slug]" / "page.js")
-        cls.explorer = read(FE / "app" / "knowledge" / "page.js")
-        cls.dashboard = read(FE / "app" / "dashboard" / "page.js")
+        # Static site (Phase 3): the explorer is the static page, its shared view
+        # pieces and the browser explorer that handles ?q, ?type and ?page.
+        cls.explorer = "".join(read(FE / "app" / "knowledge" / f)
+                               for f in ("page.js", "explorer-shared.jsx", "KnowledgeExplorer.jsx"))
 
     # ── the data layer ──────────────────────────────────────────────────────
     def test_step3_readers_exist(self):
@@ -685,11 +692,15 @@ class KnowledgeUiTest(unittest.TestCase):
     def test_detail_page_keeps_the_static_route_working(self):
         """
         The graph namespace is singular, the pre-existing static namespace plural.
-        Losing the static branch would 404 the 56 pages that already worked.
+        Losing the static branch would have 404'd the 56 pages that already
+        worked; static Phase 4 instead makes each a permanent redirect to its
+        researched successor or category (approved), and prerenders only the
+        graph namespace.
         """
-        self.assertIn("getKnowledgeItem", self.detail)
+        self.assertNotIn("getKnowledgeItem", self.detail)
         self.assertIn("generateStaticParams", self.detail)
-        self.assertIn("StaticDetail", self.detail)
+        self.assertIn("dynamicParams = false", self.detail)
+        self.assertEqual(sum(1 for u in REDIRECTS if u.startswith("/knowledge/")), 56)
 
     def test_graph_and_static_type_namespaces_do_not_collide(self):
         static_types = set(re.findall(r"^\s{2}(\w+):", read(FE / "lib" / "static-knowledge.js"), re.M))
@@ -699,19 +710,13 @@ class KnowledgeUiTest(unittest.TestCase):
                          f"a URL type resolves to both namespaces: {overlap}")
 
     def test_dashboard_covers_every_priority_one_card(self):
-        for category in ("business_ideas", "government_schemes", "courses",
-                         "msmes", "industries", "markets"):
-            with self.subTest(category=category):
-                self.assertIn(f'category: "{category}"', self.dashboard)
-        self.assertIn("IntelligenceSummaryCard", self.dashboard)
-        self.assertIn("LatestKnowledgeCard", self.dashboard)
+        """Retired with the signed-in dashboard in static Phase 4."""
+        assert_retired(self, "dashboard", "/dashboard")
 
-    # ── the two general requirements ────────────────────────────────────────
     def test_every_knowledge_surface_names_its_source_package(self):
         surfaces = {
-            "app/knowledge/page.js": "explorer",
+            "app/knowledge/KnowledgeExplorer.jsx": "explorer",
             "components/knowledge/EntityHeader.jsx": "detail header",
-            "components/knowledge/LatestKnowledgeCard.jsx": "latest knowledge",
         }
         for rel, label in surfaces.items():
             with self.subTest(surface=label):
@@ -720,16 +725,11 @@ class KnowledgeUiTest(unittest.TestCase):
 
     def test_every_recommendation_category_can_reach_a_detail_page(self):
         """
-        Priority 1: "each card must link to a detailed page". Graph-backed
-        categories previously returned null from HREF_BUILDERS, so their cards were
-        dead ends even though the engine emits a global_entity_id.
+        Priority 1: "each card must link to a detailed page". The recommendation
+        rail was a dashboard surface, retired in static Phase 4; every graph
+        entity still has a prerendered detail page (scripts/static/check-build.mjs).
         """
-        rail = read(FE / "components" / "knowledge" / "RecommendationRail.jsx")
-        self.assertIn("graphHref", rail)
-        for category in ("government_schemes", "msmes", "industries", "markets", "courses"):
-            with self.subTest(category=category):
-                self.assertRegex(rail, rf"{category}:\s*graphHref",
-                                 f"{category} cards do not link anywhere")
+        assert_removed(self, "components/knowledge/RecommendationRail.jsx")
 
     def test_recommendation_item_ids_are_graph_ids(self):
         """`hrefFor` assumes item_id is the global_entity_id. Verified in Python."""

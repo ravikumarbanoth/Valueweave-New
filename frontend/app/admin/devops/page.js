@@ -1,5 +1,5 @@
 import AdminShell from "@/components/admin/AdminShell";
-import { getPlatformSettings } from "@/lib/settings";
+import { getPlatformSettings } from "@/lib/settings-db";
 import DevopsSettingsClient from "./DevopsSettingsClient";
 
 export const dynamic = "force-dynamic";

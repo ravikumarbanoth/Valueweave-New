@@ -1,0 +1,165 @@
+{
+  "pages": [
+    {
+      "route": "/",
+      "html_kb": 255.3,
+      "html_gzip_kb": 33.3,
+      "js_files": 12,
+      "js_kb": 485.1,
+      "js_gzip_kb": 145.6,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 191.6
+    },
+    {
+      "route": "/research",
+      "html_kb": 129,
+      "html_gzip_kb": 25.1,
+      "js_files": 13,
+      "js_kb": 493.5,
+      "js_gzip_kb": 148.7,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 186.6
+    },
+    {
+      "route": "/research/[slug]",
+      "html_kb": 280.4,
+      "html_gzip_kb": 55.8,
+      "js_files": 13,
+      "js_kb": 498.1,
+      "js_gzip_kb": 149.7,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 218.2
+    },
+    {
+      "route": "/knowledge",
+      "html_kb": 56,
+      "html_gzip_kb": 8.8,
+      "js_files": 11,
+      "js_kb": 452.3,
+      "js_gzip_kb": 137.7,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 159.2
+    },
+    {
+      "route": "/knowledge/[type]/[slug]",
+      "html_kb": 73.9,
+      "html_gzip_kb": 13.2,
+      "js_files": 10,
+      "js_kb": 424.3,
+      "js_gzip_kb": 128.4,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 154.3
+    },
+    {
+      "route": "/districts/[slug]",
+      "html_kb": 95.7,
+      "html_gzip_kb": 16.3,
+      "js_files": 10,
+      "js_kb": 424.3,
+      "js_gzip_kb": 128.3,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 157.3
+    },
+    {
+      "route": "/ideas/[slug]",
+      "html_kb": 58.5,
+      "html_gzip_kb": 12.2,
+      "js_files": 16,
+      "js_kb": 644.7,
+      "js_gzip_kb": 183.8,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 208.7
+    },
+    {
+      "route": "/schemes/[slug]",
+      "html_kb": 45,
+      "html_gzip_kb": 8.6,
+      "js_files": 10,
+      "js_kb": 424.3,
+      "js_gzip_kb": 128.4,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 149.7
+    },
+    {
+      "route": "/discover",
+      "html_kb": 24.1,
+      "html_gzip_kb": 5.6,
+      "js_files": 13,
+      "js_kb": 532,
+      "js_gzip_kb": 158.6,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 176.9
+    },
+    {
+      "route": "/privacy",
+      "html_kb": 36.4,
+      "html_gzip_kb": 7.6,
+      "js_files": 13,
+      "js_kb": 488.8,
+      "js_gzip_kb": 147.1,
+      "css_kb": 82.1,
+      "css_gzip_kb": 12.7,
+      "total_gzip_kb": 167.4
+    }
+  ],
+  "search_index": {
+    "kb": 235.6,
+    "gzip_kb": 42,
+    "loaded": "only when a visitor searches or filters /knowledge"
+  },
+  "all_js": {
+    "files": 49,
+    "kb": 1233.8
+  },
+  "largest_chunks": [
+    {
+      "file": "_next/static/chunks/5e93eb3c-f49be2b944cc400f.js",
+      "kb": 168.8,
+      "gzip_kb": 52.4
+    },
+    {
+      "file": "_next/static/chunks/framework-968eff5b5a80831c.js",
+      "kb": 136.7,
+      "gzip_kb": 43.8
+    },
+    {
+      "file": "_next/static/chunks/973-2c66cfb176e9f98f.js",
+      "kb": 120.9,
+      "gzip_kb": 25.2
+    },
+    {
+      "file": "_next/static/chunks/519-0b89ac49a35e87bc.js",
+      "kb": 120.8,
+      "gzip_kb": 30.9
+    },
+    {
+      "file": "_next/static/chunks/polyfills-42372ed130431b0a.js",
+      "kb": 110,
+      "gzip_kb": 38.6
+    },
+    {
+      "file": "_next/static/chunks/main-2a65851002ec5bbb.js",
+      "kb": 109.3,
+      "gzip_kb": 31.6
+    },
+    {
+      "file": "_next/static/chunks/70-825cce955f57ee46.js",
+      "kb": 61.7,
+      "gzip_kb": 20
+    },
+    {
+      "file": "_next/static/chunks/app/districts/page-317442e74e33ce3b.js",
+      "kb": 55.7,
+      "gzip_kb": 14.4
+    }
+  ]
+}

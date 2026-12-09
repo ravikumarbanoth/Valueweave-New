@@ -1,0 +1,53 @@
+# Phase 0 forensics for the static-site conversion. READ-ONLY.
+#
+# Runs only on the static-phase0-forensics branch. Uses the PUBLIC Supabase URL
+# and anon key the site ships to browsers (masked in the log) to make GET/HEAD
+# requests that an anonymous visitor could already make. Writes nothing to
+# Supabase, Vercel or DNS. Commits the reports back to this branch only.
+name: static-phase0-forensics
+
+on:
+  push:
+    branches: [static-phase0-forensics]
+    paths:
+      - audit/static_phase0/forensics.py
+      - .github/workflows/static-phase0-forensics.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: static-phase0-forensics
+  cancel-in-progress: true
+
+jobs:
+  forensics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: static-phase0-forensics
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Public Supabase config (anon, read-only)
+        working-directory: frontend
+        run: node scripts/research/supabase-public.mjs
+
+      - name: Forensics (read-only)
+        run: python3 audit/static_phase0/forensics.py --out audit/static_phase0/reports
+
+      - name: Commit reports to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit/static_phase0/reports
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data(phase0): read-only forensics reports"
+          git push origin HEAD:static-phase0-forensics

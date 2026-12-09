@@ -23,8 +23,8 @@ const NODES = [
   { key: "ideas",        href: "/ideas",                    icon: Lightbulb,     label: "Business Ideas",         desc: "Ideas people actually start" },
   { key: "districts",    href: "/districts",                icon: MapPin,        label: "Districts",              desc: "What is around you" },
   { key: "industries",   href: "/knowledge?type=industry",  icon: Factory,       label: "Industries",             desc: "Sectors and who they employ" },
-  { key: "collaborate",  href: "/collaborators",            icon: Users,         label: "Collaboration",          desc: "Like-minded people to build with" },
-  { key: "networks",     href: "/network",                  icon: Network,       label: "Networks & Institutions", desc: "Colleges, lenders, providers" },
+  { key: "collaborate",  href: "/knowledge?type=msme",      icon: Users,         label: "MSMEs & Small Businesses", desc: "Researched small-business models" },
+  { key: "networks",     href: "/resources",                icon: Network,       label: "Support & Institutions", desc: "Colleges, lenders, training providers" },
 ];
 
 // Eight points on an ellipse, starting at the top, 45° apart. Used from lg up,

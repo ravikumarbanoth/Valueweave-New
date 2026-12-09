@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
 import { SEGMENT_LABELS, getAllSegments, RADAR_OPPORTUNITIES } from "@/lib/radar-data";
-import AppNavbar from "@/components/AppNavbar";
+import SiteNavbar from "@/components/SiteNavbar";
 
 export const metadata = buildBaseMetadata({
   title: "Opportunity Radar — Top Business Ideas Ranked for Bharat | ValueWeave",
@@ -34,7 +34,7 @@ export default function OpportunityRadarPage() {
 
   return (
     <div className="min-h-screen bg-cream font-body">
-      <AppNavbar />
+      <SiteNavbar />
       <main className="pb-16">
         {/* Hero */}
         <section className="relative overflow-hidden bg-ink px-4 sm:px-6 py-16">

@@ -1,0 +1,155 @@
+{
+  "note": "Rows an anonymous visitor can see (row-level security applies). Counts only; no rows read.",
+  "counts": {
+    "opportunities": 507,
+    "opportunities (status=open)": 507,
+    "collaborator_profiles": 0,
+    "profiles": 22,
+    "questions": 0,
+    "answers": 0,
+    "connections": 0,
+    "founder_matches": 0,
+    "notifications": 0,
+    "subscriptions": 0,
+    "user_feedback": 0,
+    "user_requests": 0,
+    "page_views": 0,
+    "visitor_sessions": 0,
+    "search_events": 0,
+    "research_articles": 42,
+    "kg_roadmaps": 0,
+    "kg_resources": 0,
+    "kg_skills": 0,
+    "kg_schemes": 1,
+    "kg_district_profiles": 0,
+    "announcements": 0,
+    "platform_settings": 40
+  },
+  "cms_tables": {
+    "kg_roadmaps": {
+      "visible_rows": 0,
+      "rows": []
+    },
+    "kg_resources": {
+      "visible_rows": 0,
+      "rows": []
+    },
+    "kg_skills": {
+      "visible_rows": 0,
+      "rows": []
+    },
+    "kg_schemes": {
+      "visible_rows": 1,
+      "rows": [
+        {
+          "slug": "pradhan-mantri-mudra-yojana",
+          "title": "Pradhan Mantri Mudra Yojana (PMMY)",
+          "status": "published",
+          "content_chars": 1597,
+          "updated_at": "2026-06-20"
+        }
+      ]
+    },
+    "kg_district_profiles": {
+      "visible_rows": 0,
+      "rows": []
+    }
+  },
+  "opportunities_profile": {
+    "rows": 507,
+    "columns": [
+      "category",
+      "collaboration_type",
+      "commitment",
+      "created_at",
+      "created_by",
+      "description",
+      "district",
+      "founder_role",
+      "id",
+      "investment_range",
+      "location",
+      "owner_id",
+      "skills_needed",
+      "state",
+      "status",
+      "title"
+    ],
+    "distinct_owners": 7,
+    "rows_per_owner_top": [
+      500,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "created_by_month": {
+      "2026-05": 3,
+      "2026-06": 504
+    },
+    "busiest_days": {
+      "2026-06-13": 501,
+      "2026-05-20": 3,
+      "2026-06-15": 1,
+      "2026-06-16": 1,
+      "2026-06-17": 1
+    },
+    "by_state": {
+      "Telangana": 303,
+      "Andhra Pradesh": 200,
+      "None": 4
+    },
+    "by_district": {
+      "Medak": 28,
+      "Hyderabad": 25,
+      "Rangareddy": 25,
+      "Medchal": 25,
+      "Sangareddy": 25,
+      "Warangal": 25,
+      "Karimnagar": 25,
+      "Nizamabad": 25,
+      "Khammam": 25,
+      "Mahabubnagar": 25,
+      "Siddipet": 25,
+      "Nalgonda": 25,
+      "Visakhapatnam": 20,
+      "Vijayawada": 20,
+      "Guntur": 20,
+      "Tirupati": 20,
+      "Kurnool": 20,
+      "Nellore": 20,
+      "Kakinada": 20,
+      "Anantapur": 20,
+      "Rajahmundry": 20,
+      "Kadapa": 20,
+      "None": 4
+    },
+    "by_category": {
+      "ai-tech": 103,
+      "agri": 102,
+      "healthcare": 100,
+      "education": 100,
+      "manufacturing": 100,
+      "local-business": 1,
+      "digital": 1
+    },
+    "by_status": {
+      "open": 507
+    },
+    "by_collaboration_type": {
+      "cofounder": 280,
+      "partner": 191,
+      "team-member": 34,
+      "freelance": 1,
+      "mentor": 1
+    },
+    "description_chars": {
+      "min": 30,
+      "median": 256,
+      "max": 353
+    },
+    "distinct_titles": 507
+  }
+}

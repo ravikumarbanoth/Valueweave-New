@@ -1,6 +1,7 @@
+import { districtHref } from "./districts-data.js";
 // ValueWeave — Automated internal linking engine.
 // Adapted to the EXISTING platform routes: ideas → /ideas/[slug] (Idea
-// Library), collaborators → /explore (Opportunity Marketplace).
+// Library), next steps → /ideas and /business-ideas (the marketplace is retired).
 
 function toTitleCase(str) {
   return str
@@ -38,12 +39,9 @@ export function getArticleRelatedLinks(article) {
   const links = [];
 
   for (const district of article.districtTags) {
-    links.push({
-      label: `Opportunities in ${toTitleCase(district)}`,
-      href: `/district/${district.toLowerCase().replace(/\s+/g, "-")}`,
-      type: "district",
-      relevanceScore: 90,
-    });
+    const href = districtHref(district);
+    if (!href) continue;
+    links.push({ label: `Opportunities in ${toTitleCase(district)}`, href, type: "district", relevanceScore: 90 });
   }
 
   for (const ideaSlug of article.relatedIdeas) {
@@ -76,9 +74,9 @@ export function getArticleRelatedLinks(article) {
   }
 
   links.push({
-    label: "Explore live opportunities",
-    href: "/explore",
-    type: "collaborator",
+    label: "Explore business ideas",
+    href: "/ideas",
+    type: "idea",
     relevanceScore: 70,
   });
 
@@ -117,9 +115,9 @@ export function getDistrictRelatedLinks(district, allArticles) {
   });
 
   links.push({
-    label: `Explore opportunities near ${district.name}`,
-    href: "/explore",
-    type: "collaborator",
+    label: `Business ideas for ${district.name}`,
+    href: `/business-ideas/${district.slug}`,
+    type: "idea",
     relevanceScore: 70,
   });
 
@@ -137,14 +135,11 @@ export function getRadarItemLinks(item) {
     links.push({ label: "View Business Idea", href: `/ideas/${item.ideaSlug}`, type: "idea", relevanceScore: 90 });
   }
   for (const district of (item.districtSuitability || []).slice(0, 3)) {
-    links.push({
-      label: `${toTitleCase(district.replace(/-/g, " "))} District Profile`,
-      href: `/district/${district}`,
-      type: "district",
-      relevanceScore: 80,
-    });
+    const href = districtHref(district);
+    if (!href) continue;
+    links.push({ label: `${toTitleCase(district.replace(/-/g, " "))} District Profile`, href, type: "district", relevanceScore: 80 });
   }
-  links.push({ label: "Explore live opportunities", href: "/explore", type: "collaborator", relevanceScore: 75 });
+  links.push({ label: "Explore business ideas", href: "/ideas", type: "idea", relevanceScore: 75 });
 
   return links;
 }

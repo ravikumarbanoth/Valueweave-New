@@ -1,13 +1,15 @@
-import { redirect, notFound } from "next/navigation";
-import { getKgEntityBySlug } from "@/lib/knowledge-graph";
-import { detailWithGraphFallback } from "@/lib/kg-fallback";
-import AppNavbar from "@/components/AppNavbar";
+import { buildBaseMetadata, BASE_URL } from "@/lib/seo";
+import { notFound } from "next/navigation";
+import { getKgEntityBySlug, getKgEntities } from "@/lib/cms-static";
+import SiteNavbar from "@/components/SiteNavbar";
 import PublicEntityDetail from "@/components/kg/PublicEntityDetail";
-import { kgStructuredData } from "@/lib/knowledge-graph";
+import { kgStructuredData } from "@/lib/cms-static";
 import SchemeSupportDetail from "@/components/schemes/SchemeSupportDetail";
 import { getSchemeSupportResource, schemeSupportResources } from "@/lib/scheme-support-resources";
 
-export const revalidate = 300;
+// Static: this page reads only the static content files (content/knowledge,
+// content/cms, content/site), which change by commit and redeploy, so it is
+// built once and not regenerated on request.
 
 const FIELDS = [
   { key: "department", label: "Department" },
@@ -21,30 +23,38 @@ const FIELDS = [
 export async function generateMetadata({ params }) {
   const imported = getSchemeSupportResource(params.slug);
   if (imported) {
-    return {
+    return buildBaseMetadata({
       title: `${imported.name} | ValueWeave`,
       description: imported.description || `${imported.name} from the ValueWeave schemes and support resources directory.`,
-    };
+      alternates: { canonical: `${BASE_URL}/schemes/${params.slug}` },
+    });
   }
   const row = await getKgEntityBySlug("schemes", params.slug);
   if (!row) return {};
-  return { title: row.meta_title || `${row.name} | ValueWeave`, description: row.meta_description || row.summary || "" };
+  return buildBaseMetadata({
+    title: row.meta_title || `${row.name} | ValueWeave`,
+    description: row.meta_description || row.summary || undefined,
+    alternates: { canonical: `${BASE_URL}/schemes/${params.slug}` },
+  });
 }
 
-export function generateStaticParams() {
-  return schemeSupportResources.map((record) => ({ slug: record.slug }));
+// Prerendered: the support resources and the published hand-written CMS pages
+// (content/cms). Every other researched scheme slug is a permanent redirect to
+// its knowledge page (content/redirects/redirects.json); anything else is 404.
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  const cms = (await getKgEntities("schemes")).map((row) => ({ slug: row.slug }));
+  return [...schemeSupportResources.map((record) => ({ slug: record.slug })), ...cms];
 }
 
-// CMS first. When the CMS has no such record — which is the case until an admin
-// publishes — hand off to the researched knowledge graph's detail page rather
-// than 404ing on a record the platform demonstrably holds. One redirect, no
-// duplicated detail view. See lib/kg-fallback.js.
+// A support resource, or a published CMS page. Nothing else is rendered here.
 export default async function DetailPage({ params }) {
   const imported = getSchemeSupportResource(params.slug);
   if (imported) {
     return (
       <>
-        <AppNavbar />
+        <SiteNavbar />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -63,14 +73,12 @@ export default async function DetailPage({ params }) {
     );
   }
 
-  const cms = await getKgEntityBySlug("schemes", params.slug);
-  const { row, source } = await detailWithGraphFallback("schemes", params.slug, cms);
+  const row = await getKgEntityBySlug("schemes", params.slug);
   if (!row) notFound();
-  if (source === "GRAPH") redirect(`/knowledge/scheme/${params.slug}`);
 
   return (
     <>
-      <AppNavbar />
+      <SiteNavbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(kgStructuredData("schemes", row)) }} />
       <PublicEntityDetail entity={row} typeLabel="Government Scheme" backHref="/schemes" backLabel="Back to schemes" fields={FIELDS} />
     </>

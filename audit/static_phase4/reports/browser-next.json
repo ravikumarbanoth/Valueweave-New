@@ -1,0 +1,274 @@
+{
+  "site": "http://localhost:3002",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "requests": 55,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/research",
+      "status": 200,
+      "requests": 41,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/research/battery-recycling-business-india",
+      "status": 200,
+      "requests": 51,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/research/aif-agriculture-infrastructure-fund-telugu",
+      "status": 200,
+      "requests": 46,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/ideas",
+      "status": 200,
+      "requests": 44,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/ideas/soil-testing-micro-lab",
+      "status": 200,
+      "requests": 42,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/districts",
+      "status": 200,
+      "requests": 44,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/districts/warangal",
+      "status": 200,
+      "requests": 41,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/districts/medak",
+      "status": 200,
+      "requests": 41,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/districts/hyderabad",
+      "status": 200,
+      "requests": 41,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/business-ideas/guntur",
+      "status": 200,
+      "requests": 49,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/schemes",
+      "status": 200,
+      "requests": 41,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/schemes/pradhan-mantri-mudra-yojana",
+      "status": 200,
+      "requests": 38,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/skills",
+      "status": 200,
+      "requests": 49,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/resources",
+      "status": 200,
+      "requests": 47,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/readiness",
+      "status": 200,
+      "requests": 39,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/manufacturing",
+      "status": 200,
+      "requests": 42,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/ai",
+      "status": 200,
+      "requests": 37,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge",
+      "status": 200,
+      "requests": 46,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge?type=skill",
+      "status": 200,
+      "requests": 57,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge?type=msme&page=2",
+      "status": 200,
+      "requests": 61,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge?q=electrician",
+      "status": 200,
+      "requests": 58,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge?q=zzzzqq",
+      "status": 200,
+      "requests": 50,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge/district/warangal",
+      "status": 200,
+      "requests": 38,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/knowledge/business/aluminium-fabrication",
+      "status": 200,
+      "requests": 37,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/opportunity-radar",
+      "status": 200,
+      "requests": 44,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/opportunity-radar/students",
+      "status": 200,
+      "requests": 55,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/start/student",
+      "status": 200,
+      "requests": 43,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/discover",
+      "status": 200,
+      "requests": 32,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "requests": 49,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "requests": 46,
+      "supabase_or_api": [],
+      "page_errors": []
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "requests": 49,
+      "supabase_or_api": [],
+      "page_errors": []
+    }
+  ],
+  "violations": [],
+  "explorer": [],
+  "not_found": [
+    {
+      "path": "/dashboard",
+      "status": 404,
+      "heading": "This feature has been retired",
+      "ok": true
+    },
+    {
+      "path": "/profile/someone",
+      "status": 404,
+      "heading": "This feature has been retired",
+      "ok": true
+    },
+    {
+      "path": "/questions",
+      "status": 404,
+      "heading": "This feature has been retired",
+      "ok": true
+    },
+    {
+      "path": "/no-such-page",
+      "status": 404,
+      "heading": "We couldn’t find that page",
+      "ok": true
+    }
+  ],
+  "header_search": {
+    "query": "pmegp",
+    "suggestions": [
+      "Prime Minister's Employment Generation Programmematched “PMEGP”Government scheme",
+      "PMEGP Margin Money SubsidyBank or lender",
+      "Pradhan Mantri Jan Dhan Yojanamatched “government scheme”Government scheme",
+      "Pradhan Mantri Kisan Samman Nidhimatched “government scheme”Government scheme",
+      "తెలంగాణ జిల్లాల్లో MSME తయారీ పరిశ్రమ: నిత్యావసర వస్తువులతో స్థిర వ్యాపారం ఎలా నిర్మించుకోవాలి?\"matched “PMEGP”Research article"
+    ]
+  },
+  "summary": {
+    "pages": 32,
+    "violations": 0,
+    "explorer_urls": 0,
+    "explorer_identical": 0,
+    "explorer_different": 0
+  }
+}

@@ -1,0 +1,161 @@
+# Phase 6: end-to-end verification of the two ways the public site is served.
+# Nothing is deployed, merged or changed in Supabase, Vercel or DNS.
+#
+#   export   npm run build (all gates, no Supabase settings) and the static
+#            export, served with Cloudflare Pages semantics (_redirects,
+#            404.html): redirects, retired URLs, /admin 404, sitemap, robots,
+#            every page's SEO metadata and JSON-LD, and Chromium end to end with
+#            *.supabase.co blocked (search, the assessment, mobile menu).
+#   preview  the Vercel preview of this commit (project valueweave-new-7f1t),
+#            once Vercel reports it built: the same HTTP and browser checks.
+#            If the preview is protected by Vercel Authentication, set the
+#            repository secret VERCEL_AUTOMATION_BYPASS_SECRET (Vercel project →
+#            Settings → Deployment Protection → Protection Bypass for Automation).
+name: static-phase6-verify
+
+on:
+  push:
+    branches: [static-phase6-verification]
+    paths:
+      - frontend/**
+      - .github/workflows/static-phase6-verify.yml
+
+permissions:
+  contents: write
+  statuses: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: static-phase6-verify
+  cancel-in-progress: true
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies and Playwright (CI only)
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Build (all gates) and static export, no Supabase settings
+        working-directory: frontend
+        run: |
+          if env | grep -q SUPABASE; then echo "Supabase variables are set; refusing"; exit 1; fi
+          mkdir -p ../audit/static_phase6/reports
+          npm run build
+          node scripts/static/export-build.mjs --out /tmp/export
+          node scripts/static/check-export.mjs --out /tmp/export --report ../audit/static_phase6/reports/export-check.json
+          node scripts/static/bundle-report.mjs --out /tmp/export --report ../audit/static_phase6/reports/bundles.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Serve the export
+        working-directory: frontend
+        run: |
+          (nohup node scripts/static/serve-static.mjs --dir /tmp/export --port 3003 > /tmp/static.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s -o /dev/null http://localhost:3003/ && break; sleep 1; done
+      - name: Verify the export (HTTP, SEO, Chromium with Supabase blocked)
+        working-directory: frontend
+        run: |
+          R=../audit/static_phase6/reports
+          node scripts/static/check-redirects.mjs --site http://localhost:3003 --admin 404 --out $R/export-redirects.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/static/verify-site.mjs --site http://localhost:3003 --out $R/export-site.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/static/e2e.mjs --site http://localhost:3003 --out $R/export-e2e.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: export-reports
+          path: audit/static_phase6/reports
+
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies and Playwright (CI only)
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Wait for Vercel to build this commit (valueweave-new-7f1t)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            state=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/statuses" \
+              --jq '[.[] | select(.context == "Vercel – valueweave-new-7f1t")][0].state' 2>/dev/null || true)
+            echo "vercel 7f1t: ${state:-none}"
+            [ "$state" = "success" ] && exit 0
+            [ "$state" = "failure" ] || [ "$state" = "error" ] && { echo "Vercel build failed"; exit 1; }
+            sleep 30
+          done
+          echo "Vercel did not report a build in 30 minutes"; exit 1
+      - name: Find the preview URL
+        id: url
+        env:
+          BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          branch=$(echo "${GITHUB_REF_NAME}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g')
+          site="https://valueweave-new-7f1t-git-${branch}-vw-93d7.vercel.app"
+          hdr=(); [ -n "$BYPASS" ] && hdr=(-H "x-vercel-protection-bypass: $BYPASS")
+          out=$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "${hdr[@]}" "$site/"); code=${out%% *}; loc=${out#* }
+          echo "preview $site -> HTTP $code ${loc}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "site=$site" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # Vercel Authentication answers 401/403, or 302 to vercel.com/sso-api (the Vercel login).
+          if [ "$code" = "401" ] || [ "$code" = "403" ] || { [ "$code" = "302" ] && [[ "$loc" == https://vercel.com/sso-api* ]]; }; then
+            echo "::warning::The preview is protected (Vercel Authentication) and was NOT verified. Add the repository secret VERCEL_AUTOMATION_BYPASS_SECRET to verify it."
+            echo "NOT VERIFIED: the preview is protected (Vercel Authentication). Add the repository secret VERCEL_AUTOMATION_BYPASS_SECRET to verify it." >> "$GITHUB_STEP_SUMMARY"
+            echo "protected=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          test "$code" = "200"
+      - name: Verify the Vercel preview (HTTP, SEO, Chromium with Supabase blocked)
+        if: steps.url.outputs.protected != 'true'
+        working-directory: frontend
+        env:
+          BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: |
+          mkdir -p ../audit/static_phase6/reports
+          R=../audit/static_phase6/reports; S="${{ steps.url.outputs.site }}"
+          H=(); [ -n "$BYPASS" ] && H=(--header "x-vercel-protection-bypass: $BYPASS")
+          node scripts/static/check-redirects.mjs --site "$S" "${H[@]}" --out $R/preview-redirects.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/static/verify-site.mjs --site "$S" "${H[@]}" --out $R/preview-site.json | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/static/e2e.mjs --site "$S" "${H[@]}" --out $R/preview-e2e.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview-reports
+          path: audit/static_phase6/reports
+
+  commit-reports:
+    needs: [export, preview]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/reports
+      - name: Commit reports to this branch
+        run: |
+          mkdir -p audit/static_phase6/reports
+          find /tmp/reports -name '*.json' -exec cp {} audit/static_phase6/reports/ \;
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit/static_phase6/reports
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data(phase6): verification reports"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

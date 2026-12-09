@@ -1,0 +1,108 @@
+# URL-by-URL comparison for the research-static-migration branch.
+#
+# The live site cannot be used as the reference while it is unavailable, so
+# this builds BOTH versions here and serves them side by side:
+#   old = main             (research articles read from Supabase at request time)
+#   new = this branch      (research articles read from files, built ahead of time)
+# Both get the same PUBLIC Supabase URL and anon key the site ships to browsers
+# (read-only; row-level security limits it to published rows), so everything
+# except the article source is the same. scripts/research/compare-urls.mjs then
+# compares status, metadata, canonical, Open Graph/Twitter tags, JSON-LD, h1,
+# article HTML/text/links/images and page text for every research URL.
+#
+# Nothing is deployed and nothing is written to Supabase. The report is
+# committed to the branch so it can be reviewed.
+name: research-url-comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research-static-migration]
+    paths:
+      - frontend/content/research/**
+      - frontend/lib/**
+      - frontend/app/research/**
+      - frontend/components/research/**
+      - frontend/scripts/research/compare-urls.mjs
+      - frontend/scripts/research/supabase-public.mjs
+      - .github/workflows/research-compare.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-url-comparison
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research-static-migration
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Public Supabase config (anon, read-only)
+        working-directory: frontend
+        run: node scripts/research/supabase-public.mjs
+
+      - name: Build old (main)
+        run: |
+          git worktree add ../old origin/main
+          cd ../old/frontend
+          npm ci --no-audit --no-fund
+          for i in 1 2 3; do npx next build && break; echo "retry $i"; sleep 10; done
+          test -f .next/BUILD_ID
+
+      - name: Build new (this branch, with research validation and build checks)
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --no-fund
+          for i in 1 2 3; do npm run build && break; echo "retry $i"; sleep 10; done
+          test -f .next/BUILD_ID
+
+      - name: Serve both
+        run: |
+          (cd ../old/frontend && nohup npx next start -p 3001 > /tmp/old.log 2>&1 &)
+          (cd frontend && nohup npx next start -p 3002 > /tmp/new.log 2>&1 &)
+          for p in 3001 3002; do
+            for i in $(seq 1 60); do curl -s -o /dev/null "http://localhost:$p/" && break; sleep 1; done
+          done
+
+      - name: Compare every research URL
+        id: compare
+        working-directory: frontend
+        continue-on-error: true
+        run: |
+          mkdir -p content/research/_import
+          node scripts/research/compare-urls.mjs --old http://localhost:3001 --new http://localhost:3002 \
+            --out content/research/_import/url-comparison.json \
+            --summary content/research/_import/url-comparison.md
+          cat content/research/_import/url-comparison.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Server logs
+        if: always()
+        run: |
+          echo "--- old"; tail -n 40 /tmp/old.log || true
+          echo "--- new"; tail -n 40 /tmp/new.log || true
+
+      - name: Commit the report to the migration branch
+        if: always()
+        working-directory: frontend
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/research/_import/url-comparison.json content/research/_import/url-comparison.md || exit 0
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data(research): URL comparison report (main vs migration build)"
+          git pull --rebase origin research-static-migration
+          git push origin HEAD:research-static-migration
+
+      - name: Fail if any URL differs
+        if: steps.compare.outcome != 'success'
+        run: exit 1
